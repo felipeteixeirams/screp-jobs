@@ -1,0 +1,11 @@
+[
+  {
+    "id": "sample-seen-001",
+    "link": "https://www.linkedin.com/jobs/view/999999001",
+    "titulo": "Senior Python Developer (Exemplo Já Visto)",
+    "empresa": "TechCorp Global",
+    "data_processado": "2026-11-01T10:00:00Z",
+    "score": 88,
+    "aprovado": true
+  }
+]

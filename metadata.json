@@ -1,0 +1,6 @@
+{
+  "name": "AI Job Hunter & Automation System",
+  "description": "Automated Python job scraping (LinkedIn & Indeed) with Gemini 2.5 Flash evaluation, Telegram bot notifications, and GitHub Actions CI/CD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
