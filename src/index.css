@@ -10,3 +10,173 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
+
+/* Windows 95 Retro Authentic 3D Double-Bevel & Controls */
+.win95-bg {
+  background-color: #008080;
+}
+
+.win95-window {
+  background-color: #c0c0c0;
+  color: #000000;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #ffffff;
+  padding: 3px;
+}
+
+.win95-box-raised {
+  background-color: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+
+.win95-box-sunken {
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+}
+
+.win95-box-sunken-dark {
+  background-color: #000000;
+  color: #00ff66;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+}
+
+.win95-titlebar {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  color: #ffffff;
+  font-weight: bold;
+  padding: 3px 4px;
+}
+
+.win95-titlebar-inactive {
+  background: linear-gradient(90deg, #808080 0%, #b5b5b5 100%);
+  color: #c0c0c0;
+  padding: 3px 4px;
+}
+
+.win95-titlebar-btn {
+  background-color: #c0c0c0;
+  color: #000000;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  cursor: pointer;
+  user-select: none;
+}
+
+.win95-titlebar-btn:active {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+}
+
+.win95-btn {
+  background-color: #c0c0c0;
+  color: #000000;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  cursor: pointer;
+  user-select: none;
+}
+
+.win95-btn:hover {
+  background-color: #d4d4d4;
+}
+
+.win95-btn:active, .win95-btn-active {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  background-color: #dfdfdf;
+}
+
+.win95-sunken {
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+}
+
+.win95-sunken-dark {
+  background-color: #000000;
+  color: #00ff66;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+}
+
+.win95-statusbar {
+  background-color: #c0c0c0;
+  color: #000000;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080;
+}
+
+/* Win95 Property Sheet Tabs */
+.win95-tab {
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #808080;
+  background-color: #c0c0c0;
+  color: #000000;
+  margin-bottom: -1px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.win95-tab-active {
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #c0c0c0 !important;
+  background-color: #c0c0c0;
+  color: #000000;
+  font-weight: bold;
+  z-index: 20;
+}
+
+/* Win95 Groupbox (Fieldset) */
+.win95-groupbox {
+  border: 2px groove #ffffff;
+  padding: 12px 10px 10px 10px;
+  position: relative;
+  margin-top: 10px;
+}
+
+.win95-groupbox-legend {
+  position: absolute;
+  top: -8px;
+  left: 10px;
+  background-color: #c0c0c0;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* CRT Scanlines Overlay */
+.win95-crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.12) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+  background-size: 100% 3px, 6px 100%;
+  z-index: 9999;
+}
+
+/* Desktop Icon Selection */
+.win95-desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  padding: 6px 4px;
+  color: #ffffff;
+  text-shadow: 1px 1px 1px #000000;
+  font-size: 11px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 2px;
+}
+
+.win95-desktop-icon:hover {
+  background-color: rgba(0, 0, 128, 0.35);
+}
+
+.win95-desktop-icon.selected {
+  background-color: #000080;
+  outline: 1px dotted #ffff00;
+}

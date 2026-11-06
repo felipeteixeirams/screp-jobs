@@ -4,12 +4,42 @@ Envia alertas formatados em HTML para vagas aprovadas (score >= 75).
 """
 
 import os
+import re
+import json
 import html
 import logging
-import requests
+import urllib.request
+import urllib.error
 from typing import Dict, Any, Optional
 
+try:
+    import requests
+except ImportError:
+    requests = None
+
 logger = logging.getLogger(__name__)
+
+
+def normalize_job_url(portal: str, raw_link: str, raw_id: str = "") -> str:
+    """Garante link canônico no padrão do LinkedIn (10 dígitos) ou Indeed."""
+    portal_lower = (portal or "").lower()
+    raw_str = f"{raw_link} {raw_id}"
+
+    if "linkedin" in portal_lower or "linkedin.com" in raw_link.lower():
+        match = re.search(r"(\d{8,12})", raw_str)
+        if match:
+            return f"https://www.linkedin.com/jobs/view/{match.group(1)}/"
+        if "linkedin.com/jobs/view/" in raw_link:
+            return raw_link.split("?")[0].rstrip("/") + "/"
+        clean = raw_link.split("?")[0] if raw_link else ""
+        return clean or (f"https://www.linkedin.com/jobs/view/{raw_id}/" if raw_id else "")
+
+    if "indeed" in portal_lower or "indeed.com" in raw_link.lower():
+        jk_match = re.search(r"jk=([a-zA-Z0-9]+)", raw_str)
+        if jk_match:
+            return f"https://br.indeed.com/viewjob?jk={jk_match.group(1)}"
+
+    return raw_link.strip() if raw_link.startswith("http") else (f"https://{raw_link.strip()}" if raw_link.strip() else "")
 
 
 def format_telegram_html_message(
@@ -23,7 +53,9 @@ def format_telegram_html_message(
     titulo = html.escape(str(job.get("titulo", "Vaga sem título")))
     empresa = html.escape(str(job.get("empresa", "Empresa não informada")))
     portal = html.escape(str(job.get("portal", "Portal")))
-    link = job.get("link", "")
+    raw_link = job.get("link", "")
+    raw_id = str(job.get("id", ""))
+    link = normalize_job_url(portal, raw_link, raw_id)
     score = evaluation.get("score", 0)
     resumo = html.escape(str(evaluation.get("resumo_motivo", "")))
 
@@ -91,15 +123,30 @@ def send_telegram_alert(
     }
 
     try:
-        response = requests.post(url, json=payload, timeout=15)
-        if response.status_code == 200:
-            logger.info(f"Notificação Telegram enviada com sucesso para vaga '{job.get('titulo')}'.")
-            return True
+        if requests is not None:
+            response = requests.post(url, json=payload, timeout=15)
+            if response.status_code == 200:
+                logger.info(f"Notificação Telegram enviada com sucesso para vaga '{job.get('titulo')}'.")
+                return True
+            else:
+                logger.error(
+                    f"Erro na Telegram Bot API (HTTP {response.status_code}): {response.text}"
+                )
+                return False
         else:
-            logger.error(
-                f"Erro na Telegram Bot API (HTTP {response.status_code}): {response.text}"
+            # Fallback nativo usando urllib padrão do Python (sem dependências externas)
+            req_data = json.dumps(payload).encode("utf-8")
+            req = urllib.request.Request(
+                url,
+                data=req_data,
+                headers={"Content-Type": "application/json"},
+                method="POST"
             )
-            return False
-    except requests.RequestException as ex:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                if resp.status == 200:
+                    logger.info(f"Notificação Telegram enviada via urllib para vaga '{job.get('titulo')}'.")
+                    return True
+                return False
+    except Exception as ex:
         logger.error(f"Exceção ao conectar à Telegram Bot API: {ex}", exc_info=True)
         return False

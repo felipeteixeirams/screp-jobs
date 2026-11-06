@@ -75,12 +75,14 @@ O sistema é dividido em módulos independentes e coesos, garantindo manutenibil
 
 ### C. Módulo de Pré-Filtro Rápido (`python_app/filters.py`)
 - **Objetivo**: Economizar tokens e tempo de processamento da LLM.
-- **Lógica**: Realiza checagem de palavras-chave indesejadas (regex case-insensitive com limites de palavra) no título e na descrição.
-- **Termos Bloqueados**: `"presencial"`, `"on-site"`, `"estágio"`, `"internship"`, `"júnior"`, `"junior"`, `"jr"`, `"trainee"`, `"banco de talentos"`.
+- **Lógica**: Realiza checagem de palavras-chave indesejadas (regex case-insensitive com limites estritos de palavra) no título e na descrição.
+- **Termos Bloqueados Padrão**: `"presencial"`, `"on-site"`, `"estágio"`, `"internship"`, `"júnior"`, `"junior"`, `"jr"`, `"trainee"`, `"banco de talentos"`.
+- **Parametrização**: A lista de termos pode ser customizada dinamicamente na aba "Parâmetros & Filtros" do dashboard web ou passada via parâmetro de função em Python (`disqualify_keywords`).
 
 ### D. Módulo de Avaliação com Gemini API (`python_app/ai_evaluator.py`)
 - **Modelo Utilizado**: `gemini-2.5-flash` via SDK moderna `@google/genai` (`google-genai` em Python).
-- **Perfil Alvo**: Desenvolvedor Full Stack & Engenheiro de IA (Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker, 100% Remoto).
+- **Perfil Alvo Padrão**: Desenvolvedor Full Stack & Engenheiro de IA (Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker, 100% Remoto), editável pela UI.
+- **Score de Corte Configurável**: Padrão $\ge 75$, ajustável de 50 a 95 no painel web para definir a régua de aprovação no Telegram.
 - **Structured Output**: Utiliza `responseSchema` com schema Pydantic garantindo tipagem estrita para `score` (0 a 100), `aprovado` (boolean), `resumo_motivo`, `pontos_fortes` e `pontos_atencao`.
 
 ### E. Módulo de Notificação Telegram (`python_app/telegram_bot.py`)

@@ -62,10 +62,13 @@ class JobEvaluation(BaseModel):
 def evaluate_job_with_gemini(
     job: Dict[str, Any],
     api_key: Optional[str] = None,
-    model_name: str = "gemini-2.5-flash"
+    model_name: Optional[str] = None
 ) -> Dict[str, Any]:
     """
-    Envia a descrição da vaga para o modelo gemini-2.5-flash via SDK google-genai.
+    Envia a descrição da vaga para o modelo Gemini via SDK google-genai.
+    Suporta gemini-2.5-flash (padrão com cota gratuita generosa) ou gemini-2.0-flash-lite.
+    """
+    selected_model = model_name or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
     Retorna o dicionário com a avaliação validada pelo schema:
     {
       "score": int,
@@ -106,11 +109,11 @@ DESCRIÇÃO DA VAGA:
 {trimmed_desc}
 """
 
-    logger.info(f"Enviando vaga '{titulo}' ({empresa}) para avaliação no Gemini ({model_name})...")
+    logger.info(f"Enviando vaga '{titulo}' ({empresa}) para avaliação no Gemini ({selected_model})...")
 
     try:
         response = client.models.generate_content(
-            model=model_name,
+            model=selected_model,
             contents=user_prompt,
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_INSTRUCTION,

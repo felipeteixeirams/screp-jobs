@@ -1,11 +1,105 @@
 [
   {
-    "id": "sample-seen-001",
-    "link": "https://www.linkedin.com/jobs/view/999999001",
-    "titulo": "Senior Python Developer (Exemplo Já Visto)",
-    "empresa": "TechCorp Global",
-    "data_processado": "2026-11-01T10:00:00Z",
-    "score": 88,
-    "aprovado": true
+    "id": "4209184712",
+    "link": "https://www.linkedin.com/jobs/view/4209184712/",
+    "titulo": "Desenvolvedor Full Stack Júnior (Presencial - São Paulo)",
+    "empresa": "Tradicional Banco S.A.",
+    "data_processado": "2026-11-06T11:20:44.799Z",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém termo indesejado: 'presencial'"
+  },
+  {
+    "id": "104d88e72ba39c14",
+    "link": "https://br.indeed.com/viewjob?jk=104d88e72ba39c14",
+    "titulo": "Estágio em Engenharia de Software e Machine Learning",
+    "empresa": "InovaTech Startups",
+    "data_processado": "2026-11-06T11:20:44.799Z",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém termo indesejado: 'estágio'"
+  },
+  {
+    "id": "106e42b109dc088a",
+    "link": "https://br.indeed.com/viewjob?jk=106e42b109dc088a",
+    "titulo": "Software Analyst / Desenvolvedor PHP Legado (Presencial RJ)",
+    "empresa": "Sistemas Legados Ltda",
+    "data_processado": "2026-11-06T11:20:44.799Z",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém termo indesejado: 'presencial'"
+  },
+  {
+    "id": "4482541880",
+    "link": "https://www.linkedin.com/jobs/view/4482541880/",
+    "titulo": "Senior Full Stack & AI Engineer (Python / LlamaIndex / React)",
+    "empresa": "NeuralFlow Labs",
+    "data_processado": "2026-11-06T11:20:52.076Z",
+    "score": 95,
+    "aprovado": true,
+    "resumo_motivo": "A vaga apresenta uma aderência quase perfeita ao perfil, abrangendo as especialidades de Full Stack e Engenheiro de IA, e a grande maioria das tecnologias-chave, com forte foco em Python, LlamaIndex e RAG. O modelo de trabalho 100% remoto e o nível sênior também se alinham perfeitamente com as preferências.",
+    "pontos_fortes": [
+      "Especialidade em Desenvolvedor Full Stack e Engenheiro de IA",
+      "Tecnologias: Python, TypeScript, Node.js, NestJS, Docker",
+      "Foco em IA: LlamaIndex e RAG para pipelines",
+      "Modelo de trabalho 100% Remoto",
+      "Opções de contratação PJ ou CLT internacional",
+      "Nível de experiência Sênior",
+      "Remuneração em USD"
+    ],
+    "pontos_atencao": [
+      "A vaga não menciona a tecnologia C#"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "102a9f8481c9b201",
+    "link": "https://br.indeed.com/viewjob?jk=102a9f8481c9b201",
+    "titulo": "Desenvolvedor Python & C# Sênior - Microsserviços e RAG",
+    "empresa": "Vortex Data Solutions",
+    "data_processado": "2026-11-06T11:20:59.808Z",
+    "score": 95,
+    "aprovado": true,
+    "resumo_motivo": "A vaga demonstra uma aderência excepcional ao perfil do candidato, alinhando-se perfeitamente em especialidade, tecnologias e modelo de trabalho. Os requisitos de Python, C#, NestJS, Docker e familiaridade com RAG correspondem diretamente às competências do candidato. O trabalho 100% remoto em regime CLT/PJ é ideal.",
+    "pontos_fortes": [
+      "Especialização em Desenvolvimento Full Stack e Engenharia de IA (RAG)",
+      "Requisitos de Python, C# e NestJS",
+      "Familiaridade com RAG (embeddings e busca semântica)",
+      "Experiência com Docker",
+      "Modelo de trabalho 100% remoto no Brasil",
+      "Opções de contratação CLT flexível ou PJ",
+      "Nível de experiência Sênior compatível",
+      "Foco em desenvolvimento de arquitetura de alta escala e microsserviços"
+    ],
+    "pontos_atencao": [
+      "LlamaIndex não é explicitamente mencionado, embora o conceito de RAG seja uma demanda central",
+      "TypeScript e Node.js são implícitos pelo uso de NestJS, mas não listados como requisitos diretos independentes"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "4168439201",
+    "link": "https://www.linkedin.com/jobs/view/4168439201/",
+    "titulo": "AI Application Engineer - LLMs, NestJS & TypeScript",
+    "empresa": "Cognitive Cloud Inc.",
+    "data_processado": "2026-11-06T11:21:06.545Z",
+    "score": 90,
+    "aprovado": true,
+    "resumo_motivo": "Esta vaga possui alta aderência ao perfil do candidato, com forte foco em Engenharia de IA, utilizando tecnologias-chave como TypeScript, NestJS, Python e LlamaIndex. O modelo de trabalho 100% remoto é um match perfeito, e a descrição da vaga sugere um nível de experiência adequado.",
+    "pontos_fortes": [
+      "Especialidade em Engenharia de IA e Full Stack (aplicação)",
+      "Experiência com Python",
+      "Experiência com TypeScript",
+      "Experiência com NestJS",
+      "Conhecimento de LlamaIndex",
+      "Conhecimento de RAG (implícito por vetorização e orquestração de fluxos)",
+      "Experiência com Docker",
+      "Modelo de trabalho 100% Remoto",
+      "Nível de experiência Pleno/Sênior/Especialista (liderança de design)"
+    ],
+    "pontos_atencao": [
+      "A tecnologia C# não é mencionada na descrição da vaga"
+    ],
+    "status": "Aprovada e notificada"
   }
 ]

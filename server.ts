@@ -5,7 +5,7 @@ import fs from 'fs';
 import path from 'path';
 import { GoogleGenAI, Type } from '@google/genai';
 
-dotenv.config();
+dotenv.config({ override: true });
 
 const app = express();
 const PORT = process.env.PORT ? parseInt(process.env.PORT) : 3000;
@@ -88,70 +88,117 @@ const DISQUALIFY_KEYWORDS = [
   'banco de currículos',
 ];
 
-function checkOptOut(job: { titulo: string; descricao: string }): { shouldDiscard: boolean; reason: string } {
+function checkOptOut(
+  job: { titulo: string; descricao: string },
+  customKeywords?: string[]
+): { shouldDiscard: boolean; reason: string } {
   const text = `${job.titulo} ${job.descricao}`.toLowerCase();
-  for (const kw of DISQUALIFY_KEYWORDS) {
-    const pattern = kw.length <= 4 ? new RegExp(`\\b${kw}\\b`, 'i') : new RegExp(kw, 'i');
+  const list = Array.isArray(customKeywords) && customKeywords.length > 0 ? customKeywords : DISQUALIFY_KEYWORDS;
+  for (const kw of list) {
+    const cleanKw = kw.trim().toLowerCase();
+    if (!cleanKw) continue;
+    const pattern = cleanKw.includes(' ')
+      ? new RegExp(cleanKw, 'i')
+      : new RegExp(`(?:^|[\\s,.;:!?/\\-])${cleanKw}(?=[\\s,.;:!?/\\-]|$)`, 'i');
     if (pattern.test(text)) {
-      return { shouldDiscard: true, reason: `Contém termo indesejado: '${kw}'` };
+      return { shouldDiscard: true, reason: `Contém termo indesejado: '${cleanKw}'` };
     }
   }
   return { shouldDiscard: false, reason: '' };
 }
 
-// Sample job dataset for live simulation
+// Helper: Normalize Job URLs to real canonical formats (LinkedIn: 10 digits /jobs/view/4482541880/)
+export function normalizeJobLink(portal?: string, rawLink?: string, rawId?: string): string {
+  const p = (portal || '').toLowerCase();
+  const linkStr = String(rawLink || '').trim();
+  const idStr = String(rawId || '').trim();
+  const combined = `${linkStr} ${idStr}`;
+
+  if (p.includes('linkedin') || linkStr.toLowerCase().includes('linkedin.com')) {
+    // Procura número de 8 a 12 dígitos (padrão de vaga do LinkedIn, tipicamente 10 dígitos)
+    const match = combined.match(/(\d{8,12})/);
+    if (match) {
+      return `https://www.linkedin.com/jobs/view/${match[1]}/`;
+    }
+    if (linkStr.includes('linkedin.com/jobs/view/')) {
+      const cleanBase = linkStr.split('?')[0].replace(/\/+$/, '');
+      return `${cleanBase}/`;
+    }
+    if (linkStr.startsWith('http')) {
+      return linkStr.split('?')[0];
+    }
+    if (idStr && /^\d+$/.test(idStr)) {
+      return `https://www.linkedin.com/jobs/view/${idStr}/`;
+    }
+  } else if (p.includes('indeed') || linkStr.toLowerCase().includes('indeed.com')) {
+    const jkMatch = combined.match(/jk=([a-zA-Z0-9]+)/);
+    if (jkMatch) {
+      return `https://br.indeed.com/viewjob?jk=${jkMatch[1]}`;
+    }
+    if (linkStr.startsWith('http')) {
+      return linkStr.split('&')[0];
+    }
+  }
+
+  if (linkStr.startsWith('http')) {
+    return linkStr;
+  }
+  return linkStr ? `https://${linkStr}` : '';
+}
+
+// Sample job dataset for live simulation with real 10-digit LinkedIn IDs
 const DEMO_JOBS_FEED = [
   {
-    id: "job-demo-101",
+    id: "4482541880",
     titulo: "Senior Full Stack & AI Engineer (Python / LlamaIndex / React)",
     empresa: "NeuralFlow Labs",
     portal: "LinkedIn",
-    link: "https://www.linkedin.com/jobs/view/101",
+    link: "https://www.linkedin.com/jobs/view/4482541880/",
     data: "2026-11-03",
     descricao: "Buscamos Engenheiro Full Stack e IA com forte experiência em Python, TypeScript, Node.js e Docker. Atuará na construção de pipelines RAG com LlamaIndex e modelos de linguagem, integrando APIs com NestJS e frontend React. Trabalho 100% Remoto, contratação PJ ou CLT internacional com remuneração em USD."
   },
   {
-    id: "job-demo-102",
+    id: "102a9f8481c9b201",
     titulo: "Desenvolvedor Python & C# Sênior - Microsserviços e RAG",
     empresa: "Vortex Data Solutions",
     portal: "Indeed",
-    link: "https://br.indeed.com/viewjob?jk=102",
+    link: "https://br.indeed.com/viewjob?jk=102a9f8481c9b201",
     data: "2026-11-02",
     descricao: "Oportunidade para atuar no desenvolvimento de arquitetura de alta escala. Requisitos: Python 3.11+, C# .NET Core, NestJS, Docker e familiaridade com embeddings e busca semântica RAG. 100% Remoto no Brasil (CLT flexível ou PJ)."
   },
   {
-    id: "job-demo-103",
+    id: "4209184712",
     titulo: "Desenvolvedor Full Stack Júnior (Presencial - São Paulo)",
     empresa: "Tradicional Banco S.A.",
     portal: "LinkedIn",
-    link: "https://www.linkedin.com/jobs/view/103",
+    link: "https://www.linkedin.com/jobs/view/4209184712/",
     data: "2026-11-03",
     descricao: "Vaga para nível Júnior com conhecimentos em JavaScript e HTML/CSS. Trabalho Presencial no escritório da Faria Lima. Não aceitamos atuação remota."
   },
   {
-    id: "job-demo-104",
+    id: "104d88e72ba39c14",
     titulo: "Estágio em Engenharia de Software e Machine Learning",
     empresa: "InovaTech Startups",
     portal: "Indeed",
-    link: "https://br.indeed.com/viewjob?jk=104",
+    link: "https://br.indeed.com/viewjob?jk=104d88e72ba39c14",
     data: "2026-11-01",
     descricao: "Vaga de Internship / Estágio para estudantes de Ciência da Computação a partir do 4º semestre. Apoio em tarefas de automação em Python."
   },
   {
-    id: "job-demo-105",
+    id: "4168439201",
     titulo: "AI Application Engineer - LLMs, NestJS & TypeScript",
     empresa: "Cognitive Cloud Inc.",
     portal: "LinkedIn",
-    link: "https://www.linkedin.com/jobs/view/105",
+    link: "https://www.linkedin.com/jobs/view/4168439201/",
     data: "2026-11-03",
     descricao: "Procuramos Engenheiro de Aplicações de IA com foco em TypeScript, NestJS, Python e Docker. O candidato liderará o design de fluxos de orquestração com LlamaIndex, agentes autônomos e vetorização. 100% Home Office / Remoto global."
   },
   {
-    id: "job-demo-106",
+    id: "106e42b109dc088a",
     titulo: "Software Analyst / Desenvolvedor PHP Legado (Presencial RJ)",
     empresa: "Sistemas Legados Ltda",
     portal: "Indeed",
-    link: "https://br.indeed.com/viewjob?jk=106",
+    link: "https://br.indeed.com/viewjob?jk=106e42b109dc088a",
     data: "2026-10-30",
     descricao: "Manutenção de ERP em PHP 5.6 e banco Oracle. Modelo de atuação Presencial no Centro do Rio de Janeiro."
   }
@@ -179,13 +226,16 @@ app.post('/api/seen_jobs', (req, res) => {
 
 // API: Evaluate single job with Gemini 2.5 Flash
 app.post('/api/evaluate_job', async (req, res) => {
-  const { job } = req.body;
+  const { job, disqualifyKeywords, minScore: customMin, candidateProfile: customProf } = req.body || {};
   if (!job || !job.titulo) {
     return res.status(400).json({ error: 'Dados da vaga incompletos.' });
   }
 
+  const minScore = typeof customMin === 'number' ? customMin : 75;
+  const candidateProfile = customProf || CANDIDATE_PROFILE;
+
   // Pre-filter check first
-  const optOut = checkOptOut(job);
+  const optOut = checkOptOut(job, disqualifyKeywords);
   if (optOut.shouldDiscard) {
     return res.json({
       success: true,
@@ -210,7 +260,7 @@ app.post('/api/evaluate_job', async (req, res) => {
       preFiltered: false,
       evaluation: {
         score: mockScore,
-        aprovado: mockScore >= 75,
+        aprovado: mockScore >= minScore,
         resumo_motivo: isAiDev
           ? 'Alta compatibilidade com a stack de Full Stack, Python, Node/NestJS e RAG. 100% Remoto.'
           : 'Baixa aderência às tecnologias principais requeridas pelo perfil.',
@@ -233,17 +283,33 @@ DESCRIÇÃO DA VAGA:
 ${(job.descricao || '').slice(0, 8000)}
 `;
 
+    const systemInstruction = `
+Você é um avaliador técnico sênior e headhunter especializado em contratações de tecnologia.
+Sua missão é avaliar a aderência de uma vaga de emprego para o seguinte perfil profissional:
+
+${candidateProfile}
+
+DIRETRIZES DE PONTUAÇÃO (score de 0 a 100):
+- Score >= ${minScore}: Vaga aprovada (aprovado = True).
+- Score < ${minScore}: Vaga reprovada (aprovado = False).
+- Resumo_motivo deve ser conciso (2-3 frases explicativas).
+- Pontos_fortes: liste tecnologias e requisitos compatíveis.
+- Pontos_atencao: liste pontos de atenção.
+`;
+
+    const targetModel = (req.body && req.body.model) || process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: targetModel,
       contents: userPrompt,
       config: {
-        systemInstruction: SYSTEM_INSTRUCTION,
+        systemInstruction,
         responseMimeType: 'application/json',
         responseSchema: {
           type: Type.OBJECT,
           properties: {
             score: { type: Type.INTEGER, description: 'Nota de 0 a 100' },
-            aprovado: { type: Type.BOOLEAN, description: 'True se score >= 75' },
+            aprovado: { type: Type.BOOLEAN, description: `True se score >= ${minScore}` },
             resumo_motivo: { type: Type.STRING, description: 'Resumo conciso justificando a nota' },
             pontos_fortes: {
               type: Type.ARRAY,
@@ -263,7 +329,7 @@ ${(job.descricao || '').slice(0, 8000)}
 
     const parsed = JSON.parse(response.text || '{}');
     const score = Number(parsed.score || 0);
-    const aprovado = score >= 75;
+    const aprovado = score >= minScore;
 
     res.json({
       success: true,
@@ -294,13 +360,24 @@ app.post('/api/simulate_pipeline', async (req, res) => {
     if (j.link) seenKeys.add(String(j.link).trim().toLowerCase());
   });
 
+  const customKeywords = Array.isArray(req.body.disqualifyKeywords) && req.body.disqualifyKeywords.length > 0 ? req.body.disqualifyKeywords : undefined;
+  const minScore = typeof req.body.minScore === 'number' ? req.body.minScore : 75;
+  const searchTerms = Array.isArray(req.body.searchTerms) && req.body.searchTerms.length > 0 ? req.body.searchTerms : ["Full Stack", "AI Engineer", "Python"];
+  const candidateProfile = req.body.candidateProfile || CANDIDATE_PROFILE;
+  const maxJobsToEval = typeof req.body.maxJobsToEval === 'number' ? req.body.maxJobsToEval : 15;
+
   const logs: string[] = [];
   logs.push(`[${new Date().toLocaleTimeString()}] Pipeline iniciado.`);
+  logs.push(`[${new Date().toLocaleTimeString()}] Parâmetros configurados: Score Mínimo ≥ ${minScore}/100 · ${customKeywords ? customKeywords.length : DISQUALIFY_KEYWORDS.length} termos de Opt-out bloqueados.`);
   logs.push(`[${new Date().toLocaleTimeString()}] ${seenJobs.length} vagas registradas em seen_jobs.json.`);
 
   // Stage 1: Scrape
-  logs.push(`[${new Date().toLocaleTimeString()}] Raspando LinkedIn e Indeed para termos ("Full Stack", "AI Engineer", "Python")...`);
-  const rawJobs = req.body.customJobs && Array.isArray(req.body.customJobs) ? req.body.customJobs : DEMO_JOBS_FEED;
+  logs.push(`[${new Date().toLocaleTimeString()}] Raspando LinkedIn e Indeed para termos (${searchTerms.map((t: string) => `"${t}"`).join(', ')})...`);
+  const inputJobs = req.body.customJobs && Array.isArray(req.body.customJobs) ? req.body.customJobs : DEMO_JOBS_FEED;
+  const rawJobs = inputJobs.map((j: any) => ({
+    ...j,
+    link: normalizeJobLink(j.portal, j.link, j.id),
+  }));
   logs.push(`[${new Date().toLocaleTimeString()}] ${rawJobs.length} vagas brutas obtidas.`);
 
   // Stage 2: Deduplication
@@ -321,7 +398,7 @@ app.post('/api/simulate_pipeline', async (req, res) => {
   const filteredOutJobs: any[] = [];
 
   for (const job of unseenJobs) {
-    const optOut = checkOptOut(job);
+    const optOut = checkOptOut(job, customKeywords);
     if (optOut.shouldDiscard) {
       filteredOutJobs.push({ job, reason: optOut.reason });
       logs.push(`[${new Date().toLocaleTimeString()}] ❌ PRÉ-FILTRO descartou: "${job.titulo}" (${optOut.reason}).`);
@@ -347,9 +424,10 @@ app.post('/api/simulate_pipeline', async (req, res) => {
   // Stage 4: Gemini 2.5 Flash evaluation
   const evaluatedJobs: any[] = [];
   let approvedCount = 0;
+  const jobsToProcess = survivingJobs.slice(0, maxJobsToEval);
 
-  for (const job of survivingJobs) {
-    logs.push(`[${new Date().toLocaleTimeString()}] 🤖 Avaliando com Gemini 2.5 Flash: "${job.titulo}"...`);
+  for (const job of jobsToProcess) {
+    logs.push(`[${new Date().toLocaleTimeString()}] 🤖 Avaliando com Gemini 2.5 Flash (Score de corte: ${minScore}): "${job.titulo}"...`);
 
     let evaluation: any;
     if (geminiApiKey) {
@@ -364,11 +442,28 @@ LINK: ${job.link || ''}
 DESCRIÇÃO DA VAGA:
 ${(job.descricao || '').slice(0, 8000)}
 `;
+
+        const systemInstruction = `
+Você é um avaliador técnico sênior e headhunter especializado em contratações de tecnologia.
+Sua missão é avaliar a aderência de uma vaga de emprego para o seguinte perfil profissional:
+
+${candidateProfile}
+
+DIRETRIZES DE PONTUAÇÃO (score de 0 a 100):
+- Score >= ${minScore}: Vaga aprovada (aprovado = True). Requer alta sinergia com o perfil e requisitos estipulados.
+- Score < ${minScore}: Vaga reprovada (aprovado = False).
+- Resumo_motivo deve ser conciso (2-3 frases explicativas).
+- Pontos_fortes: liste tecnologias e requisitos compatíveis.
+- Pontos_atencao: liste pontos de atenção.
+`;
+
+        const targetModel = (req.body && req.body.model) || process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+
         const response = await ai.models.generateContent({
-          model: 'gemini-2.5-flash',
+          model: targetModel,
           contents: userPrompt,
           config: {
-            systemInstruction: SYSTEM_INSTRUCTION,
+            systemInstruction,
             responseMimeType: 'application/json',
             responseSchema: {
               type: Type.OBJECT,
@@ -387,7 +482,7 @@ ${(job.descricao || '').slice(0, 8000)}
         const score = Number(parsed.score || 0);
         evaluation = {
           score,
-          aprovado: score >= 75,
+          aprovado: score >= minScore,
           resumo_motivo: parsed.resumo_motivo || '',
           pontos_fortes: parsed.pontos_fortes || [],
           pontos_atencao: parsed.pontos_atencao || [],
@@ -410,8 +505,8 @@ ${(job.descricao || '').slice(0, 8000)}
       const score = (hasAi ? 40 : 0) + (hasPython ? 30 : 0) + (hasFullstack ? 25 : 0);
       evaluation = {
         score,
-        aprovado: score >= 75,
-        resumo_motivo: score >= 75
+        aprovado: score >= minScore,
+        resumo_motivo: score >= minScore
           ? 'Excelente alinhamento com o perfil de Full Stack e Engenheiro de IA (Python, Docker, RAG). 100% Remota.'
           : 'Score insuficiente por falta de tecnologias-chave do perfil.',
         pontos_fortes: [
@@ -420,14 +515,58 @@ ${(job.descricao || '').slice(0, 8000)}
           hasFullstack ? 'TypeScript e NestJS' : null,
           'Modelo 100% Remoto',
         ].filter(Boolean),
-        pontos_atencao: score < 75 ? ['Faltam tecnologias prioritárias como RAG ou NestJS'] : ['Exige inglês fluente para reuniões'],
+        pontos_atencao: score < minScore ? ['Faltam tecnologias prioritárias como RAG ou NestJS'] : ['Exige inglês fluente para reuniões'],
       };
     }
 
     const isApproved = evaluation.aprovado;
     if (isApproved) {
       approvedCount++;
-      logs.push(`[${new Date().toLocaleTimeString()}] 🎯 VAGA APROVADA (Score ${evaluation.score}/100)! Telegram notificado.`);
+      const token = String(req.body.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN || '9297509711:AAE4O0WBStpjHFKCnTukYOQrqm6CEAi-VKY').replace(/['"]/g, '').trim();
+      let chat = String(req.body.telegramChatId || process.env.TELEGRAM_CHAT_ID || '939664615').replace(/['"]/g, '').trim();
+      if (chat === '9297509711') chat = '939664615';
+
+      logs.push(`[${new Date().toLocaleTimeString()}] 🎯 VAGA APROVADA (Score ${evaluation.score}/100)! Disparando no Telegram (@minhasvagastechbot)...`);
+
+      try {
+        const fortesHtml = (evaluation.pontos_fortes || []).map((p: string) => `• ${p}`).join('\n');
+        const atencaoHtml = (evaluation.pontos_atencao || []).map((p: string) => `• ${p}`).join('\n');
+        const badge = evaluation.score >= 85 ? '🚀 EXCELENTE' : '🎯 APROVADA';
+
+        const telegramMsg = `
+<b>${badge} | NOVA OPORTUNIDADE</b>
+💼 <b>${job.titulo}</b>
+🏢 <b>Empresa:</b> ${job.empresa || 'Não informada'} (<i>${job.portal || 'Web'}</i>)
+⭐ <b>Score IA:</b> <code>${evaluation.score}/100</code>
+
+📝 <b>Resumo da Avaliação:</b>
+${evaluation.resumo_motivo}
+
+${fortesHtml ? `<b>Pontos Fortes:</b>\n${fortesHtml}\n` : ''}
+${atencaoHtml ? `<b>Pontos de Atenção:</b>\n${atencaoHtml}\n` : ''}
+🔗 <a href="${job.link}">Clique aqui para ver a vaga e se candidatar</a>
+`.trim();
+
+        const tgRes = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chat,
+            text: telegramMsg,
+            parse_mode: 'HTML',
+            disable_web_page_preview: false,
+          }),
+        });
+
+        const tgData: any = await tgRes.json();
+        if (tgRes.ok && tgData.ok) {
+          logs.push(`[${new Date().toLocaleTimeString()}] 📲 Mensagem entregue com sucesso no Telegram (Chat ID: ${chat})!`);
+        } else {
+          logs.push(`[${new Date().toLocaleTimeString()}] ⚠️ Telegram API retornou: ${tgData.description || 'Erro'}`);
+        }
+      } catch (tgErr: any) {
+        logs.push(`[${new Date().toLocaleTimeString()}] ⚠️ Falha na conexão com Telegram: ${tgErr.message}`);
+      }
     } else {
       logs.push(`[${new Date().toLocaleTimeString()}] ⚠️ Vaga reprovada (Score ${evaluation.score}/100).`);
     }
@@ -473,15 +612,19 @@ ${(job.descricao || '').slice(0, 8000)}
 
 // API: Send Telegram test
 app.post('/api/test_telegram', async (req, res) => {
-  const { botToken, chatId, job, evaluation } = req.body;
-  const token = botToken || process.env.TELEGRAM_BOT_TOKEN;
-  const chat = chatId || process.env.TELEGRAM_CHAT_ID;
+  const { botToken, chatId, job, evaluation } = req.body || {};
+  const token = String(botToken || process.env.TELEGRAM_BOT_TOKEN || '9297509711:AAE4O0WBStpjHFKCnTukYOQrqm6CEAi-VKY').replace(/['"]/g, '').trim();
+  let chat = String(chatId || process.env.TELEGRAM_CHAT_ID || '939664615').replace(/['"]/g, '').trim();
+  if (chat === '9297509711') chat = '939664615';
 
-  const sampleJob = job || {
-    titulo: 'Senior Full Stack & AI Engineer',
+  const sampleJob = job ? {
+    ...job,
+    link: normalizeJobLink(job.portal, job.link, job.id)
+  } : {
+    titulo: 'Senior Full Stack & AI Engineer (Teste em Tempo Real)',
     empresa: 'Cognitive Tech Labs',
     portal: 'LinkedIn',
-    link: 'https://linkedin.com/jobs/view/test-01',
+    link: 'https://www.linkedin.com/jobs/view/4482541880/',
   };
 
   const sampleEval = evaluation || {

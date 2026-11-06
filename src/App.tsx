@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Terminal,
   Cpu,
@@ -16,17 +16,36 @@ import {
   RefreshCw,
   Copy,
   Check,
-  ExternalLink,
-  ShieldAlert,
   Sparkles,
   Filter,
   Trash2,
   Sun,
   Moon,
+  ArrowUpRight,
+  AlertTriangle,
+  Plus,
+  X,
+  RotateCcw,
+  SlidersHorizontal,
+  Menu,
+  Search,
+  Briefcase,
+  Bot,
   ChevronRight,
   Code2,
-  Layers,
-  ArrowUpRight
+  MessageSquare,
+  BellRing,
+  Monitor,
+  Palette,
+  Clock,
+  Volume2,
+  VolumeX,
+  HardDrive,
+  Folder,
+  Sliders,
+  Tv,
+  HelpCircle,
+  ExternalLink
 } from 'lucide-react';
 
 interface Job {
@@ -54,9 +73,97 @@ interface EvaluationResult {
   pontos_atencao: string[];
 }
 
+type ThemeMode = 'dark' | 'light' | 'win95';
+type WindowState = 'normal' | 'minimized' | 'maximized';
+
+const DEFAULT_DISQUALIFY_LIST = [
+  'presencial',
+  'on-site',
+  'estágio',
+  'estagio',
+  'internship',
+  'intern',
+  'júnior',
+  'junior',
+  'jr',
+  'trainee',
+  'banco de talentos',
+  'banco de currículos'
+];
+
+const DEFAULT_SEARCH_TERMS_LIST = [
+  'Full Stack',
+  'AI Engineer',
+  'Desenvolvedor Python',
+  'Software Analyst'
+];
+
+const DEFAULT_CANDIDATE_PROFILE = `PERFIL DO CANDIDATO ALVO:
+- Especialidade: Desenvolvedor Full Stack e Engenheiro de IA
+- Tecnologias Principais: Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker
+- Modelo de Trabalho: Preferência 100% Remoto (PJ ou CLT)
+- Nível de Experiência: Pleno/Sênior/Especialista (vagas júnior ou estágio já foram filtradas)`;
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'simulator' | 'sandbox' | 'history' | 'code'>('simulator');
-  const [darkMode, setDarkMode] = useState<boolean>(true);
+  const [activeTab, setActiveTab] = useState<'monitor' | 'history' | 'filters' | 'sandbox' | 'telegram' | 'code'>('monitor');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [startMenuOpen, setStartMenuOpen] = useState<boolean>(false);
+  const [activeDropdown, setActiveDropdown] = useState<'file' | 'view' | 'options' | 'help' | null>(null);
+
+  // Win95 Specific Interactive Desktop State
+  const [windowState, setWindowState] = useState<WindowState>('normal');
+  const [aboutModalOpen, setAboutModalOpen] = useState<boolean>(false);
+  const [recycleModalOpen, setRecycleModalOpen] = useState<boolean>(false);
+  const [selectedDesktopIcon, setSelectedDesktopIcon] = useState<string | null>(null);
+
+  // Sound & CRT Retro Effects
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('ai_job_sound') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+
+  const [crtEnabled, setCrtEnabled] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('ai_job_crt') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  // Theme Mode State: High Contrast Dark, High Contrast Light, or Windows 95 Retro
+  const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
+    try {
+      const saved = localStorage.getItem('ai_job_theme');
+      if (saved === 'dark' || saved === 'light' || saved === 'win95') return saved;
+    } catch (e) {}
+    return 'dark';
+  });
+
+  // Filter & Custom Parameters State
+  const [disqualifyKeywords, setDisqualifyKeywords] = useState<string[]>(DEFAULT_DISQUALIFY_LIST);
+  const [newKeywordInput, setNewKeywordInput] = useState<string>('');
+  const [minScore, setMinScore] = useState<number>(75);
+  const [searchTerms, setSearchTerms] = useState<string[]>(DEFAULT_SEARCH_TERMS_LIST);
+  const [newSearchTermInput, setNewSearchTermInput] = useState<string>('');
+  const [candidateProfile, setCandidateProfile] = useState<string>(DEFAULT_CANDIDATE_PROFILE);
+  const [maxJobsToEval, setMaxJobsToEval] = useState<number>(15);
+  const [selectedAiModel, setSelectedAiModel] = useState<string>(() => {
+    try {
+      const saved = localStorage.getItem('ai_job_model');
+      if (saved) return saved;
+    } catch {}
+    return 'gemini-2.5-flash';
+  });
+  const [filtersSavedToast, setFiltersSavedToast] = useState<boolean>(false);
+
+  // Telegram credentials (configured for Felipe)
+  const [telegramToken, setTelegramToken] = useState<string>('9297509711:AAE4O0WBStpjHFKCnTukYOQrqm6CEAi-VKY');
+  const [telegramChatId, setTelegramChatId] = useState<string>('939664615');
+  const [telegramSending, setTelegramSending] = useState<boolean>(false);
+  const [telegramFeedback, setTelegramFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   // Stats & History
   const [seenJobs, setSeenJobs] = useState<Job[]>([]);
@@ -65,6 +172,7 @@ export default function App() {
   // Pipeline simulation state
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
   const [simulationLogs, setSimulationLogs] = useState<string[]>([]);
+  const [logFilter, setLogFilter] = useState<'all' | 'approved' | 'discarded' | 'errors'>('all');
   const [simulationResult, setSimulationResult] = useState<any>(null);
 
   // Sandbox state
@@ -72,7 +180,7 @@ export default function App() {
     titulo: 'Senior Full Stack & AI Engineer (Python / LlamaIndex / React)',
     empresa: 'NeuralFlow Labs',
     portal: 'LinkedIn',
-    link: 'https://www.linkedin.com/jobs/view/sample-01',
+    link: 'https://www.linkedin.com/jobs/view/4482541880/',
     descricao: `Estamos contratando Engenheiro de Software Full Stack e Engenheiro de IA Sênior.
 Requisitos:
 - Sólida experiência em Python, TypeScript e Node.js / NestJS.
@@ -89,29 +197,200 @@ Requisitos:
   const [selectedFile, setSelectedFile] = useState<string>('python_app/main.py');
   const [copiedFile, setCopiedFile] = useState<boolean>(false);
 
-  // Telegram test modal/drawer state
-  const [telegramStatus, setTelegramStatus] = useState<{ loading: boolean; message?: string; preview?: string }>({
-    loading: false
-  });
-
   // History search and filter
   const [historySearch, setHistorySearch] = useState<string>('');
   const [historyFilter, setHistoryFilter] = useState<'all' | 'approved' | 'rejected'>('all');
 
-  // Sync dark class on root document
+  // Live Windows 95 System Clock
+  const [systemTime, setSystemTime] = useState<string>(() =>
+    new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  );
+
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    const timer = setInterval(() => {
+      setSystemTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    }, 10000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Native Web Audio Synthesizer for Authentic Windows 95 Sound Effects
+  const playWin95Audio = (type: 'startup' | 'click' | 'chord' | 'ding' | 'recycle' | 'success') => {
+    if (!soundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      if (ctx.state === 'suspended') ctx.resume();
+
+      if (type === 'click') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(800, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + 0.03);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.03);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.035);
+      } else if (type === 'ding') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1046.5, ctx.currentTime);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.5);
+      } else if (type === 'chord' || type === 'startup') {
+        // Win95 Ethereal Chord Sequence (C major 9th Brian Eno ambient chord)
+        const notes = [261.63, 392.00, 523.25, 659.25, 783.99, 987.77, 1046.50];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          const start = ctx.currentTime + (idx * 0.1);
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+          gain.gain.setValueAtTime(0.12 / (idx + 1), start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 1.8);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 2.0);
+        });
+      } else if (type === 'recycle') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(70, ctx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.26);
+      } else if (type === 'success') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          const start = ctx.currentTime + (idx * 0.08);
+          gain.gain.setValueAtTime(0.15, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.35);
+        });
+      }
+    } catch {
+      // Audio fallback
     }
-  }, [darkMode]);
+  };
+
+  // Sync theme class on root document
+  useEffect(() => {
+    try {
+      localStorage.setItem('ai_job_theme', themeMode);
+    } catch (e) {}
+
+    const root = document.documentElement;
+    if (themeMode === 'dark') {
+      root.classList.add('dark');
+      root.classList.remove('win95');
+    } else if (themeMode === 'win95') {
+      root.classList.remove('dark');
+      root.classList.add('win95');
+      playWin95Audio('chord');
+    } else {
+      root.classList.remove('dark');
+      root.classList.remove('win95');
+    }
+  }, [themeMode]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ai_job_sound', String(soundEnabled));
+    } catch {}
+  }, [soundEnabled]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ai_job_crt', String(crtEnabled));
+    } catch {}
+  }, [crtEnabled]);
 
   // Load seen_jobs and python files on mount
   useEffect(() => {
     fetchSeenJobs();
     fetchPythonFiles();
+
+    try {
+      const savedKeywords = localStorage.getItem('ai_job_disqualify_keywords');
+      if (savedKeywords) setDisqualifyKeywords(JSON.parse(savedKeywords));
+      const savedMinScore = localStorage.getItem('ai_job_min_score');
+      if (savedMinScore) setMinScore(Number(savedMinScore));
+      const savedSearchTerms = localStorage.getItem('ai_job_search_terms');
+      if (savedSearchTerms) setSearchTerms(JSON.parse(savedSearchTerms));
+      const savedProfile = localStorage.getItem('ai_job_candidate_profile');
+      if (savedProfile) setCandidateProfile(savedProfile);
+      const savedModel = localStorage.getItem('ai_job_model');
+      if (savedModel) setSelectedAiModel(savedModel);
+    } catch (e) {
+      console.warn('Could not load filters from localStorage', e);
+    }
   }, []);
+
+  const saveFiltersToStorage = () => {
+    try {
+      localStorage.setItem('ai_job_disqualify_keywords', JSON.stringify(disqualifyKeywords));
+      localStorage.setItem('ai_job_min_score', String(minScore));
+      localStorage.setItem('ai_job_search_terms', JSON.stringify(searchTerms));
+      localStorage.setItem('ai_job_candidate_profile', candidateProfile);
+      localStorage.setItem('ai_job_model', selectedAiModel);
+      setFiltersSavedToast(true);
+      playWin95Audio('success');
+      setTimeout(() => setFiltersSavedToast(false), 2500);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const handleAddKeyword = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const clean = newKeywordInput.trim().toLowerCase();
+    if (clean && !disqualifyKeywords.includes(clean)) {
+      setDisqualifyKeywords([...disqualifyKeywords, clean]);
+      setNewKeywordInput('');
+      playWin95Audio('click');
+    }
+  };
+
+  const handleRemoveKeyword = (kw: string) => {
+    setDisqualifyKeywords(disqualifyKeywords.filter((k) => k !== kw));
+    playWin95Audio('click');
+  };
+
+  const handleAddSearchTerm = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const clean = newSearchTermInput.trim();
+    if (clean && !searchTerms.includes(clean)) {
+      setSearchTerms([...searchTerms, clean]);
+      setNewSearchTermInput('');
+      playWin95Audio('click');
+    }
+  };
+
+  const handleRemoveSearchTerm = (term: string) => {
+    setSearchTerms(searchTerms.filter((t) => t !== term));
+    playWin95Audio('click');
+  };
 
   const fetchSeenJobs = async () => {
     setLoadingHistory(true);
@@ -142,57 +421,132 @@ Requisitos:
 
   const handleRunSimulation = async () => {
     setIsSimulating(true);
-    setSimulationLogs(['Iniciando execução do pipeline...']);
+    setSimulationLogs(['[START] Iniciando pipeline de automação (LinkedIn & Indeed)...']);
     setSimulationResult(null);
+    playWin95Audio('click');
 
     try {
       const res = await fetch('/api/simulate_pipeline', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({})
+        body: JSON.stringify({
+          telegramBotToken: telegramToken,
+          telegramChatId: telegramChatId,
+          disqualifyKeywords,
+          minScore,
+          searchTerms,
+          candidateProfile,
+          maxJobsToEval,
+          model: selectedAiModel
+        })
       });
       const data = await res.json();
 
       if (data.success) {
         setSimulationLogs(data.logs || []);
         setSimulationResult(data);
-        fetchSeenJobs(); // Refresh seen history
+        fetchSeenJobs();
+        playWin95Audio('success');
       } else {
         setSimulationLogs((prev) => [...prev, `[ERRO] Falha ao rodar simulação: ${data.error || 'Erro desconhecido'}`]);
+        playWin95Audio('ding');
       }
     } catch (err: any) {
       setSimulationLogs((prev) => [...prev, `[ERRO] Falha de conexão: ${err.message}`]);
+      playWin95Audio('ding');
     } finally {
       setIsSimulating(false);
+    }
+  };
+
+  const handleTestTelegramNotification = async () => {
+    setTelegramSending(true);
+    setTelegramFeedback(null);
+    playWin95Audio('click');
+
+    try {
+      const res = await fetch('/api/test_telegram', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          botToken: telegramToken,
+          chatId: telegramChatId,
+          job: {
+            titulo: 'Senior Full Stack & AI Engineer (Teste em Tempo Real)',
+            empresa: 'AI Automation Labs',
+            portal: 'LinkedIn',
+            link: 'https://www.linkedin.com/jobs/view/4482541880/'
+          },
+          evaluation: {
+            score: 95,
+            resumo_motivo: 'Teste disparado com sucesso! Vaga altamente compatível com Full Stack Python, IA generativa e 100% Remota.',
+            pontos_fortes: ['Python & TypeScript', 'Engenharia de IA & RAG', '100% Remoto'],
+            pontos_atencao: ['Mensagem de teste de conectividade']
+          }
+        })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        setTelegramFeedback({
+          type: 'success',
+          message: 'Alerta enviado! Verifique seu app no Telegram (@minhasvagastechbot).'
+        });
+        playWin95Audio('success');
+      } else {
+        setTelegramFeedback({
+          type: 'error',
+          message: data.error || 'Falha ao enviar mensagem no Telegram. Verifique Token e Chat ID.'
+        });
+        playWin95Audio('ding');
+      }
+    } catch (err: any) {
+      setTelegramFeedback({
+        type: 'error',
+        message: `Erro de conexão: ${err.message}`
+      });
+      playWin95Audio('ding');
+    } finally {
+      setTelegramSending(false);
     }
   };
 
   const handleEvaluateSandbox = async () => {
     setEvaluatingSandbox(true);
     setSandboxEvaluation(null);
+    playWin95Audio('click');
 
     try {
       const res = await fetch('/api/evaluate_job', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ job: sandboxJob })
+        body: JSON.stringify({
+          job: sandboxJob,
+          disqualifyKeywords,
+          minScore,
+          candidateProfile,
+          model: selectedAiModel
+        })
       });
       const data = await res.json();
 
       if (data.success && data.evaluation) {
         setSandboxEvaluation(data.evaluation);
+        playWin95Audio('chord');
       } else {
         alert(data.error || 'Falha ao avaliar vaga com Gemini');
+        playWin95Audio('ding');
       }
     } catch (err: any) {
       alert(`Erro na requisição: ${err.message}`);
+      playWin95Audio('ding');
     } finally {
       setEvaluatingSandbox(false);
     }
   };
 
   const handleClearHistory = async () => {
-    if (!window.confirm('Tem certeza de que deseja limpar o histórico de seen_jobs.json?')) return;
+    playWin95Audio('recycle');
     try {
       const res = await fetch('/api/seen_jobs', {
         method: 'POST',
@@ -202,920 +556,2777 @@ Requisitos:
       const data = await res.json();
       if (data.success) {
         setSeenJobs([]);
+        setSimulationLogs((prev) => [
+          ...prev,
+          `[${new Date().toLocaleTimeString()}] 🗑️ Histórico de seen_jobs.json foi limpo (0 registros).`
+        ]);
+        setRecycleModalOpen(false);
+        playWin95Audio('recycle');
       }
     } catch (err) {
       console.error(err);
+      alert('Erro ao limpar histórico.');
     }
   };
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
     setCopiedFile(true);
+    playWin95Audio('click');
     setTimeout(() => setCopiedFile(false), 2000);
   };
 
-  const approvedSeenCount = seenJobs.filter((j) => j.aprovado).length;
+  const approvedSeenCount = useMemo(() => seenJobs.filter((j) => j.aprovado).length, [seenJobs]);
+  const rejectedSeenCount = useMemo(() => seenJobs.filter((j) => !j.aprovado).length, [seenJobs]);
+
+  const filteredLogs = useMemo(() => {
+    if (logFilter === 'all') return simulationLogs;
+    if (logFilter === 'approved') return simulationLogs.filter((l) => l.includes('APROVADA') || l.includes('entregue') || l.includes('Disparando'));
+    if (logFilter === 'discarded') return simulationLogs.filter((l) => l.includes('descartou') || l.includes('❌') || l.includes('Ignorando'));
+    if (logFilter === 'errors') return simulationLogs.filter((l) => l.includes('[ERRO]') || l.includes('⚠️'));
+    return simulationLogs;
+  }, [simulationLogs, logFilter]);
+
+  const tabTitles: Record<string, string> = {
+    monitor: 'Execução & Monitor',
+    history: 'Vagas & Histórico',
+    filters: 'Filtros & Parâmetros',
+    sandbox: 'Sandbox Gemini 2.5 Flash',
+    telegram: 'Telegram Bot (@minhasvagastechbot)',
+    code: 'Código Python & CI/CD'
+  };
+
+  const isWin95 = themeMode === 'win95';
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors">
-      {/* Top Bar Contract (3 zones, 1 row) */}
-      <header className="flex items-center justify-between gap-8 px-6 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur sticky top-0 z-40">
-        {/* Zone 1: Single text element wordmark */}
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm">
-            <Cpu className="w-4 h-4" />
+    <div
+      className={`min-h-screen flex flex-col font-sans transition-colors relative ${
+        isWin95
+          ? 'bg-[#008080] text-black pb-12 select-none'
+          : 'bg-[#030712] dark:bg-[#030712] text-slate-100 dark:text-slate-100 selection:bg-blue-600 selection:text-white'
+      } ${themeMode === 'light' ? '!bg-white !text-slate-950' : ''}`}
+      onClick={() => {
+        if (activeDropdown) setActiveDropdown(null);
+      }}
+    >
+      {/* Optional CRT Scanlines Filter Overlay */}
+      {isWin95 && crtEnabled && <div className="win95-crt-overlay" />}
+
+
+      {/* Win95 Desktop Icons Layer (Visible on large screens) */}
+      {isWin95 && (
+        <div className="absolute top-2 left-2 z-0 hidden lg:flex flex-col gap-4 select-none">
+          <div
+            className={`win95-desktop-icon ${selectedDesktopIcon === 'computer' ? 'selected' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedDesktopIcon('computer');
+              playWin95Audio('click');
+            }}
+            onDoubleClick={() => {
+              setAboutModalOpen(true);
+              playWin95Audio('chord');
+            }}
+          >
+            <div className="text-2xl mb-1">💻</div>
+            <span className="leading-tight">Meu Computador</span>
           </div>
-          <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
-            AI Job Hunter
-          </span>
+
+          <div
+            className={`win95-desktop-icon ${selectedDesktopIcon === 'monitor' ? 'selected' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedDesktopIcon('monitor');
+              playWin95Audio('click');
+            }}
+            onDoubleClick={() => {
+              setActiveTab('monitor');
+              setWindowState('normal');
+              playWin95Audio('chord');
+            }}
+          >
+            <div className="text-2xl mb-1">⚡</div>
+            <span className="leading-tight">JobHunter.exe</span>
+          </div>
+
+          <div
+            className={`win95-desktop-icon ${selectedDesktopIcon === 'history' ? 'selected' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedDesktopIcon('history');
+              playWin95Audio('click');
+            }}
+            onDoubleClick={() => {
+              setActiveTab('history');
+              setWindowState('normal');
+              playWin95Audio('chord');
+            }}
+          >
+            <div className="text-2xl mb-1">📋</div>
+            <span className="leading-tight">Vagas.db</span>
+          </div>
+
+          <div
+            className={`win95-desktop-icon ${selectedDesktopIcon === 'filters' ? 'selected' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedDesktopIcon('filters');
+              playWin95Audio('click');
+            }}
+            onDoubleClick={() => {
+              setActiveTab('filters');
+              setWindowState('normal');
+              playWin95Audio('chord');
+            }}
+          >
+            <div className="text-2xl mb-1">⚙️</div>
+            <span className="leading-tight">Filtros.cpl</span>
+          </div>
+
+          <div
+            className={`win95-desktop-icon ${selectedDesktopIcon === 'telegram' ? 'selected' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedDesktopIcon('telegram');
+              playWin95Audio('click');
+            }}
+            onDoubleClick={() => {
+              setActiveTab('telegram');
+              setWindowState('normal');
+              playWin95Audio('chord');
+            }}
+          >
+            <div className="text-2xl mb-1">✈️</div>
+            <span className="leading-tight">Telegram.lnk</span>
+          </div>
+
+          <div
+            className={`win95-desktop-icon ${selectedDesktopIcon === 'gemini' ? 'selected' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedDesktopIcon('gemini');
+              playWin95Audio('click');
+            }}
+            onDoubleClick={() => {
+              setActiveTab('sandbox');
+              setWindowState('normal');
+              playWin95Audio('chord');
+            }}
+          >
+            <div className="text-2xl mb-1">🤖</div>
+            <span className="leading-tight">Gemini 2.5</span>
+          </div>
+
+          <div
+            className={`win95-desktop-icon ${selectedDesktopIcon === 'recycle' ? 'selected' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedDesktopIcon('recycle');
+              playWin95Audio('click');
+            }}
+            onDoubleClick={() => {
+              setRecycleModalOpen(true);
+              playWin95Audio('recycle');
+            }}
+          >
+            <div className="text-2xl mb-1">{seenJobs.length > 0 ? '🗑️' : '🗑️'}</div>
+            <span className="leading-tight">Lixeira ({seenJobs.length})</span>
+          </div>
         </div>
+      )}
 
-        {/* Zone 2: Navigation Links / Tabs */}
-        <nav className="hidden md:flex items-center gap-1">
-          <button
-            onClick={() => setActiveTab('simulator')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-              activeTab === 'simulator'
-                ? 'bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 font-semibold'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            Pipeline Runner
-          </button>
-          <button
-            onClick={() => setActiveTab('sandbox')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-              activeTab === 'sandbox'
-                ? 'bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 font-semibold'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            Gemini Evaluator Sandbox
-          </button>
-          <button
-            onClick={() => setActiveTab('history')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-              activeTab === 'history'
-                ? 'bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 font-semibold'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            seen_jobs.json ({seenJobs.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('code')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-              activeTab === 'code'
-                ? 'bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 font-semibold'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            Python &amp; GitHub Actions Code
-          </button>
-        </nav>
-
-        {/* Zone 3: Primary Action & Controls */}
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="p-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            title={darkMode ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
-            aria-label="Alternar tema"
-          >
-            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-
-          <button
-            onClick={handleRunSimulation}
-            disabled={isSimulating}
-            className="flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-lg transition-colors whitespace-nowrap disabled:opacity-50 shadow-sm"
-          >
-            {isSimulating ? (
-              <>
-                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                <span>Executando...</span>
-              </>
-            ) : (
-              <>
-                <Play className="w-3.5 h-3.5 fill-white" />
-                <span>Executar Pipeline</span>
-              </>
+      {/* Main Workspace Layout */}
+      <div className="flex-1 flex min-w-0">
+        {/* Modern Sidebar (only shown in Dark/Light themes; in Win95 we use the authentic desktop & taskbar window model) */}
+        {!isWin95 && (
+          <>
+            {/* Mobile Drawer Backdrop - clean dark curtain strictly behind sidebar (z-40 vs z-50), no glass blur */}
+            {mobileMenuOpen && (
+              <div
+                className="fixed inset-0 bg-black/75 z-40 lg:hidden transition-opacity duration-200"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Fechar menu"
+              />
             )}
-          </button>
-        </div>
-      </header>
 
-      {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-        {/* KPI Strip */}
-        <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Vagas no Histórico</span>
-            <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-                {seenJobs.length}
-              </span>
-              <span className="text-xs text-slate-400 dark:text-slate-500">seen_jobs.json</span>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Vagas Aprovadas (Score ≥ 75)</span>
-            <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-2xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
-                {approvedSeenCount}
-              </span>
-              <span className="text-xs text-slate-400 dark:text-slate-500">Notificadas no Telegram</span>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Modelo Avaliador</span>
-            <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-lg font-bold font-mono text-blue-600 dark:text-blue-400">
-                gemini-2.5-flash
-              </span>
-            </div>
-            <span className="text-xs text-slate-400 dark:text-slate-500">JSON Schema estrito</span>
-          </div>
-
-          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Automação GitHub Actions</span>
-            <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-lg font-bold text-slate-900 dark:text-white">
-                Cron a cada 6h
-              </span>
-            </div>
-            <span className="text-xs text-slate-400 dark:text-slate-500">0 */6 * * *</span>
-          </div>
-        </section>
-
-        {/* Tab 1: Simulator & Live Execution */}
-        {activeTab === 'simulator' && (
-          <div className="space-y-6">
-            {/* Pipeline Step Overview */}
-            <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <h2 className="text-sm font-bold tracking-tight text-slate-900 dark:text-white uppercase mb-4">
-                Fluxo de Execução da Automação
-              </h2>
-
-              <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
-                  <div className="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">1. Raspagem</div>
-                  <div className="text-xs font-medium text-slate-900 dark:text-slate-200">LinkedIn &amp; Indeed</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                    JobSpy: "Full Stack", "AI Engineer", "Python", "Remote/Brasil"
+            <aside
+              className={`fixed lg:sticky top-0 left-0 h-screen w-64 flex flex-col justify-between shrink-0 z-50 transition-transform duration-200 shadow-2xl lg:shadow-none ${
+                mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+              } ${
+                themeMode === 'light'
+                  ? 'bg-slate-50 border-r-2 border-slate-300 text-slate-900'
+                  : 'bg-[#080d1a] border-r-2 border-slate-800/90 text-slate-100'
+              }`}
+            >
+            <div className="flex flex-col h-full overflow-y-auto">
+              <div
+                className={`p-4 border-b flex items-center justify-between ${
+                  themeMode === 'light' ? 'border-slate-300 bg-white' : 'border-slate-800 bg-[#0c1324]'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-xs">
+                    <Cpu className="w-4.5 h-4.5" />
+                  </div>
+                  <div>
+                    <h1 className="text-sm font-bold tracking-tight leading-tight">
+                      AI Job Hunter
+                    </h1>
+                    <div className={`text-[11px] font-medium ${themeMode === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
+                      Automação Remota · Brasil
+                    </div>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
-                  <div className="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">2. Deduplicação</div>
-                  <div className="text-xs font-medium text-slate-900 dark:text-slate-200">seen_jobs.json</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                    Ignora se ID ou link já existem (O(1) set lookup)
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="lg:hidden text-slate-400 hover:text-slate-600 p-1"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Navigation Links Grouped */}
+              <nav className="p-3 space-y-5 flex-1">
+                <div>
+                  <div className={`px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider ${themeMode === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>
+                    Operação &amp; Pipeline
+                  </div>
+                  <div className="space-y-1">
+                    <button
+                      onClick={() => {
+                        setActiveTab('monitor');
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold rounded-lg transition-all ${
+                        activeTab === 'monitor'
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : themeMode === 'light'
+                          ? 'text-slate-800 hover:bg-slate-200'
+                          : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Terminal className="w-4 h-4 shrink-0" />
+                        <span>Execução &amp; Monitor</span>
+                      </div>
+                      {isSimulating && (
+                        <RefreshCw className="w-3.5 h-3.5 animate-spin text-amber-400" />
+                      )}
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setActiveTab('history');
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold rounded-lg transition-all ${
+                        activeTab === 'history'
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : themeMode === 'light'
+                          ? 'text-slate-800 hover:bg-slate-200'
+                          : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <History className="w-4 h-4 shrink-0" />
+                        <span>Vagas &amp; Histórico</span>
+                      </div>
+                      <span className={`font-mono text-[11px] font-bold px-1.5 py-0.5 rounded ${activeTab === 'history' ? 'bg-blue-800 text-white' : themeMode === 'light' ? 'bg-slate-200 text-slate-800' : 'bg-slate-800 text-slate-200'}`}>
+                        {seenJobs.length}
+                      </span>
+                    </button>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
-                  <div className="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">3. Pré-Filtro</div>
-                  <div className="text-xs font-medium text-slate-900 dark:text-slate-200">Opt-out em Python</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                    Descarta "Presencial", "Estágio", "Internship", "Júnior"
+                <div>
+                  <div className={`px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider ${themeMode === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>
+                    Inteligência &amp; Filtros
+                  </div>
+                  <div className="space-y-1">
+                    <button
+                      onClick={() => {
+                        setActiveTab('filters');
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold rounded-lg transition-all ${
+                        activeTab === 'filters'
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : themeMode === 'light'
+                          ? 'text-slate-800 hover:bg-slate-200'
+                          : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <SlidersHorizontal className="w-4 h-4 shrink-0" />
+                        <span>Filtros &amp; Parâmetros</span>
+                      </div>
+                      <span className="font-mono text-[10px] font-bold text-emerald-400">
+                        ≥ {minScore}
+                      </span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setActiveTab('sandbox');
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold rounded-lg transition-all ${
+                        activeTab === 'sandbox'
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : themeMode === 'light'
+                          ? 'text-slate-800 hover:bg-slate-200'
+                          : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Sparkles className="w-4 h-4 shrink-0" />
+                        <span>Sandbox Gemini</span>
+                      </div>
+                    </button>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
-                  <div className="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">4. Avaliação IA</div>
-                  <div className="text-xs font-medium text-slate-900 dark:text-slate-200">Gemini 2.5 Flash</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                    Compara com perfil Full Stack + IA e gera score 0-100
+                <div>
+                  <div className={`px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider ${themeMode === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>
+                    Integrações &amp; Código
+                  </div>
+                  <div className="space-y-1">
+                    <button
+                      onClick={() => {
+                        setActiveTab('telegram');
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold rounded-lg transition-all ${
+                        activeTab === 'telegram'
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : themeMode === 'light'
+                          ? 'text-slate-800 hover:bg-slate-200'
+                          : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <MessageSquare className="w-4 h-4 shrink-0" />
+                        <span>Telegram Bot</span>
+                      </div>
+                      <span className="w-2 h-2 rounded-full bg-emerald-500" title="Ativo" />
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setActiveTab('code');
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold rounded-lg transition-all ${
+                        activeTab === 'code'
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : themeMode === 'light'
+                          ? 'text-slate-800 hover:bg-slate-200'
+                          : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <FileCode className="w-4 h-4 shrink-0" />
+                        <span>Scripts &amp; CI/CD</span>
+                      </div>
+                    </button>
                   </div>
                 </div>
+              </nav>
 
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
-                  <div className="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">5. Alerta &amp; Histórico</div>
-                  <div className="text-xs font-medium text-slate-900 dark:text-slate-200">Telegram &amp; Git</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                    Se Score ≥ 75, envia HTML via Bot API e persiste no repo
+              {/* Sidebar Footer */}
+              <div
+                className={`p-3 border-t space-y-2.5 ${
+                  themeMode === 'light' ? 'border-slate-300 bg-white' : 'border-slate-800 bg-[#0a1020]'
+                }`}
+              >
+                <div
+                  className={`p-2 rounded text-[11px] space-y-1.5 ${
+                    themeMode === 'light'
+                      ? 'bg-slate-100 border border-slate-300 text-slate-800'
+                      : 'bg-slate-900 border border-slate-800 text-slate-200'
+                  }`}
+                >
+                  <div className="flex items-center justify-between font-semibold">
+                    <span>@minhasvagastechbot</span>
+                    <span className="text-emerald-500 text-[10px] flex items-center gap-1 font-bold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" /> ONLINE
+                    </span>
+                  </div>
+                  <div className="font-mono text-[10px] text-slate-500">
+                    Chat ID: {telegramChatId}
+                  </div>
+                  <button
+                    onClick={handleTestTelegramNotification}
+                    disabled={telegramSending}
+                    className="w-full py-1 text-[11px] bg-emerald-600 hover:bg-emerald-500 text-white rounded font-semibold flex items-center justify-center gap-1.5 transition-all"
+                  >
+                    <Send className="w-3 h-3" />
+                    <span>{telegramSending ? 'Enviando...' : 'Testar Telegram'}</span>
+                  </button>
+                </div>
+
+                {/* Theme Selector Widget */}
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1">
+                    <Palette className="w-3 h-3" />
+                    <span>Tema da Interface</span>
+                  </div>
+                  <div className={`grid grid-cols-3 gap-1 p-1 rounded ${themeMode === 'light' ? 'bg-slate-200' : 'bg-slate-900 border border-slate-800'}`}>
+                    <button
+                      onClick={() => setThemeMode('dark')}
+                      className={`py-1 text-[11px] font-bold rounded transition-colors flex items-center justify-center gap-1 ${
+                        themeMode === 'dark' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <Moon className="w-3 h-3" />
+                      <span>Dark</span>
+                    </button>
+                    <button
+                      onClick={() => setThemeMode('light')}
+                      className={`py-1 text-[11px] font-bold rounded transition-colors flex items-center justify-center gap-1 ${
+                        themeMode === 'light' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <Sun className="w-3 h-3" />
+                      <span>Light</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setThemeMode('win95');
+                        setMobileMenuOpen(false);
+                      }}
+                      className="py-1 text-[11px] font-bold rounded text-slate-400 hover:text-white flex items-center justify-center gap-1"
+                    >
+                      <span>🪟</span>
+                      <span>Win95</span>
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
+          </aside>
+        </>
+      )}
 
-            {/* Live Terminal Logs */}
-            <div className="p-5 rounded-xl bg-slate-900 text-slate-100 border border-slate-800 shadow-md">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
-                <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-emerald-400" />
-                  <span className="text-xs font-mono font-semibold tracking-wide">
-                    Live Execution Logs (Python Pipeline)
-                  </span>
+        {/* Main Content Area */}
+        <div className={`flex-1 flex flex-col min-w-0 ${isWin95 ? 'lg:pl-24' : ''}`}>
+          {/* WINDOWS 95 RETRO WINDOW CHROME */}
+          {isWin95 ? (
+            <div
+              className={`win95-window m-2 flex flex-col transition-all duration-150 ${
+                windowState === 'minimized'
+                  ? 'hidden'
+                  : windowState === 'maximized'
+                  ? 'fixed inset-2 bottom-12 z-20 m-0'
+                  : 'shadow-2xl'
+              }`}
+            >
+              {/* Authentic Win95 Title Bar */}
+              <div className="win95-titlebar flex items-center justify-between text-xs select-none">
+                <div className="flex items-center gap-2 font-bold tracking-wide">
+                  <span className="text-sm">🪟</span>
+                  <span>AI Job Hunter Pro 95 - [{tabTitles[activeTab]}]</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => {
+                      setWindowState('minimized');
+                      playWin95Audio('click');
+                    }}
+                    className="win95-titlebar-btn w-4 h-4 flex items-center justify-center font-bold text-[10px]"
+                    title="Minimizar para Barra de Tarefas"
+                  >
+                    _
+                  </button>
+                  <button
+                    onClick={() => {
+                      setWindowState(windowState === 'maximized' ? 'normal' : 'maximized');
+                      playWin95Audio('click');
+                    }}
+                    className="win95-titlebar-btn w-4 h-4 flex items-center justify-center font-bold text-[10px]"
+                    title={windowState === 'maximized' ? 'Restaurar Tamanho' : 'Maximizar'}
+                  >
+                    {windowState === 'maximized' ? '❐' : '□'}
+                  </button>
+                  <button
+                    onClick={() => {
+                      setAboutModalOpen(true);
+                      playWin95Audio('ding');
+                    }}
+                    className="win95-titlebar-btn w-4 h-4 flex items-center justify-center font-bold text-[10px]"
+                    title="Sobre / Fechar"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+
+              {/* Windows 95 Menu Bar with Working Dropdowns */}
+              <div className="relative flex items-center gap-1 px-1 py-0.5 text-xs text-black border-b border-[#808080] bg-[#c0c0c0] select-none font-sans">
+                {activeDropdown && (
+                  <div
+                    className="fixed inset-0 z-40 bg-transparent"
+                    onClick={() => setActiveDropdown(null)}
+                  />
+                )}
+                {/* Arquivo Menu */}
+                <div className="relative">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveDropdown(activeDropdown === 'file' ? null : 'file');
+                      playWin95Audio('click');
+                    }}
+                    className={`px-2 py-0.5 hover:bg-[#000080] hover:text-white cursor-pointer ${activeDropdown === 'file' ? 'bg-[#000080] text-white' : ''}`}
+                  >
+                    <u>A</u>rquivo
+                  </button>
+                  {activeDropdown === 'file' && (
+                    <div className="absolute top-full left-0 w-48 win95-box-raised bg-[#c0c0c0] shadow-xl z-50 py-1 text-black font-sans text-xs">
+                      <div
+                        onClick={() => {
+                          handleRunSimulation();
+                          setActiveDropdown(null);
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer flex items-center justify-between"
+                      >
+                        <span>▶ Executar Varredura</span>
+                        <span className="text-[10px] text-slate-500 font-mono">F5</span>
+                      </div>
+                      <div
+                        onClick={() => {
+                          setRecycleModalOpen(true);
+                          setActiveDropdown(null);
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                      >
+                        🗑️ Esvaziar Vagas Vistas...
+                      </div>
+                      <div className="border-t border-[#808080] my-1" />
+                      <div
+                        onClick={() => {
+                          setThemeMode('dark');
+                          setActiveDropdown(null);
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                      >
+                        Sair para Modo Moderno
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Exibir Menu */}
+                <div className="relative">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveDropdown(activeDropdown === 'view' ? null : 'view');
+                      playWin95Audio('click');
+                    }}
+                    className={`px-2 py-0.5 hover:bg-[#000080] hover:text-white cursor-pointer ${activeDropdown === 'view' ? 'bg-[#000080] text-white' : ''}`}
+                  >
+                    <u>E</u>xibir
+                  </button>
+                  {activeDropdown === 'view' && (
+                    <div className="absolute top-full left-0 w-52 win95-box-raised bg-[#c0c0c0] shadow-xl z-50 py-1 text-black font-sans text-xs">
+                      <div
+                        onClick={() => {
+                          setActiveTab('monitor');
+                          setActiveDropdown(null);
+                          playWin95Audio('click');
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                      >
+                        ⚡ 1. Execução &amp; Monitor
+                      </div>
+                      <div
+                        onClick={() => {
+                          setActiveTab('history');
+                          setActiveDropdown(null);
+                          playWin95Audio('click');
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                      >
+                        📋 2. Vagas &amp; Histórico
+                      </div>
+                      <div
+                        onClick={() => {
+                          setActiveTab('filters');
+                          setActiveDropdown(null);
+                          playWin95Audio('click');
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                      >
+                        🎯 3. Filtros &amp; Parâmetros
+                      </div>
+                      <div
+                        onClick={() => {
+                          setActiveTab('sandbox');
+                          setActiveDropdown(null);
+                          playWin95Audio('click');
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                      >
+                        🧪 4. Sandbox Gemini
+                      </div>
+                      <div
+                        onClick={() => {
+                          setActiveTab('telegram');
+                          setActiveDropdown(null);
+                          playWin95Audio('click');
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                      >
+                        ✈️ 5. Telegram Bot
+                      </div>
+                      <div
+                        onClick={() => {
+                          setActiveTab('code');
+                          setActiveDropdown(null);
+                          playWin95Audio('click');
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                      >
+                        📦 6. Scripts Python &amp; CI/CD
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Opções Menu */}
+                <div className="relative">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveDropdown(activeDropdown === 'options' ? null : 'options');
+                      playWin95Audio('click');
+                    }}
+                    className={`px-2 py-0.5 hover:bg-[#000080] hover:text-white cursor-pointer ${activeDropdown === 'options' ? 'bg-[#000080] text-white' : ''}`}
+                  >
+                    <u>O</u>pções
+                  </button>
+                  {activeDropdown === 'options' && (
+                    <div className="absolute top-full left-0 w-56 win95-box-raised bg-[#c0c0c0] shadow-xl z-50 py-1 text-black font-sans text-xs">
+                      <div
+                        onClick={() => {
+                          setSoundEnabled(!soundEnabled);
+                          playWin95Audio('click');
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer flex items-center justify-between"
+                      >
+                        <span>Efeitos Sonoros Retrô</span>
+                        <span className="font-bold">{soundEnabled ? '✓' : ''}</span>
+                      </div>
+                      <div
+                        onClick={() => {
+                          setCrtEnabled(!crtEnabled);
+                          playWin95Audio('click');
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer flex items-center justify-between"
+                      >
+                        <span>Filtro CRT Scanlines</span>
+                        <span className="font-bold">{crtEnabled ? '✓' : ''}</span>
+                      </div>
+                      <div className="border-t border-[#808080] my-1" />
+                      <div
+                        onClick={() => setThemeMode('dark')}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                      >
+                        Mudar para Tema Escuro
+                      </div>
+                      <div
+                        onClick={() => setThemeMode('light')}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                      >
+                        Mudar para Tema Claro
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Ajuda Menu */}
+                <div className="relative">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveDropdown(activeDropdown === 'help' ? null : 'help');
+                      playWin95Audio('click');
+                    }}
+                    className={`px-2 py-0.5 hover:bg-[#000080] hover:text-white cursor-pointer ${activeDropdown === 'help' ? 'bg-[#000080] text-white' : ''}`}
+                  >
+                    A<u>j</u>uda
+                  </button>
+                  {activeDropdown === 'help' && (
+                    <div className="absolute top-full left-0 w-56 win95-box-raised bg-[#c0c0c0] shadow-xl z-50 py-1 text-black font-sans text-xs">
+                      <div
+                        onClick={() => {
+                          setAboutModalOpen(true);
+                          setActiveDropdown(null);
+                          playWin95Audio('chord');
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer font-bold"
+                      >
+                        🪟 Sobre o AI Job Hunter 95...
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Windows 95 Quick Icon Toolbar */}
+              <div className="flex flex-wrap items-center justify-between p-1.5 border-b border-[#808080] bg-[#c0c0c0] gap-2">
+                <div className="flex items-center gap-1.5 flex-wrap">
                   <button
                     onClick={handleRunSimulation}
                     disabled={isSimulating}
-                    className="px-2.5 py-1 text-xs font-medium bg-blue-600 hover:bg-blue-700 text-white rounded transition-colors disabled:opacity-50"
+                    className="win95-btn px-2.5 py-1 text-xs font-bold flex items-center gap-1"
+                    title="Iniciar varredura nos portais de emprego"
                   >
-                    {isSimulating ? 'Executando...' : 'Iniciar Teste'}
+                    <Play className="w-3 h-3 fill-current" />
+                    <span>Executar</span>
+                  </button>
+
+                  <button
+                    onClick={handleTestTelegramNotification}
+                    disabled={telegramSending}
+                    className="win95-btn px-2.5 py-1 text-xs font-bold flex items-center gap-1"
+                    title="Testar envio imediato no Telegram"
+                  >
+                    <Send className="w-3 h-3" />
+                    <span>Telegram</span>
+                  </button>
+
+                  <button
+                    onClick={() => setRecycleModalOpen(true)}
+                    className="win95-btn px-2.5 py-1 text-xs font-bold flex items-center gap-1"
+                    title="Zerar vagas vistas do histórico"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    <span>Limpar</span>
+                  </button>
+
+                  <div className="h-4 border-l border-[#808080] mx-0.5" />
+
+                  <button
+                    onClick={() => {
+                      setSoundEnabled(!soundEnabled);
+                      playWin95Audio('click');
+                    }}
+                    className={`win95-btn px-2 py-1 text-xs font-bold flex items-center gap-1 ${!soundEnabled ? 'opacity-60' : ''}`}
+                    title={soundEnabled ? 'Desativar Som Retrô' : 'Ativar Som Retrô'}
+                  >
+                    {soundEnabled ? <Volume2 className="w-3 h-3" /> : <VolumeX className="w-3 h-3" />}
+                    <span>{soundEnabled ? 'Som: ON' : 'Som: OFF'}</span>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      setCrtEnabled(!crtEnabled);
+                      playWin95Audio('click');
+                    }}
+                    className={`win95-btn px-2 py-1 text-xs font-bold flex items-center gap-1 ${crtEnabled ? 'win95-btn-active bg-[#dfdfdf]' : ''}`}
+                    title="Alternar efeito de monitor CRT / Scanlines"
+                  >
+                    <Tv className="w-3 h-3" />
+                    <span>CRT: {crtEnabled ? 'ON' : 'OFF'}</span>
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <div className="win95-sunken px-2 py-0.5 text-xs font-mono font-bold bg-white text-black flex items-center gap-2">
+                    <span>Score: <b>≥ {minScore}</b></span>
+                    <span>·</span>
+                    <span>Vistas: <b>{seenJobs.length}</b></span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Windows 95 Property Sheet Tabs (Authentic TabControl) */}
+              <div className="pt-2 px-2 bg-[#c0c0c0] flex items-end gap-1 border-b-2 border-white select-none overflow-x-auto">
+                <button
+                  onClick={() => {
+                    setActiveTab('monitor');
+                    playWin95Audio('click');
+                  }}
+                  className={`px-3 py-1 text-xs rounded-t ${
+                    activeTab === 'monitor' ? 'win95-tab-active' : 'win95-tab hover:bg-[#d0d0d0]'
+                  }`}
+                >
+                  ⚡ Execução &amp; Monitor
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTab('history');
+                    playWin95Audio('click');
+                  }}
+                  className={`px-3 py-1 text-xs rounded-t ${
+                    activeTab === 'history' ? 'win95-tab-active' : 'win95-tab hover:bg-[#d0d0d0]'
+                  }`}
+                >
+                  📋 Vagas &amp; Histórico ({seenJobs.length})
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTab('filters');
+                    playWin95Audio('click');
+                  }}
+                  className={`px-3 py-1 text-xs rounded-t ${
+                    activeTab === 'filters' ? 'win95-tab-active' : 'win95-tab hover:bg-[#d0d0d0]'
+                  }`}
+                >
+                  🎯 Filtros &amp; Parâmetros
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTab('sandbox');
+                    playWin95Audio('click');
+                  }}
+                  className={`px-3 py-1 text-xs rounded-t ${
+                    activeTab === 'sandbox' ? 'win95-tab-active' : 'win95-tab hover:bg-[#d0d0d0]'
+                  }`}
+                >
+                  🧪 Sandbox Gemini
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTab('telegram');
+                    playWin95Audio('click');
+                  }}
+                  className={`px-3 py-1 text-xs rounded-t ${
+                    activeTab === 'telegram' ? 'win95-tab-active' : 'win95-tab hover:bg-[#d0d0d0]'
+                  }`}
+                >
+                  ✈️ Telegram Bot
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTab('code');
+                    playWin95Audio('click');
+                  }}
+                  className={`px-3 py-1 text-xs rounded-t ${
+                    activeTab === 'code' ? 'win95-tab-active' : 'win95-tab hover:bg-[#d0d0d0]'
+                  }`}
+                >
+                  📦 Scripts &amp; CI/CD
+                </button>
+              </div>
+
+              {/* Segmented Win95 Progress Bar when scraping */}
+              {isSimulating && (
+                <div className="p-2 bg-[#c0c0c0] border-b border-[#808080]">
+                  <div className="text-[11px] font-bold text-black mb-1 flex items-center justify-between">
+                    <span>Varrendo LinkedIn &amp; Indeed... Analisando com Gemini 2.5 Flash</span>
+                    <span className="font-mono">Processando</span>
+                  </div>
+                  <div className="win95-sunken h-5 p-0.5 flex gap-1 bg-white overflow-hidden">
+                    {[...Array(24)].map((_, i) => (
+                      <div
+                        key={i}
+                        className="h-full w-2.5 bg-[#000080] animate-pulse"
+                        style={{ animationDelay: `${i * 70}ms` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            /* Modern High Contrast Header */
+            <header
+              className={`h-14 border-b px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 ${
+                themeMode === 'light'
+                  ? 'border-slate-300 bg-white text-slate-900 shadow-xs'
+                  : 'border-slate-800 bg-[#050811] text-slate-100'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setMobileMenuOpen(true)}
+                  className={`lg:hidden p-1.5 rounded-lg border ${
+                    themeMode === 'light'
+                      ? 'border-slate-300 hover:bg-slate-100 text-slate-800'
+                      : 'border-slate-800 hover:bg-slate-800 text-slate-300'
+                  }`}
+                >
+                  <Menu className="w-4 h-4" />
+                </button>
+
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="text-slate-400 font-bold uppercase tracking-wider">Job Hunter</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
+                  <span className="font-bold text-sm tracking-tight text-white dark:text-white">
+                    {tabTitles[activeTab]}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <div className="hidden sm:flex items-center gap-2 text-xs font-mono font-semibold px-2 py-1 rounded bg-slate-800/60 dark:bg-slate-900 border border-slate-700 dark:border-slate-800">
+                  <span className="text-emerald-400">Score ≥ {minScore}</span>
+                  <span className="text-slate-500" aria-hidden="true">·</span>
+                  <span className="text-blue-400">{seenJobs.length} vistas</span>
+                </div>
+
+                <div className="hidden md:flex items-center gap-1 p-0.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs">
+                  <button
+                    onClick={() => setThemeMode('dark')}
+                    className={`px-2 py-1 rounded font-bold transition-colors flex items-center gap-1 ${
+                      themeMode === 'dark' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    <Moon className="w-3 h-3" />
+                    <span>Dark</span>
                   </button>
                   <button
-                    onClick={() => setSimulationLogs([])}
-                    className="px-2 py-1 text-xs text-slate-400 hover:text-white transition-colors"
+                    onClick={() => setThemeMode('light')}
+                    className={`px-2 py-1 rounded font-bold transition-colors flex items-center gap-1 ${
+                      themeMode === 'light' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                    }`}
                   >
-                    Limpar
+                    <Sun className="w-3 h-3" />
+                    <span>Light</span>
+                  </button>
+                  <button
+                    onClick={() => setThemeMode('win95')}
+                    className="px-2 py-1 rounded font-bold text-slate-300 hover:text-white hover:bg-slate-700 flex items-center gap-1"
+                  >
+                    <span>🪟</span>
+                    <span>Win95</span>
                   </button>
                 </div>
-              </div>
 
-              <div className="font-mono text-xs max-h-56 overflow-y-auto space-y-1 text-slate-300 pr-2">
-                {simulationLogs.length === 0 ? (
-                  <span className="text-slate-500 italic">
-                    Clique em "Executar Pipeline" para disparar o ciclo completo de raspagem, filtro e avaliação...
-                  </span>
-                ) : (
-                  simulationLogs.map((log, idx) => (
-                    <div
-                      key={idx}
-                      className={
-                        log.includes('APROVADA')
-                          ? 'text-emerald-400 font-semibold'
-                          : log.includes('❌') || log.includes('descartou')
-                          ? 'text-amber-400'
-                          : log.includes('[ERRO]')
-                          ? 'text-rose-400'
-                          : 'text-slate-300'
-                      }
-                    >
-                      {log}
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
-
-            {/* Results Grid if available */}
-            {simulationResult && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                    Resultados da Última Rodada
-                  </h3>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
-                    <span>{simulationResult.summary.evaluatedCount} avaliadas</span>
-                    <span className="mx-2">·</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                      {simulationResult.summary.approvedCount} aprovadas
-                    </span>
-                    <span className="mx-2">·</span>
-                    <span>{simulationResult.summary.filteredOutCount} descartadas no pré-filtro</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {/* Evaluated Jobs */}
-                  {simulationResult.evaluatedJobs.map((item: any, idx: number) => {
-                    const isApp = item.evaluation.aprovado;
-                    return (
-                      <div
-                        key={idx}
-                        className={`p-4 rounded-xl border bg-white dark:bg-slate-900 transition-all ${
-                          isApp
-                            ? 'border-emerald-300 dark:border-emerald-800/80 shadow-xs'
-                            : 'border-slate-200 dark:border-slate-800'
-                        }`}
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <div>
-                            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
-                              <span>{item.job.portal || 'Portal'}</span>
-                              <span aria-hidden="true">·</span>
-                              <span>{item.job.empresa}</span>
-                            </div>
-                            <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
-                              {item.job.titulo}
-                            </h4>
-                          </div>
-
-                          <div className="text-right shrink-0">
-                            <span
-                              className={`text-lg font-bold font-mono tabular-nums ${
-                                isApp ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'
-                              }`}
-                            >
-                              {item.evaluation.score}/100
-                            </span>
-                            <div className="text-[11px] font-medium text-slate-500">
-                              {isApp ? 'Aprovada' : 'Reprovada'}
-                            </div>
-                          </div>
-                        </div>
-
-                        <p className="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                          {item.evaluation.resumo_motivo}
-                        </p>
-
-                        {item.evaluation.pontos_fortes?.length > 0 && (
-                          <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/60">
-                            <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                              Pontos Fortes:
-                            </div>
-                            <ul className="text-xs text-emerald-700 dark:text-emerald-400 space-y-0.5">
-                              {item.evaluation.pontos_fortes.map((p: string, pIdx: number) => (
-                                <li key={pIdx}>• {p}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        {item.evaluation.pontos_atencao?.length > 0 && (
-                          <div className="mt-2">
-                            <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                              Pontos de Atenção:
-                            </div>
-                            <ul className="text-xs text-amber-700 dark:text-amber-400 space-y-0.5">
-                              {item.evaluation.pontos_atencao.map((p: string, pIdx: number) => (
-                                <li key={pIdx}>• {p}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                          {isApp ? (
-                            <span className="text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
-                              <Send className="w-3 h-3" /> Notificação enviada ao Telegram
-                            </span>
-                          ) : (
-                            <span className="text-slate-400">Score &lt; 75 (Sem alerta)</span>
-                          )}
-
-                          <a
-                            href={item.job.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 font-medium"
-                          >
-                            Ver Vaga <ArrowUpRight className="w-3 h-3" />
-                          </a>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Tab 2: Gemini Evaluator Sandbox */}
-        {activeTab === 'sandbox' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Input Form */}
-            <div className="lg:col-span-7 p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-                    Simulador de Avaliação Gemini 2.5 Flash
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Envie qualquer Job Description para testar o JSON Schema e os critérios de pontuação.
-                  </p>
-                </div>
-                <div className="text-xs text-blue-600 dark:text-blue-400 font-mono font-medium">
-                  google-genai SDK
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Título da Vaga
-                  </label>
-                  <input
-                    type="text"
-                    value={sandboxJob.titulo}
-                    onChange={(e) => setSandboxJob({ ...sandboxJob, titulo: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
-                    placeholder="Ex: Senior Full Stack Developer"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Empresa &amp; Portal
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={sandboxJob.empresa}
-                      onChange={(e) => setSandboxJob({ ...sandboxJob, empresa: e.target.value })}
-                      className="w-2/3 px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
-                      placeholder="Empresa"
-                    />
-                    <select
-                      value={sandboxJob.portal}
-                      onChange={(e) => setSandboxJob({ ...sandboxJob, portal: e.target.value })}
-                      className="w-1/3 px-2 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
-                    >
-                      <option value="LinkedIn">LinkedIn</option>
-                      <option value="Indeed">Indeed</option>
-                      <option value="Outro">Outro</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Link da Vaga
-                </label>
-                <input
-                  type="text"
-                  value={sandboxJob.link}
-                  onChange={(e) => setSandboxJob({ ...sandboxJob, link: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
-                  placeholder="https://..."
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Job Description Completa
-                </label>
-                <textarea
-                  rows={8}
-                  value={sandboxJob.descricao}
-                  onChange={(e) => setSandboxJob({ ...sandboxJob, descricao: e.target.value })}
-                  className="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
-                  placeholder="Cole aqui o texto da descrição da vaga..."
-                />
-              </div>
-
-              {/* Quick Preset Buttons */}
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="text-xs text-slate-500">Exemplos rápidos:</span>
                 <button
-                  onClick={() =>
-                    setSandboxJob({
-                      titulo: 'AI Engineer & Full Stack Python (100% Remoto)',
-                      empresa: 'Cognitive Data Inc.',
-                      portal: 'LinkedIn',
-                      link: 'https://linkedin.com/jobs/view/sample-ai',
-                      descricao:
-                        'Buscamos Desenvolvedor Full Stack com forte vivência em Python, TypeScript, Node.js e Docker. Atuação em RAG com LlamaIndex e LangChain, construção de microsserviços em NestJS e APIs de alta vazão. 100% Remoto, modelo PJ ou CLT.'
-                    })
-                  }
-                  className="px-2.5 py-1 text-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                  onClick={handleRunSimulation}
+                  disabled={isSimulating}
+                  className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 active:scale-98 rounded-lg transition-all flex items-center gap-1.5 shadow-md disabled:opacity-50 whitespace-nowrap cursor-pointer"
                 >
-                  Match Perfeito (Full Stack + IA)
-                </button>
-                <button
-                  onClick={() =>
-                    setSandboxJob({
-                      titulo: 'Desenvolvedor PHP & Oracle (Presencial São Paulo)',
-                      empresa: 'Legado Tech Corp',
-                      portal: 'Indeed',
-                      link: 'https://indeed.com/view/sample-presencial',
-                      descricao:
-                        'Vaga para programador PHP 5.6 presencial com banco Oracle e PL/SQL. Trabalho Presencial de segunda a sexta no escritório.'
-                    })
-                  }
-                  className="px-2.5 py-1 text-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
-                >
-                  Opt-out (Presencial / Incompatível)
-                </button>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  onClick={handleEvaluateSandbox}
-                  disabled={evaluatingSandbox}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors disabled:opacity-50 shadow-sm"
-                >
-                  {evaluatingSandbox ? (
+                  {isSimulating ? (
                     <>
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                      <span>Consultando Gemini 2.5 Flash...</span>
+                      <span>Varrendo Vagas...</span>
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>Avaliar com Gemini 2.5 Flash</span>
+                      <Play className="w-3.5 h-3.5 fill-white" />
+                      <span>Executar Pipeline</span>
                     </>
                   )}
                 </button>
               </div>
-            </div>
+            </header>
+          )}
 
-            {/* Evaluation Results & Telegram Preview */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 mb-3">
-                  <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-                    Saída Estruturada (JSON Schema)
-                  </h3>
-                  {sandboxEvaluation && (
-                    <span
-                      className={`text-xs font-bold font-mono px-2 py-0.5 rounded ${
-                        sandboxEvaluation.aprovado
-                          ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400'
-                          : 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400'
+          {/* Global Feedback Banner */}
+          {telegramFeedback && (
+            <div className="px-4 sm:px-6 pt-3">
+              <div
+                className={`p-3 rounded-lg border text-xs font-medium flex items-center justify-between gap-3 ${
+                  isWin95
+                    ? 'win95-box-raised font-sans text-black'
+                    : telegramFeedback.type === 'success'
+                    ? 'bg-emerald-950/90 border-2 border-emerald-500 text-emerald-200'
+                    : 'bg-rose-950/90 border-2 border-rose-500 text-rose-200'
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  {telegramFeedback.type === 'success' ? (
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+                  ) : (
+                    <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400" />
+                  )}
+                  <span>{telegramFeedback.message}</span>
+                </div>
+                <button
+                  onClick={() => setTelegramFeedback(null)}
+                  className="text-slate-400 hover:text-white font-bold"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          )}
+
+          {filtersSavedToast && (
+            <div className="px-4 sm:px-6 pt-3">
+              <div
+                className={`p-3 rounded-lg border text-xs font-medium flex items-center gap-2 ${
+                  isWin95
+                    ? 'win95-box-raised font-sans text-black'
+                    : 'bg-blue-950/90 border-2 border-blue-500 text-blue-200'
+                }`}
+              >
+                <CheckCircle2 className="w-4 h-4 text-blue-400" />
+                <span>Parâmetros de execução salvos com sucesso e sincronizados para a próxima varredura!</span>
+              </div>
+            </div>
+          )}
+
+          {/* DYNAMIC CONTENT VIEWS */}
+          {windowState !== 'minimized' && (
+            <main
+              className={`p-4 sm:p-6 space-y-6 flex-1 max-w-7xl w-full mx-auto ${
+                isWin95 ? 'bg-[#c0c0c0] border-2 border-white text-black m-2 mt-0' : ''
+              }`}
+            >
+              {/* TAB 1: EXECUÇÃO & MONITOR */}
+              {activeTab === 'monitor' && (
+                <div className="space-y-6">
+                  {/* KPI Metrics */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div
+                      className={`p-4 rounded-xl border ${
+                        isWin95
+                          ? 'win95-groupbox'
+                          : themeMode === 'light'
+                          ? 'bg-white border-2 border-slate-300 shadow-sm'
+                          : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm'
                       }`}
                     >
-                      Score: {sandboxEvaluation.score}/100
-                    </span>
-                  )}
-                </div>
-
-                {!sandboxEvaluation ? (
-                  <div className="py-12 text-center text-xs text-slate-400">
-                    Clique em "Avaliar com Gemini 2.5 Flash" para gerar a nota e a justificativa técnica.
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    <div>
-                      <div className="text-[11px] font-semibold text-slate-500 uppercase">
-                        Decisão de Aprovação
+                      {isWin95 && <span className="win95-groupbox-legend">VAGAS VISTAS</span>}
+                      <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Histórico
                       </div>
-                      <div className="flex items-center gap-2 mt-1">
-                        {sandboxEvaluation.aprovado ? (
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                            <CheckCircle2 className="w-4 h-4" /> Vaga Aprovada (Score ≥ 75)
+                      <div className="mt-1 flex items-baseline gap-2">
+                        <span className="text-3xl font-black font-mono tabular-nums text-white dark:text-white">
+                          {seenJobs.length}
+                        </span>
+                        <span className="text-xs text-slate-400 font-mono">seen_jobs.json</span>
+                      </div>
+                    </div>
+
+                    <div
+                      className={`p-4 rounded-xl border ${
+                        isWin95
+                          ? 'win95-groupbox'
+                          : themeMode === 'light'
+                          ? 'bg-white border-2 border-slate-300 shadow-sm'
+                          : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm'
+                      }`}
+                    >
+                      {isWin95 && <span className="win95-groupbox-legend">APROVAÇÕES</span>}
+                      <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Aprovadas no Telegram
+                      </div>
+                      <div className="mt-1 flex items-baseline gap-2">
+                        <span className="text-3xl font-black font-mono tabular-nums text-emerald-400">
+                          {approvedSeenCount}
+                        </span>
+                        <span className="text-xs text-slate-400 font-mono">Score ≥ {minScore}</span>
+                      </div>
+                    </div>
+
+                    <div
+                      className={`p-4 rounded-xl border ${
+                        isWin95
+                          ? 'win95-groupbox'
+                          : themeMode === 'light'
+                          ? 'bg-white border-2 border-slate-300 shadow-sm'
+                          : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm'
+                      }`}
+                    >
+                      {isWin95 && <span className="win95-groupbox-legend">OPT-OUT</span>}
+                      <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Opt-out em Python
+                      </div>
+                      <div className="mt-1 flex items-baseline gap-2">
+                        <span className="text-3xl font-black font-mono tabular-nums text-amber-400">
+                          {disqualifyKeywords.length}
+                        </span>
+                        <span className="text-xs text-slate-400 font-mono">palavras bloqueadas</span>
+                      </div>
+                    </div>
+
+                    <div
+                      className={`p-4 rounded-xl border ${
+                        isWin95
+                          ? 'win95-groupbox'
+                          : themeMode === 'light'
+                          ? 'bg-white border-2 border-slate-300 shadow-sm'
+                          : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm'
+                      }`}
+                    >
+                      {isWin95 && <span className="win95-groupbox-legend">BUSCAS</span>}
+                      <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Termos Ativos
+                      </div>
+                      <div className="mt-1 flex items-baseline gap-2">
+                        <span className="text-3xl font-black font-mono tabular-nums text-blue-400">
+                          {searchTerms.length}
+                        </span>
+                        <span className="text-xs text-slate-400 font-mono">LinkedIn &amp; Indeed</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 2-Column Split: Console Logs & Latest Evaluated Jobs */}
+                  <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                    {/* Console Log Terminal */}
+                    <div
+                      className={`xl:col-span-5 rounded-xl flex flex-col h-[540px] ${
+                        isWin95
+                          ? 'win95-window'
+                          : themeMode === 'light'
+                          ? 'bg-slate-900 border-2 border-slate-800 shadow-lg text-slate-100'
+                          : 'bg-[#050914] border-2 border-slate-800 shadow-lg text-slate-100'
+                      }`}
+                    >
+                      {isWin95 ? (
+                        <div className="win95-titlebar flex items-center justify-between text-xs select-none">
+                          <div className="flex items-center gap-1.5 font-bold font-mono">
+                            <span>⚡</span>
+                            <span>COMMAND_PROMPT.EXE - Live Pipeline Logs</span>
+                          </div>
+                          <button
+                            onClick={() => {
+                              setSimulationLogs([]);
+                              playWin95Audio('click');
+                            }}
+                            className="win95-titlebar-btn px-2 text-[10px]"
+                          >
+                            Limpar
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="p-3.5 border-b border-slate-800 flex items-center justify-between bg-[#080d1c]">
+                          <div className="flex items-center gap-2">
+                            <Terminal className="w-4 h-4 text-emerald-400" />
+                            <span className="text-xs font-mono font-bold text-white">Console de Execução</span>
+                          </div>
+                          <button
+                            onClick={() => setSimulationLogs([])}
+                            className="text-[11px] text-slate-400 hover:text-white px-2 py-0.5 rounded transition-colors font-medium border border-slate-700 hover:bg-slate-800"
+                          >
+                            Limpar
+                          </button>
+                        </div>
+                      )}
+
+                      {/* Filter chips for terminal */}
+                      <div
+                        className={`px-3 py-1.5 flex items-center gap-1.5 text-[11px] ${
+                          isWin95
+                            ? 'border-b border-[#808080] bg-[#c0c0c0] text-black font-bold'
+                            : 'bg-black/60 border-b border-slate-800/80'
+                        }`}
+                      >
+                        <span className={isWin95 ? 'text-black' : 'text-slate-400'}>Filtrar:</span>
+                        <button
+                          onClick={() => {
+                            setLogFilter('all');
+                            playWin95Audio('click');
+                          }}
+                          className={`px-2 py-0.5 rounded ${
+                            isWin95
+                              ? logFilter === 'all'
+                                ? 'win95-btn win95-btn-active bg-[#dfdfdf] text-[#000080]'
+                                : 'win95-btn'
+                              : logFilter === 'all'
+                              ? 'bg-blue-600 text-white font-bold'
+                              : 'text-slate-400 hover:text-slate-200'
+                          }`}
+                        >
+                          Todos ({simulationLogs.length})
+                        </button>
+                        <button
+                          onClick={() => {
+                            setLogFilter('approved');
+                            playWin95Audio('click');
+                          }}
+                          className={`px-2 py-0.5 rounded ${
+                            isWin95
+                              ? logFilter === 'approved'
+                                ? 'win95-btn win95-btn-active bg-[#dfdfdf] text-[#000080]'
+                                : 'win95-btn'
+                              : logFilter === 'approved'
+                              ? 'bg-emerald-600 text-white font-bold'
+                              : 'text-slate-400 hover:text-slate-200'
+                          }`}
+                        >
+                          Aprovadas
+                        </button>
+                        <button
+                          onClick={() => {
+                            setLogFilter('discarded');
+                            playWin95Audio('click');
+                          }}
+                          className={`px-2 py-0.5 rounded ${
+                            isWin95
+                              ? logFilter === 'discarded'
+                                ? 'win95-btn win95-btn-active bg-[#dfdfdf] text-[#000080]'
+                                : 'win95-btn'
+                              : logFilter === 'discarded'
+                              ? 'bg-amber-600 text-white font-bold'
+                              : 'text-slate-400 hover:text-slate-200'
+                          }`}
+                        >
+                          Descartes
+                        </button>
+                      </div>
+
+                      {/* Log stream */}
+                      <div
+                        className={`p-3.5 font-mono text-xs overflow-y-auto space-y-1.5 flex-1 pr-2 ${
+                          isWin95 ? 'win95-box-sunken-dark font-mono text-emerald-400 m-1' : 'bg-black/95 text-slate-200'
+                        }`}
+                      >
+                        {filteredLogs.length === 0 ? (
+                          <div className="text-slate-500 italic py-12 text-center text-xs">
+                            C:\JOBHUNTER&gt; Nenhum log registrado. Clique em <b>"Executar Pipeline"</b> para varrer o LinkedIn/Indeed.
                           </div>
                         ) : (
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400">
-                            <XCircle className="w-4 h-4" /> Vaga Reprovada (Score &lt; 75)
-                          </div>
+                          filteredLogs.map((log, idx) => (
+                            <div
+                              key={idx}
+                              className={
+                                log.includes('APROVADA') || log.includes('entregue') || log.includes('Disparando')
+                                  ? 'text-emerald-400 font-bold'
+                                  : log.includes('❌') || log.includes('descartou')
+                                  ? 'text-amber-400 font-semibold'
+                                  : log.includes('[ERRO]') || log.includes('⚠️')
+                                  ? 'text-rose-400 font-bold'
+                                  : 'text-slate-300'
+                              }
+                            >
+                              {log}
+                            </div>
+                          ))
                         )}
+                      </div>
+
+                      {/* Terminal Footer info */}
+                      <div
+                        className={`p-2.5 text-[11px] flex items-center justify-between font-mono ${
+                          isWin95
+                            ? 'win95-statusbar text-black'
+                            : 'bg-[#080d1c] border-t border-slate-800 text-slate-400'
+                        }`}
+                      >
+                        <span>Portais: LinkedIn &amp; Indeed</span>
+                        <span>Filtro Ativo: {logFilter}</span>
+                      </div>
+                    </div>
+
+                    {/* Latest Batch Feed */}
+                    <div className="xl:col-span-7 space-y-4">
+                      <div className="flex items-center justify-between pb-1">
+                        <div>
+                          <h3 className={`text-sm font-bold uppercase tracking-wider ${isWin95 ? 'text-black' : 'text-white'}`}>
+                            Vagas da Última Execução
+                          </h3>
+                          <p className={`text-xs ${isWin95 ? 'text-slate-600' : 'text-slate-400'}`}>
+                            Resultado da análise estruturada do Gemini 2.5 Flash
+                          </p>
+                        </div>
+
+                        {simulationResult && (
+                          <span
+                            className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded ${
+                              isWin95
+                                ? 'win95-box-sunken bg-white text-emerald-800'
+                                : 'text-emerald-400 bg-emerald-950/60 border border-emerald-600'
+                            }`}
+                          >
+                            {simulationResult.summary?.approvedCount || 0} aprovadas
+                          </span>
+                        )}
+                      </div>
+
+                      {!simulationResult ? (
+                        <div
+                          className={`p-8 rounded-xl text-center space-y-3 ${
+                            isWin95
+                              ? 'win95-box-raised'
+                              : 'border-2 border-dashed border-slate-800 bg-[#080e1c]/60'
+                          }`}
+                        >
+                          <div className="w-10 h-10 rounded-full bg-blue-600 text-white mx-auto flex items-center justify-center shadow-md">
+                            <Play className="w-4 h-4 fill-current ml-0.5" />
+                          </div>
+                          <div className={`text-sm font-bold ${isWin95 ? 'text-black' : 'text-white'}`}>
+                            Pronto para executar a varredura
+                          </div>
+                          <p className={`text-xs max-w-sm mx-auto ${isWin95 ? 'text-slate-700' : 'text-slate-400'}`}>
+                            O pipeline fará a raspagem no LinkedIn e Indeed, filtrará termos indesejados em Python e avaliará cada vaga com o Gemini 2.5 Flash.
+                          </p>
+                          <button
+                            onClick={handleRunSimulation}
+                            disabled={isSimulating}
+                            className={`px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 transition-all ${
+                              isWin95
+                                ? 'win95-btn text-black'
+                                : 'bg-blue-600 hover:bg-blue-500 text-white rounded-lg shadow-md'
+                            }`}
+                          >
+                            <Play className="w-3.5 h-3.5 fill-white" />
+                            <span>Iniciar Varredura Agora</span>
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+                          {simulationResult.evaluatedJobs?.map((item: any, idx: number) => {
+                            const isApp = item.evaluation.aprovado;
+                            return (
+                              <div
+                                key={idx}
+                                className={`p-4 rounded-xl border transition-all ${
+                                  isWin95
+                                    ? 'win95-box-raised text-black'
+                                    : isApp
+                                    ? 'bg-[#0a1424] border-2 border-emerald-500 shadow-md text-white'
+                                    : 'bg-[#090e1b] border-2 border-slate-800 text-slate-300'
+                                }`}
+                              >
+                                <div className="flex items-start justify-between gap-3">
+                                  <div>
+                                    <div className="flex items-center gap-2 text-xs text-slate-400 mb-1">
+                                      <span className={`font-bold ${isWin95 ? 'text-black' : 'text-slate-200'}`}>{item.job.empresa}</span>
+                                      <span aria-hidden="true">·</span>
+                                      <span>{item.job.portal || 'Web'}</span>
+                                    </div>
+                                    <h4 className={`text-sm font-bold ${isWin95 ? 'text-[#000080]' : 'text-white'}`}>
+                                      {item.job.titulo}
+                                    </h4>
+                                  </div>
+
+                                  <div className="text-right shrink-0">
+                                    <span
+                                      className={`text-xl font-black font-mono tabular-nums ${
+                                        isApp ? 'text-emerald-500' : 'text-slate-500'
+                                      }`}
+                                    >
+                                      {item.evaluation.score}/100
+                                    </span>
+                                    <div className="text-[11px] font-bold text-slate-400">
+                                      {isApp ? 'Aprovada' : 'Reprovada'}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <p className={`mt-2 text-xs leading-relaxed ${isWin95 ? 'text-slate-800' : 'text-slate-300'}`}>
+                                  {item.evaluation.resumo_motivo}
+                                </p>
+
+                                {item.evaluation.pontos_fortes?.length > 0 && (
+                                  <div className="mt-2.5 pt-2.5 border-t border-slate-300 dark:border-slate-800">
+                                    <ul className="text-xs text-emerald-600 dark:text-emerald-400 space-y-0.5">
+                                      {item.evaluation.pontos_fortes.map((p: string, pIdx: number) => (
+                                        <li key={pIdx}>• {p}</li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                )}
+
+                                <div className="mt-3 pt-2.5 border-t border-slate-300 dark:border-slate-800 flex items-center justify-between text-xs">
+                                  {isApp ? (
+                                    <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                                      <Send className="w-3.5 h-3.5" /> Notificada no Telegram
+                                    </span>
+                                  ) : (
+                                    <span className="text-slate-500">Score &lt; {minScore} (Sem alerta)</span>
+                                  )}
+
+                                  <a
+                                    href={item.job.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`hover:underline flex items-center gap-1 font-mono text-[11px] font-bold ${
+                                      isWin95 ? 'text-[#000080]' : 'text-blue-400'
+                                    }`}
+                                  >
+                                    <span>Ver no {item.job.portal || 'LinkedIn'}</span>
+                                    <ArrowUpRight className="w-3.5 h-3.5" />
+                                  </a>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 2: VAGAS & HISTÓRICO */}
+              {activeTab === 'history' && (
+                <div className="space-y-4">
+                  <div
+                    className={`p-4 rounded-xl border space-y-4 ${
+                      isWin95
+                        ? 'win95-box-raised'
+                        : themeMode === 'light'
+                        ? 'bg-white border-2 border-slate-300 shadow-sm'
+                        : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm'
+                    }`}
+                  >
+                    {/* Search & Filter Toolbar */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="relative flex-1 max-w-md">
+                        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <input
+                          type="text"
+                          value={historySearch}
+                          onChange={(e) => setHistorySearch(e.target.value)}
+                          placeholder="Buscar por título, empresa ou ID numérico..."
+                          className={`w-full pl-9 pr-3 py-2 text-xs rounded font-medium focus:outline-hidden ${
+                            isWin95
+                              ? 'win95-sunken'
+                              : 'border-2 border-slate-700 bg-slate-900 text-white focus:border-blue-500'
+                          }`}
+                        />
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <div
+                          className={`flex items-center gap-1 p-1 rounded-lg text-xs ${
+                            isWin95 ? 'win95-sunken bg-white p-1' : 'bg-slate-900 border border-slate-800'
+                          }`}
+                        >
+                          <button
+                            onClick={() => {
+                              setHistoryFilter('all');
+                              playWin95Audio('click');
+                            }}
+                            className={`px-3 py-1 rounded font-bold transition-colors ${
+                              historyFilter === 'all'
+                                ? isWin95
+                                  ? 'win95-btn win95-btn-active bg-[#dfdfdf] text-[#000080]'
+                                  : 'bg-blue-600 text-white'
+                                : 'text-slate-400 hover:text-white'
+                            }`}
+                          >
+                            Todas ({seenJobs.length})
+                          </button>
+                          <button
+                            onClick={() => {
+                              setHistoryFilter('approved');
+                              playWin95Audio('click');
+                            }}
+                            className={`px-3 py-1 rounded font-bold transition-colors ${
+                              historyFilter === 'approved'
+                                ? isWin95
+                                  ? 'win95-btn win95-btn-active bg-[#dfdfdf] text-[#000080]'
+                                  : 'bg-emerald-600 text-white'
+                                : 'text-slate-400 hover:text-white'
+                            }`}
+                          >
+                            Aprovadas ({approvedSeenCount})
+                          </button>
+                          <button
+                            onClick={() => {
+                              setHistoryFilter('rejected');
+                              playWin95Audio('click');
+                            }}
+                            className={`px-3 py-1 rounded font-bold transition-colors ${
+                              historyFilter === 'rejected'
+                                ? isWin95
+                                  ? 'win95-btn win95-btn-active bg-[#dfdfdf] text-[#000080]'
+                                  : 'bg-rose-600 text-white'
+                              : 'text-slate-400 hover:text-white'
+                            }`}
+                          >
+                            Descartadas ({rejectedSeenCount})
+                          </button>
+                        </div>
+
+                        <button
+                          onClick={() => {
+                            setRecycleModalOpen(true);
+                            playWin95Audio('click');
+                          }}
+                          className={`px-3 py-2 text-xs font-bold flex items-center gap-1.5 transition-colors ${
+                            isWin95
+                              ? 'win95-btn text-black'
+                              : 'bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-800 rounded-lg'
+                          }`}
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>Zerar Visto</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Table View */}
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs border-collapse">
+                        <thead>
+                          <tr
+                            className={`border-b font-bold uppercase tracking-wider text-[11px] ${
+                              isWin95
+                                ? 'border-[#808080] text-black bg-[#d4d4d4]'
+                                : 'border-slate-800 text-slate-400 bg-slate-900/60'
+                            }`}
+                          >
+                            <th className="py-2.5 px-3">Vaga &amp; Empresa</th>
+                            <th className="py-2.5 px-3">Status</th>
+                            <th className="py-2.5 px-3 text-right">Score</th>
+                            <th className="py-2.5 px-3 text-right">Data</th>
+                            <th className="py-2.5 px-3 text-center">Ação</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800/60">
+                          {seenJobs.length === 0 ? (
+                            <tr>
+                              <td colSpan={5} className="py-8 text-center text-slate-400 font-medium">
+                                Nenhuma vaga no histórico. Execute o pipeline para popular seen_jobs.json!
+                              </td>
+                            </tr>
+                          ) : (
+                            seenJobs
+                              .filter((job) => {
+                                if (historyFilter === 'approved' && !job.aprovado) return false;
+                                if (historyFilter === 'rejected' && job.aprovado) return false;
+                                if (historySearch) {
+                                  const q = historySearch.toLowerCase();
+                                  const matchTitle = (job.titulo || '').toLowerCase().includes(q);
+                                  const matchCompany = (job.empresa || '').toLowerCase().includes(q);
+                                  const matchId = (job.id || '').toLowerCase().includes(q);
+                                  return matchTitle || matchCompany || matchId;
+                                }
+                                return true;
+                              })
+                              .map((job, idx) => (
+                                <tr
+                                  key={idx}
+                                  className={`transition-colors ${
+                                    isWin95
+                                      ? 'hover:bg-[#000080] hover:text-white'
+                                      : 'hover:bg-slate-800/40 text-slate-200'
+                                  }`}
+                                >
+                                  <td className="py-2.5 px-3">
+                                    <div className="font-bold">
+                                      {job.titulo || 'Sem título'}
+                                    </div>
+                                    <div className={`text-[11px] mt-0.5 ${isWin95 ? 'opacity-80' : 'text-slate-400'}`}>
+                                      {job.empresa || 'Empresa'} · ID: <span className="font-mono">{job.id || 'N/A'}</span>
+                                    </div>
+                                  </td>
+                                  <td className="py-2.5 px-3">
+                                    {job.aprovado ? (
+                                      <span className="text-emerald-500 font-bold flex items-center gap-1">
+                                        <CheckCircle2 className="w-3.5 h-3.5" /> Aprovada
+                                      </span>
+                                    ) : (
+                                      <span className="opacity-70 font-medium">
+                                        {job.status || 'Reprovada'}
+                                      </span>
+                                    )}
+                                  </td>
+                                  <td className="py-2.5 px-3 text-right font-mono font-black tabular-nums">
+                                    {job.score !== undefined ? (
+                                      <span className={job.score >= minScore ? 'text-emerald-500 text-sm' : 'opacity-60'}>
+                                        {job.score}/100
+                                      </span>
+                                    ) : (
+                                      <span>-</span>
+                                    )}
+                                  </td>
+                                  <td className="py-2.5 px-3 text-right font-mono opacity-80 text-[11px] tabular-nums">
+                                    {job.data_processado ? job.data_processado.slice(0, 10) : '-'}
+                                  </td>
+                                  <td className="py-2.5 px-3 text-center">
+                                    {job.link ? (
+                                      <a
+                                        href={job.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={`inline-flex items-center gap-1 font-mono text-[11px] font-bold ${
+                                          isWin95 ? 'underline text-[#000080]' : 'text-blue-400 hover:text-blue-300'
+                                        }`}
+                                      >
+                                        <span>Link</span>
+                                        <ArrowUpRight className="w-3.5 h-3.5" />
+                                      </a>
+                                    ) : (
+                                      <span>-</span>
+                                    )}
+                                  </td>
+                                </tr>
+                              ))
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 3: FILTROS & PARÂMETROS */}
+              {activeTab === 'filters' && (
+                <div className="max-w-4xl space-y-6">
+                  <div
+                    className={`p-5 rounded-xl border space-y-6 ${
+                      isWin95
+                        ? 'win95-box-raised'
+                        : themeMode === 'light'
+                        ? 'bg-white border-2 border-slate-300 shadow-sm text-slate-900'
+                        : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm text-slate-100'
+                    }`}
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-300 dark:border-slate-800">
+                      <div>
+                        <h2 className="text-sm font-bold uppercase tracking-wider">
+                          Parametrização dos Filtros de Execução
+                        </h2>
+                        <p className={`text-xs mt-0.5 ${isWin95 ? 'text-slate-600' : 'text-slate-400'}`}>
+                          Configure a sensibilidade da IA, as palavras indesejadas e os termos de busca raspados.
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => {
+                            setDisqualifyKeywords(DEFAULT_DISQUALIFY_LIST);
+                            setMinScore(75);
+                            setSearchTerms(DEFAULT_SEARCH_TERMS_LIST);
+                            setCandidateProfile(DEFAULT_CANDIDATE_PROFILE);
+                            saveFiltersToStorage();
+                          }}
+                          className={`px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 ${
+                            isWin95
+                              ? 'win95-btn text-black'
+                              : 'border border-slate-700 hover:bg-slate-800 text-slate-300 rounded-lg'
+                          }`}
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                          <span>Restaurar Padrões</span>
+                        </button>
+
+                        <button
+                          onClick={saveFiltersToStorage}
+                          className={`px-4 py-1.5 text-xs font-bold transition-all ${
+                            isWin95
+                              ? 'win95-btn text-black'
+                              : 'bg-blue-600 hover:bg-blue-500 text-white rounded-lg shadow-md'
+                          }`}
+                        >
+                          Salvar Alterações
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Section A: Score Mínimo */}
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs font-bold uppercase tracking-wider">
+                          1. Score Mínimo para Disparo no Telegram
+                        </label>
+                        <span
+                          className={`font-mono text-sm font-black px-3 py-0.5 rounded ${
+                            isWin95
+                              ? 'win95-sunken bg-white text-black'
+                              : 'text-blue-400 bg-blue-950/80 border-2 border-blue-600'
+                          }`}
+                        >
+                          ≥ {minScore} / 100
+                        </span>
+                      </div>
+                      <p className={`text-xs ${isWin95 ? 'text-slate-600' : 'text-slate-400'}`}>
+                        Vagas com pontuação igual ou superior a <b>{minScore}</b> serão disparadas no bot do Telegram (@minhasvagastechbot).
+                      </p>
+                      <div className="pt-2 flex items-center gap-4">
+                        <span className="text-xs font-mono font-bold">50</span>
+                        <input
+                          type="range"
+                          min="50"
+                          max="95"
+                          step="5"
+                          value={minScore}
+                          onChange={(e) => setMinScore(Number(e.target.value))}
+                          className="flex-1 accent-blue-500 cursor-pointer h-2 bg-slate-700 rounded-lg"
+                        />
+                        <span className="text-xs font-mono font-bold">95</span>
+                      </div>
+                    </div>
+
+                    {/* Section B: Termos de Opt-Out */}
+                    <div className="space-y-3 pt-4 border-t border-slate-300 dark:border-slate-800">
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <label className="text-xs font-bold uppercase tracking-wider">
+                            2. Palavras de Descarte Rápido (Opt-Out em Python)
+                          </label>
+                          <span className="text-xs font-mono font-bold">
+                            {disqualifyKeywords.length} palavras bloqueadas
+                          </span>
+                        </div>
+                        <p className={`text-xs mt-0.5 ${isWin95 ? 'text-slate-600' : 'text-slate-400'}`}>
+                          Vagas contendo estes termos no título ou descrição são descartadas imediatamente, economizando cotas do Gemini.
+                        </p>
+                      </div>
+
+                      <form onSubmit={handleAddKeyword} className="flex gap-2">
+                        <input
+                          type="text"
+                          value={newKeywordInput}
+                          onChange={(e) => setNewKeywordInput(e.target.value)}
+                          placeholder="Adicionar termo para bloquear (ex: presencial, híbrido, suporte)..."
+                          className={`flex-1 px-3 py-1.5 text-xs font-medium focus:outline-hidden ${
+                            isWin95
+                              ? 'win95-sunken'
+                              : 'border-2 border-slate-700 bg-slate-900 text-white rounded-lg focus:border-blue-500'
+                          }`}
+                        />
+                        <button
+                          type="submit"
+                          className={`px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 shrink-0 ${
+                            isWin95
+                              ? 'win95-btn text-black'
+                              : 'bg-slate-800 hover:bg-slate-700 text-white rounded-lg'
+                          }`}
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>Adicionar</span>
+                        </button>
+                      </form>
+
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {disqualifyKeywords.map((kw) => (
+                          <span
+                            key={kw}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded ${
+                              isWin95
+                                ? 'win95-btn text-black'
+                                : 'bg-amber-950/80 text-amber-300 border border-amber-700'
+                            }`}
+                          >
+                            <span>{kw}</span>
+                            <button
+                              onClick={() => handleRemoveKeyword(kw)}
+                              className="hover:text-rose-500 font-bold"
+                              title={`Remover "${kw}"`}
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Section C: Termos de Busca */}
+                    <div className="space-y-3 pt-4 border-t border-slate-300 dark:border-slate-800">
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <label className="text-xs font-bold uppercase tracking-wider">
+                            3. Termos de Busca para Raspagem (LinkedIn &amp; Indeed)
+                          </label>
+                          <span className="text-xs font-mono font-bold">
+                            {searchTerms.length} termos ativos
+                          </span>
+                        </div>
+                        <p className={`text-xs mt-0.5 ${isWin95 ? 'text-slate-600' : 'text-slate-400'}`}>
+                          Palavras-chave pesquisadas nos portais na localidade Remoto / Brasil.
+                        </p>
+                      </div>
+
+                      <form onSubmit={handleAddSearchTerm} className="flex gap-2">
+                        <input
+                          type="text"
+                          value={newSearchTermInput}
+                          onChange={(e) => setNewSearchTermInput(e.target.value)}
+                          placeholder="Adicionar cargo ou termo (ex: Tech Lead, LLM Engineer)..."
+                          className={`flex-1 px-3 py-1.5 text-xs font-medium focus:outline-hidden ${
+                            isWin95
+                              ? 'win95-sunken'
+                              : 'border-2 border-slate-700 bg-slate-900 text-white rounded-lg focus:border-blue-500'
+                          }`}
+                        />
+                        <button
+                          type="submit"
+                          className={`px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 shrink-0 ${
+                            isWin95
+                              ? 'win95-btn text-black'
+                              : 'bg-slate-800 hover:bg-slate-700 text-white rounded-lg'
+                          }`}
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>Adicionar</span>
+                        </button>
+                      </form>
+
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {searchTerms.map((term) => (
+                          <span
+                            key={term}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded ${
+                              isWin95
+                                ? 'win95-btn text-black'
+                                : 'bg-blue-950/80 text-blue-300 border border-blue-700'
+                            }`}
+                          >
+                            <span>{term}</span>
+                            <button
+                              onClick={() => handleRemoveSearchTerm(term)}
+                              className="hover:text-rose-500 font-bold"
+                              title={`Remover "${term}"`}
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Section D: Perfil do Candidato */}
+                    <div className="space-y-2 pt-4 border-t border-slate-300 dark:border-slate-800">
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs font-bold uppercase tracking-wider">
+                          4. Perfil Alvo Avaliado pelo Gemini 2.5 Flash
+                        </label>
+                        <button
+                          onClick={() => setCandidateProfile(DEFAULT_CANDIDATE_PROFILE)}
+                          className="text-xs text-blue-500 font-bold hover:underline"
+                        >
+                          Restaurar Padrão
+                        </button>
+                      </div>
+                      <p className={`text-xs ${isWin95 ? 'text-slate-600' : 'text-slate-400'}`}>
+                        Diretrizes inseridas no System Instruction do Gemini para comparar os requisitos com suas habilidades.
+                      </p>
+                      <textarea
+                        rows={5}
+                        value={candidateProfile}
+                        onChange={(e) => setCandidateProfile(e.target.value)}
+                        className={`w-full px-3 py-2 text-xs font-mono leading-relaxed focus:outline-hidden ${
+                          isWin95
+                            ? 'win95-sunken'
+                            : 'border-2 border-slate-700 bg-slate-900 text-white rounded-lg focus:border-blue-500'
+                        }`}
+                      />
+                    </div>
+
+                    {/* Section E: Modelo de IA & Gestão de Cotas Gratuitas */}
+                    <div className="space-y-3 pt-4 border-t border-slate-300 dark:border-slate-800">
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                          <span>5. Modelo de IA &amp; Gestão de Cotas Gratuitas</span>
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600">
+                            Cota 100% Gratuita
+                          </span>
+                        </label>
+                      </div>
+                      <p className={`text-xs ${isWin95 ? 'text-slate-600' : 'text-slate-400'}`}>
+                        O Google AI Studio oferece <b>1.500 requisições diárias gratuitas (RPD)</b> e <b>15 RPM</b> sem custo no Free Tier. Como o pré-filtro em Python já descarta a maioria das vagas antes de acionar a IA, uma varredura típica gasta menos de <b>1% da cota diária</b>.
+                      </p>
+
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                        <div
+                          onClick={() => {
+                            setSelectedAiModel('gemini-2.5-flash');
+                            playWin95Audio('click');
+                          }}
+                          className={`p-3 rounded-lg border-2 cursor-pointer transition-all ${
+                            selectedAiModel === 'gemini-2.5-flash'
+                              ? isWin95
+                                ? 'win95-box-sunken bg-white text-black'
+                                : 'border-blue-500 bg-blue-950/40 text-white'
+                              : isWin95
+                              ? 'win95-box-raised bg-[#c0c0c0] text-black'
+                              : 'border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="font-bold text-xs">Gemini 2.5 Flash</span>
+                            <span className="text-[10px] font-mono font-bold text-emerald-400">Recomendado</span>
+                          </div>
+                          <p className="text-[11px] leading-relaxed opacity-80 mb-2">
+                            Raciocínio semântico profundo, validação rígida de requisitos e JSON Schema perfeito.
+                          </p>
+                          <div className="text-[10px] font-mono text-blue-400 font-bold">
+                            Free: 1.500 req/dia · 15 RPM
+                          </div>
+                        </div>
+
+                        <div
+                          onClick={() => {
+                            setSelectedAiModel('gemini-2.5-pro');
+                            playWin95Audio('click');
+                          }}
+                          className={`p-3 rounded-lg border-2 cursor-pointer transition-all ${
+                            selectedAiModel === 'gemini-2.5-pro'
+                              ? isWin95
+                                ? 'win95-box-sunken bg-white text-black'
+                                : 'border-blue-500 bg-blue-950/40 text-white'
+                              : isWin95
+                              ? 'win95-box-raised bg-[#c0c0c0] text-black'
+                              : 'border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="font-bold text-xs">Gemini 2.5 Pro</span>
+                            <span className="text-[10px] font-mono font-bold text-purple-400">Raciocínio Profundo</span>
+                          </div>
+                          <p className="text-[11px] leading-relaxed opacity-80 mb-2">
+                            Máxima capacidade analítica para comparar nuances complexas de arquitetura e requisitos.
+                          </p>
+                          <div className="text-[10px] font-mono text-purple-400 font-bold">
+                            Free Tier no AI Studio
+                          </div>
+                        </div>
+
+                        <div
+                          className={`p-3 rounded-lg border-2 transition-all ${
+                            isWin95
+                              ? 'win95-box-raised bg-[#c0c0c0] text-black'
+                              : 'border-slate-800 bg-slate-900/60 text-slate-300'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="font-bold text-xs">Groq (Llama 3.3 70B)</span>
+                            <span className="text-[10px] font-mono font-bold text-amber-400">Alternativa Free</span>
+                          </div>
+                          <p className="text-[11px] leading-relaxed opacity-80 mb-2">
+                            Inferência ultra rápida em hardware LPU (&gt;250 tok/s) com chave gratuita em console.groq.com.
+                          </p>
+                          <div className="text-[10px] font-mono text-amber-400 font-bold">
+                            Free: 30 RPM
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Alternatives Info Box */}
+                      <div className={`p-3 rounded-lg text-xs leading-relaxed ${
+                        isWin95 ? 'win95-sunken bg-white text-black' : 'bg-slate-900 border border-slate-800 text-slate-300'
+                      }`}>
+                        <div className={`font-bold flex items-center gap-1.5 mb-1 ${isWin95 ? 'text-black' : 'text-slate-100'}`}>
+                          <span>💡</span>
+                          <span>Alternativas com Custo Zero Adicionais:</span>
+                        </div>
+                        <ul className="list-disc list-inside space-y-1 opacity-90 text-[11px]">
+                          <li>
+                            <b>Groq Cloud (Llama 3.3 70B Versatile):</b> Oferece plano gratuito com inferência ultra rápida via LPUs (&gt;250 tokens/s) em <code>console.groq.com</code>.
+                          </li>
+                          <li>
+                            <b>Ollama Local:</b> Permite rodar modelos open-source (como <code>qwen2.5:7b</code> ou <code>llama3.2</code>) diretamente no seu computador sem depender de nenhuma chave de API na nuvem e com custo $0 perpétuo.
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Save Button */}
+                    <div className="pt-3 flex justify-end">
+                      <button
+                        onClick={saveFiltersToStorage}
+                        className={`px-5 py-2 text-xs font-bold transition-all shadow-md ${
+                          isWin95
+                            ? 'win95-btn text-black'
+                            : 'bg-blue-600 hover:bg-blue-500 text-white rounded-lg'
+                        }`}
+                      >
+                        Salvar Parâmetros
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 4: SANDBOX GEMINI */}
+              {activeTab === 'sandbox' && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  {/* Form Input */}
+                  <div
+                    className={`lg:col-span-7 p-5 rounded-xl border space-y-4 ${
+                      isWin95
+                        ? 'win95-box-raised'
+                        : themeMode === 'light'
+                        ? 'bg-white border-2 border-slate-300 shadow-sm text-slate-900'
+                        : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm text-slate-100'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between pb-3 border-b border-slate-300 dark:border-slate-800">
+                      <div>
+                        <h2 className="text-sm font-bold uppercase tracking-wider">
+                          Testar Avaliação Avulsa de Vaga
+                        </h2>
+                        <p className={`text-xs mt-0.5 ${isWin95 ? 'text-slate-600' : 'text-slate-400'}`}>
+                          Submeta qualquer vaga real para verificar a nota e justificativa com o Gemini 2.5 Flash.
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <select
+                          value={selectedAiModel}
+                          onChange={(e) => {
+                            setSelectedAiModel(e.target.value);
+                            localStorage.setItem('ai_job_model', e.target.value);
+                            playWin95Audio('click');
+                          }}
+                          className={`text-xs font-mono font-bold px-2 py-1 rounded cursor-pointer ${
+                            isWin95
+                              ? 'win95-sunken bg-white text-black'
+                              : 'bg-blue-950/90 text-blue-300 border-2 border-blue-700'
+                          }`}
+                        >
+                          <option value="gemini-2.5-flash">gemini-2.5-flash (Padrão · 1.500 req/dia Free)</option>
+                          <option value="gemini-2.5-pro">gemini-2.5-pro (Raciocínio Profundo · Free Tier)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-bold mb-1">
+                          Título da Vaga
+                        </label>
+                        <input
+                          type="text"
+                          value={sandboxJob.titulo}
+                          onChange={(e) => setSandboxJob({ ...sandboxJob, titulo: e.target.value })}
+                          className={`w-full px-3 py-2 text-xs font-medium focus:outline-hidden ${
+                            isWin95
+                              ? 'win95-sunken'
+                              : 'border-2 border-slate-700 bg-slate-900 text-white rounded-lg focus:border-blue-500'
+                          }`}
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold mb-1">
+                          Empresa &amp; Portal
+                        </label>
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            value={sandboxJob.empresa}
+                            onChange={(e) => setSandboxJob({ ...sandboxJob, empresa: e.target.value })}
+                            className={`w-2/3 px-3 py-2 text-xs font-medium focus:outline-hidden ${
+                              isWin95
+                                ? 'win95-sunken'
+                                : 'border-2 border-slate-700 bg-slate-900 text-white rounded-lg focus:border-blue-500'
+                            }`}
+                          />
+                          <select
+                            value={sandboxJob.portal}
+                            onChange={(e) => setSandboxJob({ ...sandboxJob, portal: e.target.value })}
+                            className={`w-1/3 px-2 py-2 text-xs font-bold ${
+                              isWin95
+                                ? 'win95-btn'
+                                : 'border-2 border-slate-700 bg-slate-900 text-white rounded-lg'
+                            }`}
+                          >
+                            <option value="LinkedIn">LinkedIn</option>
+                            <option value="Indeed">Indeed</option>
+                            <option value="Outro">Outro</option>
+                          </select>
+                        </div>
                       </div>
                     </div>
 
                     <div>
-                      <div className="text-[11px] font-semibold text-slate-500 uppercase">
-                        Resumo do Motivo
+                      <div className="flex items-center justify-between mb-1">
+                        <label className="block text-xs font-bold">
+                          Link da Vaga (URL Canônica)
+                        </label>
+                        <span className="text-[11px] opacity-70 font-mono font-bold">10 dígitos</span>
                       </div>
-                      <p className="mt-1 text-xs text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-lg border border-slate-200/60 dark:border-slate-700/60">
-                        {sandboxEvaluation.resumo_motivo}
+                      <input
+                        type="text"
+                        value={sandboxJob.link}
+                        onChange={(e) => setSandboxJob({ ...sandboxJob, link: e.target.value })}
+                        className={`w-full px-3 py-2 text-xs font-mono focus:outline-hidden ${
+                          isWin95
+                            ? 'win95-sunken'
+                            : 'border-2 border-slate-700 bg-slate-900 text-white rounded-lg focus:border-blue-500'
+                        }`}
+                        placeholder="https://www.linkedin.com/jobs/view/4482541880/"
+                      />
+                      <p className={`text-[11px] mt-1 ${isWin95 ? 'text-slate-600' : 'text-slate-400'}`}>
+                        💡 Padrão oficial: <code className="font-bold text-blue-500">https://www.linkedin.com/jobs/view/4482541880/</code>
                       </p>
                     </div>
 
-                    {sandboxEvaluation.pontos_fortes?.length > 0 && (
-                      <div>
-                        <div className="text-[11px] font-semibold text-slate-500 uppercase mb-1">
-                          Pontos Fortes Identificados
-                        </div>
-                        <ul className="text-xs text-emerald-700 dark:text-emerald-400 space-y-1">
-                          {sandboxEvaluation.pontos_fortes.map((p, i) => (
-                            <li key={i} className="flex items-start gap-1.5">
-                              <span className="font-bold">•</span>
-                              <span>{p}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {sandboxEvaluation.pontos_atencao?.length > 0 && (
-                      <div>
-                        <div className="text-[11px] font-semibold text-slate-500 uppercase mb-1">
-                          Pontos de Atenção / Lacunas
-                        </div>
-                        <ul className="text-xs text-amber-700 dark:text-amber-400 space-y-1">
-                          {sandboxEvaluation.pontos_atencao.map((p, i) => (
-                            <li key={i} className="flex items-start gap-1.5">
-                              <span className="font-bold">•</span>
-                              <span>{p}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {/* Telegram Card Mockup */}
-              <div className="p-4 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-300/80 dark:border-slate-800">
-                <div className="flex items-center gap-2 pb-2 text-xs font-bold text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800 mb-2">
-                  <Send className="w-3.5 h-3.5 text-blue-500" />
-                  <span>Preview do Alerta Telegram (Formato HTML)</span>
-                </div>
-
-                <div className="p-3 rounded-lg bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-800 dark:text-slate-200 space-y-1.5 font-sans leading-relaxed shadow-xs">
-                  <div className="font-bold text-blue-600 dark:text-blue-400">
-                    🚀 EXCELENTE | NOVA OPORTUNIDADE
-                  </div>
-                  <div>
-                    💼 <b>{sandboxJob.titulo}</b>
-                  </div>
-                  <div className="text-slate-600 dark:text-slate-400">
-                    🏢 <b>Empresa:</b> {sandboxJob.empresa} (<i>{sandboxJob.portal}</i>)
-                  </div>
-                  <div>
-                    ⭐ <b>Score IA:</b>{' '}
-                    <code className="font-mono bg-slate-100 dark:bg-slate-900 px-1 py-0.5 rounded text-emerald-600 dark:text-emerald-400 font-bold">
-                      {sandboxEvaluation ? sandboxEvaluation.score : 92}/100
-                    </code>
-                  </div>
-
-                  <div className="pt-1 text-[11px] text-slate-600 dark:text-slate-300">
-                    📝 <b>Resumo da Avaliação:</b>
-                    <br />
-                    {sandboxEvaluation
-                      ? sandboxEvaluation.resumo_motivo
-                      : 'Forte aderência às tecnologias principais de Full Stack (Python, TypeScript, NestJS) e Engenharia de IA (RAG/Docker). Vaga 100% Remota.'}
-                  </div>
-
-                  <div className="pt-2 text-blue-600 dark:text-blue-400 underline font-medium">
-                    🔗 Clique aqui para ver a vaga e se candidatar
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Tab 3: seen_jobs.json History */}
-        {activeTab === 'history' && (
-          <div className="space-y-4">
-            <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
-                <div>
-                  <h2 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-                    Histórico Persistido: seen_jobs.json
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Garante deduplicação estrita de vagas no GitHub Actions para evitar chamadas duplicadas à IA.
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={fetchSeenJobs}
-                    className="p-1.5 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors flex items-center gap-1 border border-slate-200 dark:border-slate-700"
-                    title="Recarregar dados"
-                  >
-                    <RefreshCw className={`w-3.5 h-3.5 ${loadingHistory ? 'animate-spin' : ''}`} />
-                    <span>Atualizar</span>
-                  </button>
-                  <button
-                    onClick={handleClearHistory}
-                    className="p-1.5 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded transition-colors flex items-center gap-1 border border-rose-200 dark:border-rose-900"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Limpar Histórico</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Filter & Search Bar */}
-              <div className="pt-4 flex flex-col sm:flex-row gap-3">
-                <div className="flex-1">
-                  <input
-                    type="text"
-                    value={historySearch}
-                    onChange={(e) => setHistorySearch(e.target.value)}
-                    placeholder="Filtrar por título, empresa ou link..."
-                    className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500"
-                  />
-                </div>
-
-                <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg shrink-0">
-                  <button
-                    onClick={() => setHistoryFilter('all')}
-                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
-                      historyFilter === 'all'
-                        ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-                    }`}
-                  >
-                    Todas ({seenJobs.length})
-                  </button>
-                  <button
-                    onClick={() => setHistoryFilter('approved')}
-                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
-                      historyFilter === 'approved'
-                        ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-                    }`}
-                  >
-                    Aprovadas ({approvedSeenCount})
-                  </button>
-                  <button
-                    onClick={() => setHistoryFilter('rejected')}
-                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
-                      historyFilter === 'rejected'
-                        ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-                    }`}
-                  >
-                    Descartadas / Reprovadas ({seenJobs.length - approvedSeenCount})
-                  </button>
-                </div>
-              </div>
-
-              {/* Data Table */}
-              <div className="mt-4 border border-slate-200 dark:border-slate-800 rounded-lg overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
-                    <tr>
-                      <th className="py-2.5 px-3 font-semibold">Vaga &amp; Empresa</th>
-                      <th className="py-2.5 px-3 font-semibold">Status / Decisão</th>
-                      <th className="py-2.5 px-3 font-semibold font-mono text-right">Score IA</th>
-                      <th className="py-2.5 px-3 font-semibold font-mono text-right">Data</th>
-                      <th className="py-2.5 px-3 font-semibold text-center">Ações</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                    {seenJobs.length === 0 ? (
-                      <tr>
-                        <td colSpan={5} className="py-8 text-center text-slate-400">
-                          Nenhuma vaga no histórico ainda. Execute o pipeline para popular o seen_jobs.json.
-                        </td>
-                      </tr>
-                    ) : (
-                      seenJobs
-                        .filter((job) => {
-                          if (historyFilter === 'approved' && !job.aprovado) return false;
-                          if (historyFilter === 'rejected' && job.aprovado) return false;
-                          if (historySearch) {
-                            const q = historySearch.toLowerCase();
-                            const matchTitle = (job.titulo || '').toLowerCase().includes(q);
-                            const matchCompany = (job.empresa || '').toLowerCase().includes(q);
-                            const matchId = (job.id || '').toLowerCase().includes(q);
-                            return matchTitle || matchCompany || matchId;
-                          }
-                          return true;
-                        })
-                        .map((job, idx) => (
-                          <tr key={idx} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
-                            <td className="py-2.5 px-3">
-                              <div className="font-semibold text-slate-900 dark:text-white">
-                                {job.titulo || 'Sem título'}
-                              </div>
-                              <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                                {job.empresa || 'Empresa desconhecida'} · ID: <span className="font-mono">{job.id || 'N/A'}</span>
-                              </div>
-                            </td>
-                            <td className="py-2.5 px-3">
-                              {job.aprovado ? (
-                                <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
-                                  <CheckCircle2 className="w-3.5 h-3.5" /> Aprovada
-                                </span>
-                              ) : (
-                                <span className="text-slate-500 dark:text-slate-400">
-                                  {job.status || 'Reprovada'}
-                                </span>
-                              )}
-                            </td>
-                            <td className="py-2.5 px-3 text-right font-mono font-bold tabular-nums">
-                              {job.score !== undefined ? (
-                                <span className={job.score >= 75 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}>
-                                  {job.score}/100
-                                </span>
-                              ) : (
-                                <span className="text-slate-400">-</span>
-                              )}
-                            </td>
-                            <td className="py-2.5 px-3 text-right font-mono text-slate-500 text-[11px] tabular-nums">
-                              {job.data_processado ? job.data_processado.slice(0, 10) : '-'}
-                            </td>
-                            <td className="py-2.5 px-3 text-center">
-                              {job.link ? (
-                                <a
-                                  href={job.link}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
-                                >
-                                  Link <ArrowUpRight className="w-3 h-3" />
-                                </a>
-                              ) : (
-                                <span className="text-slate-400">-</span>
-                              )}
-                            </td>
-                          </tr>
-                        ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Tab 4: Python & GitHub Actions Code Hub */}
-        {activeTab === 'code' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* File List Navigation */}
-            <div className="lg:col-span-4 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-              <div>
-                <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-                  Arquivos do Sistema
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Arquivos Python prontos para rodar no GitHub Actions ou máquina local.
-                </p>
-              </div>
-
-              <div className="space-y-1">
-                {[
-                  { file: 'python_app/main.py', label: 'main.py', desc: 'Orquestrador do Pipeline' },
-                  { file: 'python_app/scraper.py', label: 'scraper.py', desc: 'Raspagem LinkedIn & Indeed (JobSpy)' },
-                  { file: 'python_app/filters.py', label: 'filters.py', desc: 'Pré-filtro (Opt-out Rápido)' },
-                  { file: 'python_app/ai_evaluator.py', label: 'ai_evaluator.py', desc: 'Gemini 2.5 Flash & JSON Schema' },
-                  { file: 'python_app/telegram_bot.py', label: 'telegram_bot.py', desc: 'Notificações HTML Telegram' },
-                  { file: '.github/workflows/job_scraper.yml', label: 'job_scraper.yml', desc: 'Workflow GitHub Actions CI/CD' },
-                  { file: 'requirements.txt', label: 'requirements.txt', desc: 'Dependências Python' },
-                  { file: 'README.md', label: 'README.md', desc: 'Guia de Configuração e Secrets' },
-                ].map((item) => (
-                  <button
-                    key={item.file}
-                    onClick={() => setSelectedFile(item.file)}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors flex items-center justify-between ${
-                      selectedFile === item.file
-                        ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-900 font-semibold'
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                    }`}
-                  >
                     <div>
-                      <div className="font-mono">{item.label}</div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400">{item.desc}</div>
+                      <label className="block text-xs font-bold mb-1">
+                        Descrição da Vaga
+                      </label>
+                      <textarea
+                        rows={7}
+                        value={sandboxJob.descricao}
+                        onChange={(e) => setSandboxJob({ ...sandboxJob, descricao: e.target.value })}
+                        className={`w-full px-3 py-2 text-xs font-mono leading-relaxed focus:outline-hidden ${
+                          isWin95
+                            ? 'win95-sunken'
+                            : 'border-2 border-slate-700 bg-slate-900 text-white rounded-lg focus:border-blue-500'
+                        }`}
+                      />
                     </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
-                ))}
+
+                    <button
+                      onClick={handleEvaluateSandbox}
+                      disabled={evaluatingSandbox}
+                      className={`w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold transition-all shadow-md disabled:opacity-50 ${
+                        isWin95
+                          ? 'win95-btn text-black'
+                          : 'bg-blue-600 hover:bg-blue-500 text-white rounded-lg'
+                      }`}
+                    >
+                      {evaluatingSandbox ? (
+                        <>
+                          <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                          <span>Consultando Gemini 2.5 Flash...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Sparkles className="w-3.5 h-3.5" />
+                          <span>Avaliar Vaga com Gemini</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Evaluation Result View */}
+                  <div
+                    className={`lg:col-span-5 p-5 rounded-xl border space-y-4 ${
+                      isWin95
+                        ? 'win95-box-raised'
+                        : themeMode === 'light'
+                        ? 'bg-white border-2 border-slate-300 shadow-sm text-slate-900'
+                        : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm text-slate-100'
+                    }`}
+                  >
+                    <h3 className="text-sm font-bold uppercase tracking-wider pb-3 border-b border-slate-300 dark:border-slate-800">
+                      Resultado da Análise
+                    </h3>
+
+                    {!sandboxEvaluation ? (
+                      <div className="py-12 text-center text-slate-400 text-xs font-medium">
+                        Preencha os dados e clique em "Avaliar Vaga com Gemini" para inspecionar a resposta da IA.
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        <div
+                          className={`flex items-center justify-between p-3 rounded-lg border ${
+                            isWin95
+                              ? 'win95-sunken bg-white text-black'
+                              : 'bg-slate-900/90 border-2 border-slate-700'
+                          }`}
+                        >
+                          <div>
+                            <div className="text-xs font-bold opacity-70">Decisão da IA</div>
+                            <div className="text-sm font-black mt-0.5">
+                              {sandboxEvaluation.aprovado ? (
+                                <span className="text-emerald-500 flex items-center gap-1">
+                                  <CheckCircle2 className="w-4 h-4" /> Aprovada para Envio
+                                </span>
+                              ) : (
+                                <span className="text-rose-500 flex items-center gap-1">
+                                  <XCircle className="w-4 h-4" /> Reprovada (&lt; {minScore})
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="text-right">
+                            <div className="text-xs font-bold opacity-70">Score</div>
+                            <div className="text-2xl font-black font-mono text-emerald-500 tabular-nums">
+                              {sandboxEvaluation.score} / 100
+                            </div>
+                          </div>
+                        </div>
+
+                        <div>
+                          <div className="text-xs font-bold mb-1 opacity-90">
+                            Resumo Técnico:
+                          </div>
+                          <p
+                            className={`text-xs leading-relaxed p-3 rounded-lg border ${
+                              isWin95
+                                ? 'win95-sunken bg-white text-black'
+                                : 'bg-slate-900 border-2 border-slate-800 text-slate-200'
+                            }`}
+                          >
+                            {sandboxEvaluation.resumo_motivo}
+                          </p>
+                        </div>
+
+                        {sandboxEvaluation.pontos_fortes?.length > 0 && (
+                          <div>
+                            <div className="text-xs font-bold text-emerald-500 mb-1">
+                              Pontos Fortes:
+                            </div>
+                            <ul className="text-xs text-emerald-600 dark:text-emerald-400 space-y-1 font-medium">
+                              {sandboxEvaluation.pontos_fortes.map((p, i) => (
+                                <li key={i}>• {p}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                        {sandboxEvaluation.pontos_atencao?.length > 0 && (
+                          <div>
+                            <div className="text-xs font-bold text-amber-500 mb-1">
+                              Pontos de Atenção:
+                            </div>
+                            <ul className="text-xs text-amber-600 dark:text-amber-300 space-y-1 font-medium">
+                              {sandboxEvaluation.pontos_atencao.map((p, i) => (
+                                <li key={i}>• {p}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 5: TELEGRAM BOT */}
+              {activeTab === 'telegram' && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  <div
+                    className={`lg:col-span-6 p-5 rounded-xl border space-y-4 ${
+                      isWin95
+                        ? 'win95-box-raised'
+                        : themeMode === 'light'
+                        ? 'bg-white border-2 border-slate-300 shadow-sm text-slate-900'
+                        : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm text-slate-100'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 pb-3 border-b border-slate-300 dark:border-slate-800">
+                      <MessageSquare className="w-4 h-4 text-blue-500" />
+                      <h3 className="text-sm font-bold uppercase tracking-wider">
+                        Credenciais do Bot do Telegram
+                      </h3>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div>
+                        <label className="block text-xs font-bold mb-1">
+                          Token do Bot (HTTP API)
+                        </label>
+                        <input
+                          type="text"
+                          value={telegramToken}
+                          onChange={(e) => setTelegramToken(e.target.value)}
+                          className={`w-full px-3 py-2 text-xs font-mono focus:outline-hidden ${
+                            isWin95
+                              ? 'win95-sunken'
+                              : 'border-2 border-slate-700 bg-slate-900 text-white rounded-lg focus:border-blue-500'
+                          }`}
+                        />
+                        <span className="text-[11px] opacity-70 font-bold">Bot: @minhasvagastechbot</span>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold mb-1">
+                          Chat ID do Destinatário
+                        </label>
+                        <input
+                          type="text"
+                          value={telegramChatId}
+                          onChange={(e) => setTelegramChatId(e.target.value)}
+                          className={`w-full px-3 py-2 text-xs font-mono focus:outline-hidden ${
+                            isWin95
+                              ? 'win95-sunken'
+                              : 'border-2 border-slate-700 bg-slate-900 text-white rounded-lg focus:border-blue-500'
+                          }`}
+                        />
+                        <span className="text-[11px] opacity-70 font-bold">Seu Chat ID: 939664615</span>
+                      </div>
+
+                      <div className="pt-2">
+                        <button
+                          onClick={handleTestTelegramNotification}
+                          disabled={telegramSending}
+                          className={`w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold transition-all shadow-md disabled:opacity-50 ${
+                            isWin95
+                              ? 'win95-btn text-black'
+                              : 'bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg'
+                          }`}
+                        >
+                          <Send className={`w-3.5 h-3.5 ${telegramSending ? 'animate-bounce' : ''}`} />
+                          <span>{telegramSending ? 'Disparando mensagem...' : 'Enviar Alerta de Teste Agora no Telegram'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Telegram Preview */}
+                  <div
+                    className={`lg:col-span-6 p-5 rounded-xl border space-y-3 ${
+                      isWin95
+                        ? 'win95-box-raised'
+                        : themeMode === 'light'
+                        ? 'bg-slate-100 border-2 border-slate-300 shadow-sm text-slate-900'
+                        : 'bg-[#090e1b] border-2 border-slate-800 shadow-sm text-slate-100'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 pb-2 border-b border-slate-300 dark:border-slate-800 text-xs font-bold">
+                      <BellRing className="w-3.5 h-3.5 text-blue-500" />
+                      <span>Pré-visualização do Formato de Notificação</span>
+                    </div>
+
+                    <div
+                      className={`p-4 rounded-xl text-xs space-y-2 border ${
+                        isWin95
+                          ? 'win95-sunken bg-white text-black'
+                          : 'bg-slate-900/90 border-2 border-slate-700 text-slate-100'
+                      }`}
+                    >
+                      <div className="font-bold text-blue-500">
+                        🚀 EXCELENTE | NOVA OPORTUNIDADE
+                      </div>
+                      <div>
+                        💼 <b>Senior Full Stack &amp; AI Engineer (Python / LlamaIndex / React)</b>
+                      </div>
+                      <div className="opacity-70">
+                        🏢 <b>Empresa:</b> NeuralFlow Labs (<i>LinkedIn</i>)
+                      </div>
+                      <div>
+                        ⭐ <b>Score IA:</b>{' '}
+                        <span className="bg-emerald-950 text-emerald-400 border border-emerald-600 px-2 py-0.5 rounded font-mono font-bold">
+                          95/100
+                        </span>
+                      </div>
+
+                      <div className="pt-2 text-[11px] leading-relaxed border-t border-slate-300 dark:border-slate-800">
+                        <b>Resumo da Avaliação:</b>
+                        <p className="mt-0.5">
+                          Excelente alinhamento com o perfil de Full Stack e Engenheiro de IA (Python, Docker, RAG). 100% Remota.
+                        </p>
+                      </div>
+
+                      <div className="pt-1 text-[11px] text-emerald-500">
+                        <b>Pontos Fortes:</b>
+                        <div>• Domínio em Python e Docker</div>
+                        <div>• LlamaIndex, RAG e Vector DBs</div>
+                        <div>• Atuação 100% Remota</div>
+                      </div>
+
+                      <div className="pt-2 text-blue-500 font-medium text-[11px] space-y-1">
+                        <div className="underline font-bold flex items-center gap-1">
+                          🔗 Clique aqui para ver a vaga e se candidatar
+                        </div>
+                        <div className="font-mono text-[10px] opacity-70 break-all">
+                          https://www.linkedin.com/jobs/view/4482541880/
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 6: SCRIPTS & CI/CD */}
+              {activeTab === 'code' && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  {/* File List */}
+                  <div
+                    className={`lg:col-span-4 p-4 rounded-xl border space-y-3 ${
+                      isWin95
+                        ? 'win95-box-raised'
+                        : themeMode === 'light'
+                        ? 'bg-white border-2 border-slate-300 shadow-sm text-slate-900'
+                        : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm text-slate-100'
+                    }`}
+                  >
+                    <h3 className="text-xs font-bold uppercase tracking-wider pb-2 border-b border-slate-300 dark:border-slate-800">
+                      Arquivos do Sistema
+                    </h3>
+
+                    <div className="space-y-1">
+                      {Object.keys(pythonFiles).length === 0 ? (
+                        <div className="text-xs opacity-60 py-4 font-mono">Carregando arquivos...</div>
+                      ) : (
+                        Object.keys(pythonFiles).map((filename) => (
+                          <button
+                            key={filename}
+                            onClick={() => {
+                              setSelectedFile(filename);
+                              playWin95Audio('click');
+                            }}
+                            className={`w-full text-left px-3 py-2 text-xs rounded transition-colors flex items-center justify-between font-mono ${
+                              selectedFile === filename
+                                ? isWin95
+                                  ? 'win95-btn win95-btn-active bg-[#dfdfdf] text-[#000080] font-bold'
+                                  : 'bg-blue-600 text-white font-bold'
+                                : isWin95
+                                ? 'win95-btn text-black'
+                                : 'text-slate-300 hover:bg-slate-800'
+                            }`}
+                          >
+                            <span className="truncate">{filename}</span>
+                            {selectedFile === filename && <ChevronRight className="w-3.5 h-3.5 shrink-0" />}
+                          </button>
+                        ))
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Code Viewer */}
+                  <div
+                    className={`lg:col-span-8 p-4 rounded-xl border flex flex-col h-[600px] ${
+                      isWin95
+                        ? 'win95-box-raised'
+                        : 'bg-[#050914] border-2 border-slate-800 shadow-lg text-slate-100'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
+                      <div className="flex items-center gap-2">
+                        <Code2 className="w-4 h-4 text-blue-400" />
+                        <span className="font-mono text-xs font-bold">
+                          {selectedFile}
+                        </span>
+                      </div>
+
+                      <button
+                        onClick={() => copyToClipboard(pythonFiles[selectedFile] || '')}
+                        className={`px-3 py-1 text-xs font-bold transition-all flex items-center gap-1.5 ${
+                          isWin95
+                            ? 'win95-btn text-black'
+                            : 'bg-slate-800 hover:bg-slate-700 text-white rounded'
+                        }`}
+                      >
+                        {copiedFile ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-emerald-400" />
+                            <span className="text-emerald-400">Copiado!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" />
+                            <span>Copiar Código</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+
+                    <pre
+                      className={`font-mono text-xs overflow-y-auto flex-1 leading-relaxed p-3 rounded ${
+                        isWin95
+                          ? 'win95-sunken bg-white text-black'
+                          : 'bg-black/95 text-slate-200 border border-slate-800'
+                      }`}
+                    >
+                      <code>{pythonFiles[selectedFile] || '// Selecione um arquivo para visualizar'}</code>
+                    </pre>
+                  </div>
+                </div>
+              )}
+            </main>
+          )}
+        </div>
+      </div>
+
+      {/* WINDOWS 95 RETRO TASKBAR AT BOTTOM */}
+      {isWin95 && (
+        <footer className="fixed bottom-0 left-0 right-0 h-10 win95-box-raised flex items-center justify-between px-1.5 z-50 select-none text-xs border-t-2 border-white">
+          {/* Start Button & Active Tasks */}
+          <div className="relative flex items-center gap-2">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setStartMenuOpen(!startMenuOpen);
+                playWin95Audio('click');
+              }}
+              className={`win95-btn px-2.5 py-1 flex items-center gap-1.5 font-black text-xs ${
+                startMenuOpen ? 'win95-btn-active bg-[#dfdfdf]' : ''
+              }`}
+            >
+              <span className="text-base leading-none">🪟</span>
+              <span>Iniciar</span>
+            </button>
+
+            {/* Taskbar Button for Active Window */}
+            <button
+              onClick={() => {
+                setWindowState(windowState === 'minimized' ? 'normal' : 'minimized');
+                playWin95Audio('click');
+              }}
+              className={`win95-btn px-3 py-1 flex items-center gap-1.5 font-bold text-xs max-w-[220px] truncate ${
+                windowState !== 'minimized' ? 'win95-btn-active bg-[#dfdfdf] text-[#000080]' : 'opacity-80'
+              }`}
+            >
+              <span>⚡</span>
+              <span className="truncate">{tabTitles[activeTab]}</span>
+            </button>
+          </div>
+
+          {/* Authentic Win95 Start Menu Flyout */}
+          {startMenuOpen && (
+            <>
+              {/* Invisible click-outside catcher - zero visual disturbance */}
+              <div
+                className="fixed inset-0 z-40 bg-transparent"
+                onClick={() => setStartMenuOpen(false)}
+              />
+              <div
+                className="absolute bottom-10 left-1 w-64 win95-window flex shadow-2xl z-50 p-1"
+                onClick={() => setStartMenuOpen(false)}
+              >
+              {/* Left Vertical Blue Banner */}
+              <div className="w-8 bg-gradient-to-t from-[#000080] via-[#1084d0] to-[#000080] text-white flex items-end justify-center py-3 font-bold select-none">
+                <span className="-rotate-90 text-sm tracking-widest whitespace-nowrap font-mono">
+                  JOB HUNTER 95
+                </span>
               </div>
 
-              {/* Secrets Setup Reminder */}
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs space-y-1.5">
-                <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Secrets do GitHub Actions</span>
-                </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Cadastre no repositório GitHub (Settings &gt; Secrets):
-                </p>
-                <div className="font-mono text-[11px] bg-slate-200/70 dark:bg-slate-900 p-2 rounded space-y-0.5">
-                  <div>GEMINI_API_KEY</div>
-                  <div>TELEGRAM_BOT_TOKEN</div>
-                  <div>TELEGRAM_CHAT_ID</div>
-                </div>
-              </div>
-            </div>
+              {/* Start Menu List */}
+              <div className="flex-1 py-1 px-1 space-y-0.5 text-xs font-sans">
+                <button
+                  onClick={() => {
+                    handleRunSimulation();
+                    setWindowState('normal');
+                  }}
+                  className="w-full text-left px-2.5 py-1.5 hover:bg-[#000080] hover:text-white flex items-center gap-2 font-bold"
+                >
+                  <span>▶</span>
+                  <span>Executar Pipeline</span>
+                </button>
 
-            {/* Code Viewer */}
-            <div className="lg:col-span-8 p-5 rounded-xl bg-slate-950 text-slate-100 border border-slate-800 flex flex-col">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
-                <div className="flex items-center gap-2">
-                  <Code2 className="w-4 h-4 text-blue-400" />
-                  <span className="font-mono text-xs font-semibold text-slate-200">
-                    {selectedFile}
-                  </span>
-                </div>
+                <div className="border-t border-[#808080] my-1" />
 
                 <button
-                  onClick={() => copyToClipboard(pythonFiles[selectedFile] || '')}
-                  className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-white rounded transition-colors"
+                  onClick={() => {
+                    setActiveTab('monitor');
+                    setWindowState('normal');
+                    playWin95Audio('click');
+                  }}
+                  className="w-full text-left px-2.5 py-1 hover:bg-[#000080] hover:text-white flex items-center gap-2"
                 >
-                  {copiedFile ? (
-                    <>
-                      <Check className="w-3 h-3 text-emerald-400" />
-                      <span>Copiado!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      <span>Copiar Código</span>
-                    </>
-                  )}
+                  <span>⚡</span>
+                  <span>Execução &amp; Monitor</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setActiveTab('history');
+                    setWindowState('normal');
+                    playWin95Audio('click');
+                  }}
+                  className="w-full text-left px-2.5 py-1 hover:bg-[#000080] hover:text-white flex items-center gap-2"
+                >
+                  <span>📋</span>
+                  <span>Vagas ({seenJobs.length})</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setActiveTab('filters');
+                    setWindowState('normal');
+                    playWin95Audio('click');
+                  }}
+                  className="w-full text-left px-2.5 py-1 hover:bg-[#000080] hover:text-white flex items-center gap-2"
+                >
+                  <span>🎯</span>
+                  <span>Filtros &amp; Critérios</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setActiveTab('sandbox');
+                    setWindowState('normal');
+                    playWin95Audio('click');
+                  }}
+                  className="w-full text-left px-2.5 py-1 hover:bg-[#000080] hover:text-white flex items-center gap-2"
+                >
+                  <span>🧪</span>
+                  <span>Sandbox Gemini</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setActiveTab('telegram');
+                    setWindowState('normal');
+                    playWin95Audio('click');
+                  }}
+                  className="w-full text-left px-2.5 py-1 hover:bg-[#000080] hover:text-white flex items-center gap-2"
+                >
+                  <span>✈️</span>
+                  <span>Telegram Bot</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setActiveTab('code');
+                    setWindowState('normal');
+                    playWin95Audio('click');
+                  }}
+                  className="w-full text-left px-2.5 py-1 hover:bg-[#000080] hover:text-white flex items-center gap-2"
+                >
+                  <span>📦</span>
+                  <span>Scripts Python</span>
+                </button>
+
+                <div className="border-t border-[#808080] my-1" />
+
+                <div className="px-2 py-0.5 text-[10px] text-slate-600 font-bold uppercase">
+                  Temas
+                </div>
+                <button
+                  onClick={() => setThemeMode('dark')}
+                  className="w-full text-left px-2.5 py-1 hover:bg-[#000080] hover:text-white flex items-center gap-2"
+                >
+                  <span>🌙</span>
+                  <span>Modo Escuro (Alto Contraste)</span>
+                </button>
+                <button
+                  onClick={() => setThemeMode('light')}
+                  className="w-full text-left px-2.5 py-1 hover:bg-[#000080] hover:text-white flex items-center gap-2"
+                >
+                  <span>☀️</span>
+                  <span>Modo Claro (Alto Contraste)</span>
+                </button>
+
+                <div className="border-t border-[#808080] my-1" />
+
+                <button
+                  onClick={() => {
+                    setAboutModalOpen(true);
+                    playWin95Audio('chord');
+                  }}
+                  className="w-full text-left px-2.5 py-1 hover:bg-[#000080] hover:text-white flex items-center gap-2 font-bold"
+                >
+                  <span>🪟</span>
+                  <span>Sobre o Windows 95...</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setRecycleModalOpen(true);
+                    playWin95Audio('recycle');
+                  }}
+                  className="w-full text-left px-2.5 py-1 hover:bg-[#000080] hover:text-white flex items-center gap-2 text-rose-700 font-bold"
+                >
+                  <span>🗑️</span>
+                  <span>Esvaziar Lixeira...</span>
                 </button>
               </div>
+            </div>
+          </>
+        )}
 
-              <div className="flex-1 overflow-auto max-h-[560px]">
-                <pre className="font-mono text-xs text-slate-300 leading-relaxed whitespace-pre p-2">
-                  {pythonFiles[selectedFile] || '# Carregando arquivo...'}
-                </pre>
+          {/* System Tray (Bandeja do Sistema) */}
+          <div className="win95-sunken px-2 py-1 flex items-center gap-2.5 text-xs font-mono font-bold bg-[#c0c0c0]">
+            <button
+              onClick={() => {
+                setSoundEnabled(!soundEnabled);
+                playWin95Audio('click');
+              }}
+              className="hover:scale-110 cursor-pointer"
+              title={soundEnabled ? 'Som Ativo (Clique para silenciar)' : 'Som Mudo (Clique para ativar)'}
+            >
+              {soundEnabled ? '🔊' : '🔇'}
+            </button>
+            <button
+              onClick={() => {
+                setCrtEnabled(!crtEnabled);
+                playWin95Audio('click');
+              }}
+              className="hover:scale-110 cursor-pointer text-sm"
+              title="Alternar Scanlines CRT"
+            >
+              📺
+            </button>
+            <span title="Bot Telegram Online">🤖</span>
+            <div className="border-l border-[#808080] h-3 mx-0.5" />
+            <Clock className="w-3 h-3 text-slate-700" />
+            <span>{systemTime}</span>
+          </div>
+        </footer>
+      )}
+
+      {/* CLASSIC WINDOWS 95 ABOUT MODAL */}
+      {isWin95 && aboutModalOpen && (
+        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+          <div className="win95-window w-full max-w-md p-1 shadow-2xl">
+            <div className="win95-titlebar flex items-center justify-between text-xs select-none">
+              <span className="font-bold">Sobre o AI Job Hunter 95</span>
+              <button
+                onClick={() => setAboutModalOpen(false)}
+                className="win95-titlebar-btn w-4 h-4 text-[10px]"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="p-4 space-y-4 text-xs font-sans text-black">
+              <div className="flex items-start gap-4">
+                <div className="text-4xl">🪟</div>
+                <div>
+                  <h4 className="font-bold text-sm">Microsoft Windows 95</h4>
+                  <div className="text-[11px] text-slate-700 mt-0.5">
+                    AI Job Hunter Pro Edition (Build 950 - Gemini 2.5 Flash)
+                  </div>
+                  <div className="text-[11px] text-slate-600 mt-1">
+                    Copyright © 1995-2026 AI Automation Corporation
+                  </div>
+                </div>
+              </div>
+
+              <div className="win95-sunken p-2.5 bg-white space-y-1 font-mono text-[11px]">
+                <div><b>Candidato:</b> Felipe Teixeira</div>
+                <div><b>Telegram:</b> @minhasvagastechbot</div>
+                <div><b>Chat ID:</b> {telegramChatId}</div>
+                <div><b>Model:</b> Google Gemini 2.5 Flash API</div>
+                <div><b>Memória Convencional:</b> 640 KB Livre</div>
+              </div>
+
+              <div className="flex justify-end pt-2">
+                <button
+                  onClick={() => {
+                    setAboutModalOpen(false);
+                    playWin95Audio('click');
+                  }}
+                  className="win95-btn px-6 py-1 font-bold text-xs"
+                >
+                  OK
+                </button>
               </div>
             </div>
           </div>
-        )}
-      </main>
+        </div>
+      )}
 
-      {/* Footer */}
-      <footer className="border-t border-slate-200 dark:border-slate-800 py-4 px-6 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2 bg-white dark:bg-slate-900">
-        <div>
-          AI Job Hunter &amp; Automation System · Powered by Gemini 2.5 Flash &amp; python-jobspy
+      {/* CLASSIC CONFIRM RECYCLE MODAL */}
+      {isWin95 && recycleModalOpen && (
+        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+          <div className="win95-window w-full max-w-sm p-1 shadow-2xl">
+            <div className="win95-titlebar flex items-center justify-between text-xs select-none">
+              <span className="font-bold">Confirmar Exclusão de Histórico</span>
+              <button
+                onClick={() => setRecycleModalOpen(false)}
+                className="win95-titlebar-btn w-4 h-4 text-[10px]"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="p-4 space-y-4 text-xs font-sans text-black">
+              <div className="flex items-start gap-3">
+                <div className="text-3xl">🗑️</div>
+                <div>
+                  <p className="font-bold">
+                    Tem certeza de que deseja esvaziar o histórico de vagas vistas (seen_jobs.json)?
+                  </p>
+                  <p className="text-[11px] text-slate-600 mt-1">
+                    Todas as {seenJobs.length} vagas registradas serão apagadas e o robô voltará a reconhecê-las como inéditas.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  onClick={handleClearHistory}
+                  className="win95-btn px-4 py-1 font-bold text-xs"
+                >
+                  Sim
+                </button>
+                <button
+                  onClick={() => {
+                    setRecycleModalOpen(false);
+                    playWin95Audio('click');
+                  }}
+                  className="win95-btn px-4 py-1 font-bold text-xs"
+                >
+                  Não
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex items-center gap-3">
-          <span>GitHub Actions Ready</span>
-          <span aria-hidden="true">·</span>
-          <span>100% Remoto</span>
-          <span aria-hidden="true">·</span>
-          <span>Telegram Alerts</span>
-        </div>
-      </footer>
+      )}
     </div>
   );
 }

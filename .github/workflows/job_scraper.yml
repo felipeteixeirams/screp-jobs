@@ -71,6 +71,8 @@ jobs:
             echo "Nenhuma nova vaga adicionada ao seen_jobs.json. Nada a commitar."
           else
             git commit -m "chore(jobs): atualiza histórico de vagas vistas [skip ci]"
+            # Sincroniza com o remoto via rebase para evitar conflitos de concorrência
+            git pull --rebase origin main || git pull --rebase origin master || true
             git push
             echo "Histórico seen_jobs.json persistido com sucesso no repositório!"
           fi
