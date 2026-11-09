@@ -23,6 +23,7 @@ jobs:
   scrape-and-notify:
     name: Scrape Jobs, Evaluate with Gemini & Notify Telegram
     runs-on: ubuntu-latest
+    environment: automation_nova
     timeout-minutes: 25
 
     steps:
