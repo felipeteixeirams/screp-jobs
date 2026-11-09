@@ -66,9 +66,7 @@ def evaluate_job_with_gemini(
 ) -> Dict[str, Any]:
     """
     Envia a descrição da vaga para o modelo Gemini via SDK google-genai.
-    Suporta gemini-2.5-flash (padrão com cota gratuita generosa) ou gemini-2.0-flash-lite.
-    """
-    selected_model = model_name or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    Suporta gemini-2.5-flash (padrão com cota gratuita generosa) ou outros modelos.
     Retorna o dicionário com a avaliação validada pelo schema:
     {
       "score": int,
@@ -78,6 +76,7 @@ def evaluate_job_with_gemini(
       "pontos_atencao": list[str]
     }
     """
+    selected_model = model_name or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
     gemini_key = api_key or os.getenv("GEMINI_API_KEY")
     if not gemini_key:
         logger.error("GEMINI_API_KEY não encontrada nas variáveis de ambiente.")
