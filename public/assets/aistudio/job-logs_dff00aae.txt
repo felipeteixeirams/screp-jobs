@@ -1,0 +1,754 @@
+﻿2026-11-09T01:04:45.6430803Z ##[debug]Starting: Scrape Jobs, Evaluate with Gemini & Notify Telegram
+2026-11-09T01:04:45.6456957Z ##[debug]Cleaning runner temp folder: /home/runner/work/_temp
+2026-11-09T01:04:45.6641149Z ##[debug]Starting: Set up job
+2026-11-09T01:04:45.6642496Z Current runner version: '2.338.2'
+2026-11-09T01:04:45.6669008Z ##[group]Runner Image Provisioner
+2026-11-09T01:04:45.6669950Z Hosted Compute Agent
+2026-11-09T01:04:45.6670773Z Version: 20261028.624
+2026-11-09T01:04:45.6671552Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+2026-11-09T01:04:45.6672481Z Build Date: 2026-10-28T21:51:42Z
+2026-11-09T01:04:45.6673577Z Worker ID: {eaa06471-e44b-4cfc-984d-44dd525e1da9}
+2026-11-09T01:04:45.6674447Z Region: westus2
+2026-11-09T01:04:45.6675141Z Cloud: Azure
+2026-11-09T01:04:45.6675923Z ##[endgroup]
+2026-11-09T01:04:45.6677726Z ##[group]Operating System
+2026-11-09T01:04:45.6678568Z Ubuntu
+2026-11-09T01:04:45.6679262Z 24.04.5
+2026-11-09T01:04:45.6679893Z LTS
+2026-11-09T01:04:45.6680655Z ##[endgroup]
+2026-11-09T01:04:45.6681673Z ##[group]Runner Image
+2026-11-09T01:04:45.6682517Z Image: ubuntu-24.04
+2026-11-09T01:04:45.6683441Z Version: 20261101.360.1
+2026-11-09T01:04:45.6685005Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-09T01:04:45.6686894Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360
+2026-11-09T01:04:45.6688167Z ##[endgroup]
+2026-11-09T01:04:45.6689566Z ##[group]GITHUB_TOKEN Permissions
+2026-11-09T01:04:45.6691837Z Contents: write
+2026-11-09T01:04:45.6692639Z Metadata: read
+2026-11-09T01:04:45.6693488Z ##[endgroup]
+2026-11-09T01:04:45.6696603Z Secret source: Actions
+2026-11-09T01:04:45.6697748Z Cache mode: write
+2026-11-09T01:04:45.6698783Z ##[debug]Primary repository: felipeteixeirams/screp-jobs
+2026-11-09T01:04:45.6699875Z Prepare workflow directory
+2026-11-09T01:04:45.6786238Z ##[debug]Creating pipeline directory: '/home/runner/work/screp-jobs'
+2026-11-09T01:04:45.6790944Z ##[debug]Creating workspace directory: '/home/runner/work/screp-jobs/screp-jobs'
+2026-11-09T01:04:45.6793211Z ##[debug]Update context data
+2026-11-09T01:04:45.6797741Z ##[debug]Evaluating job-level environment variables
+2026-11-09T01:04:45.7064732Z ##[debug]Evaluating job container
+2026-11-09T01:04:45.7068895Z ##[debug]Evaluating job service containers
+2026-11-09T01:04:45.7072196Z ##[debug]Evaluating job defaults
+2026-11-09T01:04:45.7107616Z Prepare all required actions
+2026-11-09T01:04:45.7163971Z Getting action download info
+2026-11-09T01:04:46.0644915Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-09T01:04:46.0668384Z ##[debug]Copied action archive '/opt/actionarchivecache/actions_checkout/11d5960a326750d5838078e36cf38b85af677262.tar.gz' to '/home/runner/work/_actions/_temp_feaa7c3a-c17f-45a1-8b1f-697511cb40c9/54dc86fd-892c-4bed-b14a-4fccf3863223.tar.gz'
+2026-11-09T01:04:46.1225487Z ##[debug]Unwrap 'actions-checkout-11d5960' to '/home/runner/work/_actions/actions/checkout/v4'
+2026-11-09T01:04:46.1607513Z ##[debug]Archive '/home/runner/work/_actions/_temp_feaa7c3a-c17f-45a1-8b1f-697511cb40c9/54dc86fd-892c-4bed-b14a-4fccf3863223.tar.gz' has been unzipped into '/home/runner/work/_actions/actions/checkout/v4'.
+2026-11-09T01:04:46.1691116Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-09T01:04:46.1717918Z ##[debug]Copied action archive '/opt/actionarchivecache/actions_setup-python/a26af69be951a213d495a4c3e4e4022e16d87065.tar.gz' to '/home/runner/work/_actions/_temp_35161f45-291c-4716-a824-e7b1db0a538a/3658cd53-472c-4e3d-bb2b-c7f1e49bd894.tar.gz'
+2026-11-09T01:04:46.2182253Z ##[debug]Unwrap 'actions-setup-python-a26af69' to '/home/runner/work/_actions/actions/setup-python/v5'
+2026-11-09T01:04:46.3324746Z ##[debug]Archive '/home/runner/work/_actions/_temp_35161f45-291c-4716-a824-e7b1db0a538a/3658cd53-472c-4e3d-bb2b-c7f1e49bd894.tar.gz' has been unzipped into '/home/runner/work/_actions/actions/setup-python/v5'.
+2026-11-09T01:04:46.3382547Z ##[debug]action.yml for action: '/home/runner/work/_actions/actions/checkout/v4/action.yml'.
+2026-11-09T01:04:46.4113846Z ##[debug]action.yml for action: '/home/runner/work/_actions/actions/setup-python/v5/action.yml'.
+2026-11-09T01:04:46.4221769Z ##[debug]Set step '__actions_checkout' display name to: 'Checkout Repository'
+2026-11-09T01:04:46.4225089Z ##[debug]Set step '__actions_setup-python' display name to: 'Set up Python 3.11'
+2026-11-09T01:04:46.4226928Z ##[debug]Set step '__run' display name to: 'Install Dependencies'
+2026-11-09T01:04:46.4228653Z ##[debug]Set step '__run_2' display name to: 'Run Job Hunter Pipeline'
+2026-11-09T01:04:46.4230483Z ##[debug]Set step '__run_3' display name to: 'Commit & Push Updated seen_jobs.json'
+2026-11-09T01:04:46.4231299Z Complete job name: Scrape Jobs, Evaluate with Gemini & Notify Telegram
+2026-11-09T01:04:46.4254118Z ##[debug]Collect running processes for tracking orphan processes.
+2026-11-09T01:04:46.4487914Z ##[debug]Finishing: Set up job
+2026-11-09T01:04:46.4602634Z ##[debug]Evaluating condition for step: 'Checkout Repository'
+2026-11-09T01:04:46.4633694Z ##[debug]Evaluating: success()
+2026-11-09T01:04:46.4637789Z ##[debug]Evaluating success:
+2026-11-09T01:04:46.4649608Z ##[debug]=> true
+2026-11-09T01:04:46.4655335Z ##[debug]Result: true
+2026-11-09T01:04:46.4676992Z ##[debug]Starting: Checkout Repository
+2026-11-09T01:04:46.4737840Z ##[debug]Register post job cleanup for action: actions/checkout@v4
+2026-11-09T01:04:46.4818134Z ##[debug]Loading inputs
+2026-11-09T01:04:46.4832374Z ##[debug]Evaluating: secrets.GITHUB_TOKEN
+2026-11-09T01:04:46.4833465Z ##[debug]Evaluating Index:
+2026-11-09T01:04:46.4835007Z ##[debug]..Evaluating secrets:
+2026-11-09T01:04:46.4835918Z ##[debug]..=> Object
+2026-11-09T01:04:46.4840428Z ##[debug]..Evaluating String:
+2026-11-09T01:04:46.4841129Z ##[debug]..=> 'GITHUB_TOKEN'
+2026-11-09T01:04:46.4847586Z ##[debug]=> '***'
+2026-11-09T01:04:46.4851545Z ##[debug]Result: '***'
+2026-11-09T01:04:46.4860474Z ##[debug]Evaluating: github.repository
+2026-11-09T01:04:46.4860998Z ##[debug]Evaluating Index:
+2026-11-09T01:04:46.4861437Z ##[debug]..Evaluating github:
+2026-11-09T01:04:46.4861895Z ##[debug]..=> Object
+2026-11-09T01:04:46.4862282Z ##[debug]..Evaluating String:
+2026-11-09T01:04:46.4862692Z ##[debug]..=> 'repository'
+2026-11-09T01:04:46.4863557Z ##[debug]=> 'felipeteixeirams/screp-jobs'
+2026-11-09T01:04:46.4864097Z ##[debug]Result: 'felipeteixeirams/screp-jobs'
+2026-11-09T01:04:46.4880814Z ##[debug]Loading env
+2026-11-09T01:04:46.4934802Z ##[group]Run actions/checkout@v4
+2026-11-09T01:04:46.4935371Z with:
+2026-11-09T01:04:46.4938530Z   token: ***
+2026-11-09T01:04:46.4938917Z   repository: felipeteixeirams/screp-jobs
+2026-11-09T01:04:46.4939375Z   ssh-strict: true
+2026-11-09T01:04:46.4939728Z   ssh-user: git
+2026-11-09T01:04:46.4940102Z   persist-credentials: true
+2026-11-09T01:04:46.4940486Z   clean: true
+2026-11-09T01:04:46.4940842Z   sparse-checkout-cone-mode: true
+2026-11-09T01:04:46.4941254Z   fetch-depth: 1
+2026-11-09T01:04:46.4941628Z   fetch-tags: false
+2026-11-09T01:04:46.4941984Z   show-progress: true
+2026-11-09T01:04:46.4942347Z   lfs: false
+2026-11-09T01:04:46.4942685Z   submodules: false
+2026-11-09T01:04:46.4943239Z   set-safe-directory: true
+2026-11-09T01:04:46.4943649Z   allow-unsafe-pr-checkout: false
+2026-11-09T01:04:46.4944234Z ##[endgroup]
+2026-11-09T01:04:46.6932309Z ##[debug]GITHUB_WORKSPACE = '/home/runner/work/screp-jobs/screp-jobs'
+2026-11-09T01:04:46.7093337Z ##[debug]qualified repository = 'felipeteixeirams/screp-jobs'
+2026-11-09T01:04:46.7104382Z ##[debug]ref = 'refs/heads/main'
+2026-11-09T01:04:46.7105738Z ##[debug]commit = 'a7dbba196ec6d29649d0a86544b66d7f8e7bf991'
+2026-11-09T01:04:46.7108237Z ##[debug]clean = true
+2026-11-09T01:04:46.7109492Z ##[debug]filter = undefined
+2026-11-09T01:04:46.7111748Z ##[debug]fetch depth = 1
+2026-11-09T01:04:46.7113040Z ##[debug]fetch tags = false
+2026-11-09T01:04:46.7124269Z ##[debug]show progress = true
+2026-11-09T01:04:46.7133961Z ##[debug]lfs = false
+2026-11-09T01:04:46.7202653Z ##[debug]submodules = false
+2026-11-09T01:04:46.7215727Z ##[debug]recursive submodules = false
+2026-11-09T01:04:46.7234420Z ##[debug]GitHub Host URL = 
+2026-11-09T01:04:46.7260102Z ##[debug]allow unsafe PR checkout = false
+2026-11-09T01:04:46.7275140Z ::add-matcher::/home/runner/work/_actions/actions/checkout/v4/dist/problem-matcher.json
+2026-11-09T01:04:46.7373705Z ##[debug]Added matchers: 'checkout-git'. Problem matchers scan action output for known warning or error strings and report these inline.
+2026-11-09T01:04:46.7380916Z Syncing repository: felipeteixeirams/screp-jobs
+2026-11-09T01:04:46.7382530Z ::group::Getting Git version info
+2026-11-09T01:04:46.7384165Z ##[group]Getting Git version info
+2026-11-09T01:04:46.7385268Z Working directory is '/home/runner/work/screp-jobs/screp-jobs'
+2026-11-09T01:04:46.7386548Z ##[debug]Getting git version
+2026-11-09T01:04:46.7387279Z [command]/usr/bin/git version
+2026-11-09T01:04:46.7388070Z git version 2.56.0
+2026-11-09T01:04:46.7389058Z ##[debug]0
+2026-11-09T01:04:46.7391978Z ##[debug]git version 2.56.0
+2026-11-09T01:04:46.7392577Z ##[debug]
+2026-11-09T01:04:46.7394094Z ##[debug]Set git useragent to: git/2.56.0 (github-actions-checkout)
+2026-11-09T01:04:46.7395413Z ::endgroup::
+2026-11-09T01:04:46.7395945Z ##[endgroup]
+2026-11-09T01:04:46.7400300Z ::add-mask::***
+2026-11-09T01:04:46.7402405Z Temporarily overriding HOME='/home/runner/work/_temp/a31dcc9e-687f-4ba8-bfa8-1f3b7c62062a' before making global git config changes
+2026-11-09T01:04:46.7404408Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-09T01:04:46.7405971Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/screp-jobs/screp-jobs
+2026-11-09T01:04:46.7407547Z ##[debug]0
+2026-11-09T01:04:46.7408451Z ##[debug]
+2026-11-09T01:04:46.7409231Z Deleting the contents of '/home/runner/work/screp-jobs/screp-jobs'
+2026-11-09T01:04:46.7410741Z ::group::Initializing the repository
+2026-11-09T01:04:46.7411428Z ##[group]Initializing the repository
+2026-11-09T01:04:46.7423731Z [command]/usr/bin/git init /home/runner/work/screp-jobs/screp-jobs
+2026-11-09T01:04:46.7431512Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-09T01:04:46.7434111Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-09T01:04:46.7435379Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-09T01:04:46.7436783Z hint: call:
+2026-11-09T01:04:46.7437372Z hint:
+2026-11-09T01:04:46.7441278Z hint: 	git config --global init.defaultBranch <name>
+2026-11-09T01:04:46.7442733Z hint:
+2026-11-09T01:04:46.7445977Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-09T01:04:46.7462839Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-09T01:04:46.7467563Z hint:
+2026-11-09T01:04:46.7468226Z hint: 	git branch -m <name>
+2026-11-09T01:04:46.7468916Z hint:
+2026-11-09T01:04:46.7469756Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-09T01:04:46.7471056Z Initialized empty Git repository in /home/runner/work/screp-jobs/screp-jobs/.git/
+2026-11-09T01:04:46.7472510Z ##[debug]0
+2026-11-09T01:04:46.7474014Z ##[debug]Initialized empty Git repository in /home/runner/work/screp-jobs/screp-jobs/.git/
+2026-11-09T01:04:46.7475010Z ##[debug]
+2026-11-09T01:04:46.7481371Z [command]/usr/bin/git remote add origin https://github.com/felipeteixeirams/screp-jobs
+2026-11-09T01:04:46.7483182Z ##[debug]0
+2026-11-09T01:04:46.7484227Z ##[debug]
+2026-11-09T01:04:46.7485203Z ::endgroup::
+2026-11-09T01:04:46.7485685Z ##[endgroup]
+2026-11-09T01:04:46.7486658Z ::group::Disabling automatic garbage collection
+2026-11-09T01:04:46.7487413Z ##[group]Disabling automatic garbage collection
+2026-11-09T01:04:46.7488344Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-09T01:04:46.7518591Z ##[debug]0
+2026-11-09T01:04:46.7527509Z ##[debug]
+2026-11-09T01:04:46.7528511Z ::endgroup::
+2026-11-09T01:04:46.7528999Z ##[endgroup]
+2026-11-09T01:04:46.7530242Z ::group::Setting up auth
+2026-11-09T01:04:46.7530829Z ##[group]Setting up auth
+2026-11-09T01:04:46.7531792Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-09T01:04:46.7569707Z ##[debug]1
+2026-11-09T01:04:46.7573963Z ##[debug]
+2026-11-09T01:04:46.7600645Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-09T01:04:46.8661987Z ##[debug]0
+2026-11-09T01:04:46.8663146Z ##[debug]
+2026-11-09T01:04:46.8664571Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-09T01:04:46.8666499Z ##[debug]1
+2026-11-09T01:04:46.8667734Z ##[debug]
+2026-11-09T01:04:46.8670317Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-09T01:04:46.8699511Z ##[debug]0
+2026-11-09T01:04:46.8702082Z ##[debug]
+2026-11-09T01:04:46.8708967Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-09T01:04:46.8747017Z ##[debug]1
+2026-11-09T01:04:46.8748479Z ##[debug]
+2026-11-09T01:04:46.8752053Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-09T01:04:46.8965230Z ##[debug]0
+2026-11-09T01:04:46.8966405Z ##[debug]
+2026-11-09T01:04:46.8973298Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-09T01:04:46.9010430Z ##[debug]0
+2026-11-09T01:04:46.9012319Z ##[debug]
+2026-11-09T01:04:46.9022254Z ::endgroup::
+2026-11-09T01:04:46.9022845Z ##[endgroup]
+2026-11-09T01:04:46.9024107Z ::group::Fetching the repository
+2026-11-09T01:04:46.9024546Z ##[group]Fetching the repository
+2026-11-09T01:04:46.9033906Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a7dbba196ec6d29649d0a86544b66d7f8e7bf991:refs/remotes/origin/main
+2026-11-09T01:04:47.2950094Z From https://github.com/felipeteixeirams/screp-jobs
+2026-11-09T01:04:47.2951546Z  * [new ref]         a7dbba196ec6d29649d0a86544b66d7f8e7bf991 -> origin/main
+2026-11-09T01:04:47.2953404Z ##[debug]0
+2026-11-09T01:04:47.2954522Z ##[debug]
+2026-11-09T01:04:47.2955548Z ::endgroup::
+2026-11-09T01:04:47.2956087Z ##[endgroup]
+2026-11-09T01:04:47.2957216Z ::group::Determining the checkout info
+2026-11-09T01:04:47.2958001Z ##[group]Determining the checkout info
+2026-11-09T01:04:47.2959267Z ::endgroup::
+2026-11-09T01:04:47.2959780Z ##[endgroup]
+2026-11-09T01:04:47.2985614Z [command]/usr/bin/git sparse-checkout disable
+2026-11-09T01:04:47.3017825Z ##[debug]0
+2026-11-09T01:04:47.3019045Z ##[debug]
+2026-11-09T01:04:47.3023109Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-09T01:04:47.3167330Z ##[debug]0
+2026-11-09T01:04:47.3168580Z ##[debug]
+2026-11-09T01:04:47.3169749Z ::group::Checking out the ref
+2026-11-09T01:04:47.3170396Z ##[group]Checking out the ref
+2026-11-09T01:04:47.3182342Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-09T01:04:47.3262151Z Switched to a new branch 'main'
+2026-11-09T01:04:47.3267137Z branch 'main' set up to track 'origin/main'.
+2026-11-09T01:04:47.3284830Z ##[debug]0
+2026-11-09T01:04:47.3285981Z ##[debug]branch 'main' set up to track 'origin/main'.
+2026-11-09T01:04:47.3286725Z ##[debug]
+2026-11-09T01:04:47.3287664Z ::endgroup::
+2026-11-09T01:04:47.3288154Z ##[endgroup]
+2026-11-09T01:04:47.3316649Z ##[debug]0
+2026-11-09T01:04:47.3317830Z ##[debug]commit a7dbba196ec6d29649d0a86544b66d7f8e7bf991
+2026-11-09T01:04:47.3318762Z ##[debug]Author: Felipe Teixeira <felipeteixeirams@gmail.com>
+2026-11-09T01:04:47.3319618Z ##[debug]Date:   Fri Nov 6 18:37:34 2026 -0400
+2026-11-09T01:04:47.3320275Z ##[debug]
+2026-11-09T01:04:47.3320749Z ##[debug]    feat: add Telegram notifications and filter flexibility
+2026-11-09T01:04:47.3321543Z ##[debug]    
+2026-11-09T01:04:47.3321974Z ##[debug]    - Implement Telegram integration via env vars
+2026-11-09T01:04:47.3322559Z ##[debug]    - Add Unicode normalization to fast-filter keywords
+2026-11-09T01:04:47.3323496Z ##[debug]    - Parameterize Gemini model and job evaluation filters
+2026-11-09T01:04:47.3324487Z ##[debug]    - Add rebase pull to CI workflow to handle concurrency
+2026-11-09T01:04:47.3325277Z ##[debug]
+2026-11-09T01:04:47.3326019Z [command]/usr/bin/git log -1 --format=%H
+2026-11-09T01:04:47.3354325Z a7dbba196ec6d29649d0a86544b66d7f8e7bf991
+2026-11-09T01:04:47.3364198Z ##[debug]0
+2026-11-09T01:04:47.3365092Z ##[debug]a7dbba196ec6d29649d0a86544b66d7f8e7bf991
+2026-11-09T01:04:47.3365567Z ##[debug]
+2026-11-09T01:04:47.3366291Z ##[debug]Unsetting HOME override
+2026-11-09T01:04:47.3374758Z ::remove-matcher owner=checkout-git::
+2026-11-09T01:04:47.3386856Z ##[debug]Removed matchers: 'checkout-git'
+2026-11-09T01:04:47.3528411Z ##[debug]Node Action run completed with exit code 0
+2026-11-09T01:04:47.3557722Z ##[debug]Save intra-action state isPost = true
+2026-11-09T01:04:47.3558449Z ##[debug]Save intra-action state setSafeDirectory = true
+2026-11-09T01:04:47.3559185Z ##[debug]Save intra-action state repositoryPath = /home/runner/work/screp-jobs/screp-jobs
+2026-11-09T01:04:47.3563279Z ##[debug]Set output commit = a7dbba196ec6d29649d0a86544b66d7f8e7bf991
+2026-11-09T01:04:47.3564393Z ##[debug]Set output ref = refs/heads/main
+2026-11-09T01:04:47.3578894Z ##[debug]Finishing: Checkout Repository
+2026-11-09T01:04:47.3594421Z ##[debug]Evaluating condition for step: 'Set up Python 3.11'
+2026-11-09T01:04:47.3597241Z ##[debug]Evaluating: success()
+2026-11-09T01:04:47.3597821Z ##[debug]Evaluating success:
+2026-11-09T01:04:47.3598428Z ##[debug]=> true
+2026-11-09T01:04:47.3598970Z ##[debug]Result: true
+2026-11-09T01:04:47.3599848Z ##[debug]Starting: Set up Python 3.11
+2026-11-09T01:04:47.3625812Z ##[debug]Register post job cleanup for action: actions/setup-python@v5
+2026-11-09T01:04:47.3712814Z ##[debug]Loading inputs
+2026-11-09T01:04:47.3721745Z ##[debug]Evaluating: (((github.server_url == 'https://github.com') && github.token) || '')
+2026-11-09T01:04:47.3722486Z ##[debug]Evaluating Or:
+2026-11-09T01:04:47.3724888Z ##[debug]..Evaluating And:
+2026-11-09T01:04:47.3726560Z ##[debug]....Evaluating Equal:
+2026-11-09T01:04:47.3727532Z ##[debug]......Evaluating Index:
+2026-11-09T01:04:47.3727973Z ##[debug]........Evaluating github:
+2026-11-09T01:04:47.3728443Z ##[debug]........=> Object
+2026-11-09T01:04:47.3728906Z ##[debug]........Evaluating String:
+2026-11-09T01:04:47.3729341Z ##[debug]........=> 'server_url'
+2026-11-09T01:04:47.3729871Z ##[debug]......=> 'https://github.com'
+2026-11-09T01:04:47.3730338Z ##[debug]......Evaluating String:
+2026-11-09T01:04:47.3730768Z ##[debug]......=> 'https://github.com'
+2026-11-09T01:04:47.3733627Z ##[debug]....=> true
+2026-11-09T01:04:47.3734180Z ##[debug]....Evaluating Index:
+2026-11-09T01:04:47.3734605Z ##[debug]......Evaluating github:
+2026-11-09T01:04:47.3735048Z ##[debug]......=> Object
+2026-11-09T01:04:47.3735438Z ##[debug]......Evaluating String:
+2026-11-09T01:04:47.3735858Z ##[debug]......=> 'token'
+2026-11-09T01:04:47.3739133Z ##[debug]....=> '***'
+2026-11-09T01:04:47.3742349Z ##[debug]..=> '***'
+2026-11-09T01:04:47.3745886Z ##[debug]=> '***'
+2026-11-09T01:04:47.3753052Z ##[debug]Expanded: ((('https://github.com' == 'https://github.com') && '***') || '')
+2026-11-09T01:04:47.3756447Z ##[debug]Result: '***'
+2026-11-09T01:04:47.3763749Z ##[debug]Loading env
+2026-11-09T01:04:47.3770791Z ##[group]Run actions/setup-python@v5
+2026-11-09T01:04:47.3771216Z with:
+2026-11-09T01:04:47.3771545Z   python-version: 3.11
+2026-11-09T01:04:47.3771907Z   cache: pip
+2026-11-09T01:04:47.3772245Z   check-latest: false
+2026-11-09T01:04:47.3775476Z   token: ***
+2026-11-09T01:04:47.3775823Z   update-environment: true
+2026-11-09T01:04:47.3776215Z   allow-prereleases: false
+2026-11-09T01:04:47.3776590Z   freethreaded: false
+2026-11-09T01:04:47.3776947Z ##[endgroup]
+2026-11-09T01:04:47.5117677Z ##[debug]Python is expected to be installed into /opt/hostedtoolcache
+2026-11-09T01:04:47.5119642Z ::group::Installed versions
+2026-11-09T01:04:47.5120278Z ##[group]Installed versions
+2026-11-09T01:04:47.5123138Z ##[debug]Semantic version spec of 3.11 is 3.11
+2026-11-09T01:04:47.5124813Z ##[debug]isExplicit: 
+2026-11-09T01:04:47.5126138Z ##[debug]explicit? false
+2026-11-09T01:04:47.5135719Z ##[debug]isExplicit: 3.11.18
+2026-11-09T01:04:47.5136823Z ##[debug]explicit? true
+2026-11-09T01:04:47.5146433Z ##[debug]isExplicit: 3.12.16
+2026-11-09T01:04:47.5147419Z ##[debug]explicit? true
+2026-11-09T01:04:47.5148315Z ##[debug]isExplicit: 3.13.18
+2026-11-09T01:04:47.5149229Z ##[debug]explicit? true
+2026-11-09T01:04:47.5151716Z ##[debug]isExplicit: 3.14.10
+2026-11-09T01:04:47.5153624Z ##[debug]explicit? true
+2026-11-09T01:04:47.5157295Z ##[debug]isExplicit: 3.15.2
+2026-11-09T01:04:47.5158245Z ##[debug]explicit? true
+2026-11-09T01:04:47.5174645Z ##[debug]evaluating 5 versions
+2026-11-09T01:04:47.5182286Z ##[debug]matched: 3.11.18
+2026-11-09T01:04:47.5184547Z ##[debug]checking cache: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-09T01:04:47.5186079Z ##[debug]Found tool in cache Python 3.11.18 x64
+2026-11-09T01:04:47.5195656Z (node:2013) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-09T01:04:47.5197099Z Successfully set up CPython (3.11.18)
+2026-11-09T01:04:47.5198333Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-09T01:04:47.5209159Z ::endgroup::
+2026-11-09T01:04:47.5209728Z ##[endgroup]
+2026-11-09T01:04:47.5211049Z ##[debug]followSymbolicLinks 'true'
+2026-11-09T01:04:47.5259706Z ##[debug]followSymbolicLinks 'true'
+2026-11-09T01:04:47.5270122Z ##[debug]implicitDescendants 'true'
+2026-11-09T01:04:47.5271431Z ##[debug]matchDirectories 'true'
+2026-11-09T01:04:47.5272821Z ##[debug]omitBrokenSymbolicLinks 'true'
+2026-11-09T01:04:47.5327461Z ##[debug]excludeHiddenFiles 'false'
+2026-11-09T01:04:47.5329388Z ##[debug]Search path '/home/runner/work/screp-jobs/screp-jobs'
+2026-11-09T01:04:47.5485770Z ##[debug]/home/runner/work/screp-jobs/screp-jobs/requirements.txt
+2026-11-09T01:04:47.5525119Z ##[debug]Found 1 files to hash.
+2026-11-09T01:04:47.5841706Z ##[debug]OS Name: Ubuntu, Version: 24.04
+2026-11-09T01:04:47.5924575Z [command]/opt/hostedtoolcache/Python/3.11.18/x64/bin/pip cache dir
+2026-11-09T01:04:49.5145715Z /home/runner/.cache/pip
+2026-11-09T01:04:49.5349255Z ##[debug]global cache directory path is /home/runner/.cache/pip
+2026-11-09T01:04:49.5364117Z ##[debug]Cache service version: v2
+2026-11-09T01:04:49.5368941Z ##[debug]Resolved Keys:
+2026-11-09T01:04:49.5379119Z ##[debug]["setup-python-Linux-x64-24.04-Ubuntu-python-3.11.18-pip-2ad99ac75858aade6b8645ee827a164a226ce26221764f6e77fa2e286d8b0f4c","setup-python-Linux-x64-24.04-Ubuntu-python-3.11.18-pip"]
+2026-11-09T01:04:49.5390074Z ##[debug]Checking zstd --quiet --version
+2026-11-09T01:04:49.5482664Z ##[debug]1.5.7
+2026-11-09T01:04:49.5484458Z ##[debug]zstd version: 1.5.7
+2026-11-09T01:04:49.5492789Z ##[debug][Request] GetCacheEntryDownloadURL https://results-receiver.actions.githubusercontent.com/twirp/github.actions.results.api.v1.CacheService/GetCacheEntryDownloadURL
+2026-11-09T01:04:49.7815378Z ##[debug][Response] - 200
+2026-11-09T01:04:49.7816948Z ##[debug]Headers: {
+2026-11-09T01:04:49.7817318Z ##[debug]  "content-length": "56",
+2026-11-09T01:04:49.7817784Z ##[debug]  "content-type": "application/json",
+2026-11-09T01:04:49.7818349Z ##[debug]  "date": "Mon, 09 Nov 2026 01:04:49 GMT",
+2026-11-09T01:04:49.7818803Z ##[debug]  "x-github-backend": "Kubernetes",
+2026-11-09T01:04:49.7819364Z ##[debug]  "x-github-request-id": "8C12:14AE09:418DB25:4746835:6AF11C31",
+2026-11-09T01:04:49.7819965Z ##[debug]  "x-github-edge-region": "iad",
+2026-11-09T01:04:49.7820372Z ##[debug]  "server": "github.com"
+2026-11-09T01:04:49.7820731Z ##[debug]}
+2026-11-09T01:04:49.7821952Z ##[debug]Body: {
+2026-11-09T01:04:49.7822272Z ##[debug]  "ok": false,
+2026-11-09T01:04:49.7823203Z ##[debug]  "signed_download_url": "",
+2026-11-09T01:04:49.7823650Z ##[debug]  "matched_key": ""
+2026-11-09T01:04:49.7824004Z ##[debug]}
+2026-11-09T01:04:49.7826261Z ##[debug]Cache not found for version bceda5fc9790311ca62ca27a213556fe42fbb764a6135a3ce6521f9e2ab44b90 of keys: setup-python-Linux-x64-24.04-Ubuntu-python-3.11.18-pip-2ad99ac75858aade6b8645ee827a164a226ce26221764f6e77fa2e286d8b0f4c, setup-python-Linux-x64-24.04-Ubuntu-python-3.11.18-pip
+2026-11-09T01:04:49.7828184Z pip cache is not found
+2026-11-09T01:04:49.7836466Z ##[add-matcher]/home/runner/work/_actions/actions/setup-python/v5/.github/python.json
+2026-11-09T01:04:49.7851700Z ##[debug]Added matchers: 'python'. Problem matchers scan action output for known warning or error strings and report these inline.
+2026-11-09T01:04:49.7924620Z ##[debug]Node Action run completed with exit code 0
+2026-11-09T01:04:49.7932371Z ##[debug]pythonLocation='/opt/hostedtoolcache/Python/3.11.18/x64'
+2026-11-09T01:04:49.7933344Z ##[debug]PKG_CONFIG_PATH='/opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig'
+2026-11-09T01:04:49.7933987Z ##[debug]pythonLocation='/opt/hostedtoolcache/Python/3.11.18/x64'
+2026-11-09T01:04:49.7934418Z ##[debug]Python_ROOT_DIR='/opt/hostedtoolcache/Python/3.11.18/x64'
+2026-11-09T01:04:49.7934931Z ##[debug]Python2_ROOT_DIR='/opt/hostedtoolcache/Python/3.11.18/x64'
+2026-11-09T01:04:49.7935303Z ##[debug]Python3_ROOT_DIR='/opt/hostedtoolcache/Python/3.11.18/x64'
+2026-11-09T01:04:49.7935721Z ##[debug]PKG_CONFIG_PATH='/opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig'
+2026-11-09T01:04:49.7936383Z ##[debug]LD_LIBRARY_PATH='/opt/hostedtoolcache/Python/3.11.18/x64/lib'
+2026-11-09T01:04:49.7937807Z ##[debug]Save intra-action state cache-paths = ["/home/runner/.cache/pip"]
+2026-11-09T01:04:49.7938580Z ##[debug]Save intra-action state cache-primary-key = setup-python-Linux-x64-24.04-Ubuntu-python-3.11.18-pip-2ad99ac75858aade6b8645ee827a164a226ce26221764f6e77fa2e286d8b0f4c
+2026-11-09T01:04:49.7939454Z ##[debug]Set output python-version = 3.11.18
+2026-11-09T01:04:49.7939853Z ##[debug]Set output python-path = /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+2026-11-09T01:04:49.7940228Z ##[debug]Set output cache-hit = false
+2026-11-09T01:04:49.7941803Z ##[debug]Finishing: Set up Python 3.11
+2026-11-09T01:04:49.7949941Z ##[debug]Evaluating condition for step: 'Install Dependencies'
+2026-11-09T01:04:49.7952229Z ##[debug]Evaluating: success()
+2026-11-09T01:04:49.7952596Z ##[debug]Evaluating success:
+2026-11-09T01:04:49.7953406Z ##[debug]=> true
+2026-11-09T01:04:49.7953902Z ##[debug]Result: true
+2026-11-09T01:04:49.7954678Z ##[debug]Starting: Install Dependencies
+2026-11-09T01:04:49.7968070Z ##[debug]Loading inputs
+2026-11-09T01:04:49.7969545Z ##[debug]Loading env
+2026-11-09T01:04:49.7984450Z ##[group]Run python -m pip install --upgrade pip
+2026-11-09T01:04:49.7984861Z [36;1mpython -m pip install --upgrade pip[0m
+2026-11-09T01:04:49.7985179Z [36;1mpip install -r requirements.txt[0m
+2026-11-09T01:04:49.8008502Z shell: /usr/bin/bash -e {0}
+2026-11-09T01:04:49.8008786Z env:
+2026-11-09T01:04:49.8009047Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-09T01:04:49.8009441Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-09T01:04:49.8009863Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-09T01:04:49.8010207Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-09T01:04:49.8010541Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-09T01:04:49.8010870Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-09T01:04:49.8011159Z ##[endgroup]
+2026-11-09T01:04:49.8048711Z ##[debug]/usr/bin/bash -e /home/runner/work/_temp/a57d0c35-5730-49f3-a7fc-d7cfbe9a695f.sh
+2026-11-09T01:04:52.4608258Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.2.2)
+2026-11-09T01:04:52.5675479Z Collecting pip
+2026-11-09T01:04:52.6202047Z   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+2026-11-09T01:04:52.7075588Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-11-09T01:04:52.8909871Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 10.9 MB/s  0:00:00
+2026-11-09T01:04:53.2767696Z Installing collected packages: pip
+2026-11-09T01:04:53.2768969Z   Attempting uninstall: pip
+2026-11-09T01:04:53.2784013Z     Found existing installation: pip 26.2.2
+2026-11-09T01:04:53.3241957Z     Uninstalling pip-26.2.2:
+2026-11-09T01:04:53.3287956Z       Successfully uninstalled pip-26.2.2
+2026-11-09T01:04:54.1852560Z Successfully installed pip-26.3
+2026-11-09T01:04:54.8249308Z Collecting google-genai>=1.0.0 (from -r requirements.txt (line 1))
+2026-11-09T01:04:54.8723464Z   Downloading google_genai-3.0.0-py3-none-any.whl.metadata (60 kB)
+2026-11-09T01:04:54.9063095Z Collecting python-jobspy>=1.1.50 (from -r requirements.txt (line 2))
+2026-11-09T01:04:54.9162532Z   Downloading python_jobspy-1.4.1-py3-none-any.whl.metadata (14 kB)
+2026-11-09T01:04:54.9405704Z Collecting requests>=2.31.0 (from -r requirements.txt (line 3))
+2026-11-09T01:04:54.9478254Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-11-09T01:04:55.0460697Z Collecting pydantic>=2.0.0 (from -r requirements.txt (line 4))
+2026-11-09T01:04:55.0532872Z   Downloading pydantic-2.14.3-py3-none-any.whl.metadata (141 kB)
+2026-11-09T01:04:55.0804673Z Collecting python-dotenv>=1.0.0 (from -r requirements.txt (line 5))
+2026-11-09T01:04:55.0871243Z   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+2026-11-09T01:04:55.1393924Z Collecting anyio<5.0.0,>=4.8.0 (from google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:55.1465155Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-11-09T01:04:55.1717039Z Collecting google-auth<3.0.0,>=2.56.0 (from google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:55.1787615Z   Downloading google_auth-2.62.1-py3-none-any.whl.metadata (6.0 kB)
+2026-11-09T01:04:55.1967788Z Collecting httpx2<3.0.0,>=2.0.0 (from google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:55.2043684Z   Downloading httpx2-2.16.0-py3-none-any.whl.metadata (10 kB)
+2026-11-09T01:04:55.2238305Z Collecting tenacity<9.2.0,>=8.2.3 (from google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:55.2315387Z   Downloading tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+2026-11-09T01:04:55.3353198Z Collecting websockets<18.0,>=13.0.0 (from google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:55.3431614Z   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-11-09T01:04:55.3594715Z Collecting typing-extensions<5.0.0,>=4.14.0 (from google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:55.3662124Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-09T01:04:55.3805615Z Collecting distro<2,>=1.7.0 (from google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:55.3889404Z   Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+2026-11-09T01:04:55.4028212Z Collecting sniffio (from google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:55.4099827Z   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+2026-11-09T01:04:55.5090387Z Collecting charset_normalizer<4,>=2 (from requests>=2.31.0->-r requirements.txt (line 3))
+2026-11-09T01:04:55.5164127Z   Downloading charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+2026-11-09T01:04:55.5346092Z Collecting idna<4,>=2.5 (from requests>=2.31.0->-r requirements.txt (line 3))
+2026-11-09T01:04:55.5415389Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-11-09T01:04:55.5599730Z Collecting urllib3<3,>=1.26 (from requests>=2.31.0->-r requirements.txt (line 3))
+2026-11-09T01:04:55.5671340Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-11-09T01:04:55.5889530Z Collecting certifi>=2023.5.7 (from requests>=2.31.0->-r requirements.txt (line 3))
+2026-11-09T01:04:55.5967264Z   Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+2026-11-09T01:04:55.6700962Z Collecting annotated-types>=0.6.0 (from pydantic>=2.0.0->-r requirements.txt (line 4))
+2026-11-09T01:04:55.6768549Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-11-09T01:04:56.2110321Z Collecting pydantic-core==2.50.4 (from pydantic>=2.0.0->-r requirements.txt (line 4))
+2026-11-09T01:04:56.2182053Z   Downloading pydantic_core-2.50.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-11-09T01:04:56.3127304Z Collecting typing-inspection>=0.4.4 (from pydantic>=2.0.0->-r requirements.txt (line 4))
+2026-11-09T01:04:56.3195178Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-11-09T01:04:56.3407017Z Collecting pyasn1-modules>=0.2.1 (from google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:56.3475931Z   Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+2026-11-09T01:04:56.5006022Z Collecting cryptography>=38.0.3 (from google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:56.5076490Z   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+2026-11-09T01:04:56.5282667Z Collecting httpcore2==2.16.0 (from httpx2<3.0.0,>=2.0.0->google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:56.5353147Z   Downloading httpcore2-2.16.0-py3-none-any.whl.metadata (27 kB)
+2026-11-09T01:04:56.5620789Z Collecting truststore>=0.10 (from httpx2<3.0.0,>=2.0.0->google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:56.5699462Z   Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+2026-11-09T01:04:56.6116381Z Collecting h11>=0.16 (from httpcore2==2.16.0->httpx2<3.0.0,>=2.0.0->google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:56.6185935Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-11-09T01:04:56.6501059Z Collecting beautifulsoup4>=4.12.2 (from python-jobspy>=1.1.50->-r requirements.txt (line 2))
+2026-11-09T01:04:56.6574701Z   Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+2026-11-09T01:04:56.7119368Z Collecting curl_cffi>=0.16.2 (from python-jobspy>=1.1.50->-r requirements.txt (line 2))
+2026-11-09T01:04:56.7196322Z   Downloading curl_cffi-0.17.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (18 kB)
+2026-11-09T01:04:56.7375614Z Collecting markdownify>=1.1.0 (from python-jobspy>=1.1.50->-r requirements.txt (line 2))
+2026-11-09T01:04:56.7458892Z   Downloading markdownify-1.2.3-py3-none-any.whl.metadata (9.9 kB)
+2026-11-09T01:04:57.0311809Z Collecting pandas>=2.1.2 (from python-jobspy>=1.1.50->-r requirements.txt (line 2))
+2026-11-09T01:04:57.0381658Z   Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-11-09T01:04:57.0603314Z Collecting soupsieve>=1.6.1 (from beautifulsoup4>=4.12.2->python-jobspy>=1.1.50->-r requirements.txt (line 2))
+2026-11-09T01:04:57.0682420Z   Downloading soupsieve-4.0.1-py3-none-any.whl.metadata (4.4 kB)
+2026-11-09T01:04:57.1476990Z Collecting cffi>=2.0.0 (from cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:57.1547353Z   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-11-09T01:04:57.1691345Z Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:57.1763200Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-11-09T01:04:57.1921124Z Collecting six<2,>=1.15 (from markdownify>=1.1.0->python-jobspy>=1.1.50->-r requirements.txt (line 2))
+2026-11-09T01:04:57.1990992Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-11-09T01:04:57.4393394Z Collecting numpy>=2.0.2 (from pandas>=2.1.2->python-jobspy>=1.1.50->-r requirements.txt (line 2))
+2026-11-09T01:04:57.4465535Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-11-09T01:04:57.5516156Z Collecting python-dateutil>=2.9.0 (from pandas>=2.1.2->python-jobspy>=1.1.50->-r requirements.txt (line 2))
+2026-11-09T01:04:57.5584609Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-11-09T01:04:57.5815885Z Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.0.0->-r requirements.txt (line 1))
+2026-11-09T01:04:57.5888121Z   Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+2026-11-09T01:04:57.6091543Z Collecting tzdata (from python-dateutil>=2.9.0->pandas>=2.1.2->python-jobspy>=1.1.50->-r requirements.txt (line 2))
+2026-11-09T01:04:57.6161759Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-11-09T01:04:57.6281170Z Downloading google_genai-3.0.0-py3-none-any.whl (1.3 MB)
+2026-11-09T01:04:57.6580193Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 47.0 MB/s  0:00:00
+2026-11-09T01:04:57.6651973Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-11-09T01:04:57.6752274Z Downloading pydantic-2.14.3-py3-none-any.whl (494 kB)
+2026-11-09T01:04:57.6875541Z Downloading pydantic_core-2.50.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-11-09T01:04:57.7299617Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 49.5 MB/s  0:00:00
+2026-11-09T01:04:57.7370807Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-11-09T01:04:57.7477530Z Downloading charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (269 kB)
+2026-11-09T01:04:57.7591440Z Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+2026-11-09T01:04:57.7680416Z Downloading google_auth-2.62.1-py3-none-any.whl (267 kB)
+2026-11-09T01:04:57.7799774Z Downloading httpx2-2.16.0-py3-none-any.whl (97 kB)
+2026-11-09T01:04:57.7901966Z Downloading httpcore2-2.16.0-py3-none-any.whl (85 kB)
+2026-11-09T01:04:57.7990137Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-11-09T01:04:57.8100789Z Downloading tenacity-9.1.4-py3-none-any.whl (28 kB)
+2026-11-09T01:04:57.8192491Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-11-09T01:04:57.8276894Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-11-09T01:04:57.8383961Z Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-11-09T01:04:57.8524095Z Downloading python_jobspy-1.4.1-py3-none-any.whl (68 kB)
+2026-11-09T01:04:57.8618494Z Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+2026-11-09T01:04:57.8724410Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-11-09T01:04:57.8814324Z Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+2026-11-09T01:04:57.8950107Z Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+2026-11-09T01:04:57.9098865Z Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+2026-11-09T01:04:57.9749622Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 71.3 MB/s  0:00:00
+2026-11-09T01:04:57.9821949Z Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+2026-11-09T01:04:57.9916898Z Downloading curl_cffi-0.17.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (14.1 MB)
+2026-11-09T01:04:58.1717364Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.1/14.1 MB 77.8 MB/s  0:00:00
+2026-11-09T01:04:58.1788619Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-11-09T01:04:58.1918668Z Downloading markdownify-1.2.3-py3-none-any.whl (15 kB)
+2026-11-09T01:04:58.2414196Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-11-09T01:04:58.3282147Z Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+2026-11-09T01:04:58.6154846Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 42.5 MB/s  0:00:00
+2026-11-09T01:04:58.6233922Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-11-09T01:04:58.8186623Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 86.3 MB/s  0:00:00
+2026-11-09T01:04:58.8279535Z Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+2026-11-09T01:04:58.9858950Z Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+2026-11-09T01:04:58.9972676Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-11-09T01:04:59.0869806Z Downloading soupsieve-4.0.1-py3-none-any.whl (50 kB)
+2026-11-09T01:04:59.1333786Z Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+2026-11-09T01:04:59.1420812Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-11-09T01:04:59.1507361Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-11-09T01:04:59.1858451Z Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+2026-11-09T01:04:59.1949757Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-11-09T01:04:59.3983975Z Installing collected packages: websockets, urllib3, tzdata, typing-extensions, truststore, tenacity, soupsieve, sniffio, six, python-dotenv, pycparser, pyasn1, numpy, idna, h11, distro, charset_normalizer, certifi, annotated-types, typing-inspection, requests, python-dateutil, pydantic-core, pyasn1-modules, httpcore2, cffi, beautifulsoup4, anyio, pydantic, pandas, markdownify, httpx2, curl_cffi, cryptography, python-jobspy, google-auth, google-genai
+2026-11-09T01:05:08.8736358Z 
+2026-11-09T01:05:08.8754263Z Successfully installed annotated-types-0.8.0 anyio-4.16.0 beautifulsoup4-4.15.0 certifi-2026.10.23 cffi-2.1.1 charset_normalizer-3.5.2 cryptography-50.0.2 curl_cffi-0.17.0 distro-1.9.0 google-auth-2.62.1 google-genai-3.0.0 h11-0.16.0 httpcore2-2.16.0 httpx2-2.16.0 idna-3.20 markdownify-1.2.3 numpy-2.4.6 pandas-3.1.1 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pydantic-2.14.3 pydantic-core-2.50.4 python-dateutil-4.0.0 python-dotenv-1.2.4 python-jobspy-1.4.1 requests-2.34.2 six-1.17.0 sniffio-1.3.1 soupsieve-4.0.1 tenacity-9.1.4 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 websockets-17.4
+2026-11-09T01:05:08.9984007Z ##[debug]Finishing: Install Dependencies
+2026-11-09T01:05:08.9993740Z ##[debug]Evaluating: secrets.GEMINI_API_KEY
+2026-11-09T01:05:08.9994049Z ##[debug]Evaluating Index:
+2026-11-09T01:05:08.9994288Z ##[debug]..Evaluating secrets:
+2026-11-09T01:05:08.9994549Z ##[debug]..=> Object
+2026-11-09T01:05:08.9994777Z ##[debug]..Evaluating String:
+2026-11-09T01:05:08.9994990Z ##[debug]..=> 'GEMINI_API_KEY'
+2026-11-09T01:05:08.9995314Z ##[debug]=> null
+2026-11-09T01:05:08.9995502Z ##[debug]Result: null
+2026-11-09T01:05:08.9996924Z ##[debug]Evaluating: secrets.TELEGRAM_BOT_TOKEN
+2026-11-09T01:05:08.9997240Z ##[debug]Evaluating Index:
+2026-11-09T01:05:08.9997453Z ##[debug]..Evaluating secrets:
+2026-11-09T01:05:08.9997667Z ##[debug]..=> Object
+2026-11-09T01:05:08.9997859Z ##[debug]..Evaluating String:
+2026-11-09T01:05:08.9998076Z ##[debug]..=> 'TELEGRAM_BOT_TOKEN'
+2026-11-09T01:05:08.9998325Z ##[debug]=> null
+2026-11-09T01:05:08.9998502Z ##[debug]Result: null
+2026-11-09T01:05:08.9998897Z ##[debug]Evaluating: secrets.TELEGRAM_CHAT_ID
+2026-11-09T01:05:08.9999187Z ##[debug]Evaluating Index:
+2026-11-09T01:05:08.9999391Z ##[debug]..Evaluating secrets:
+2026-11-09T01:05:08.9999597Z ##[debug]..=> Object
+2026-11-09T01:05:08.9999786Z ##[debug]..Evaluating String:
+2026-11-09T01:05:08.9999990Z ##[debug]..=> 'TELEGRAM_CHAT_ID'
+2026-11-09T01:05:09.0000210Z ##[debug]=> null
+2026-11-09T01:05:09.0000383Z ##[debug]Result: null
+2026-11-09T01:05:09.0004147Z ##[debug]Evaluating condition for step: 'Run Job Hunter Pipeline'
+2026-11-09T01:05:09.0005812Z ##[debug]Evaluating: success()
+2026-11-09T01:05:09.0006122Z ##[debug]Evaluating success:
+2026-11-09T01:05:09.0006473Z ##[debug]=> true
+2026-11-09T01:05:09.0006802Z ##[debug]Result: true
+2026-11-09T01:05:09.0007290Z ##[debug]Starting: Run Job Hunter Pipeline
+2026-11-09T01:05:09.0019249Z ##[debug]Loading inputs
+2026-11-09T01:05:09.0022315Z ##[debug]Evaluating: format('MAX_EVAL="{0}"
+2026-11-09T01:05:09.0022557Z ##[debug]DRY_RUN="{1}"
+2026-11-09T01:05:09.0022731Z ##[debug]
+2026-11-09T01:05:09.0023225Z ##[debug]CMD="python python_app/main.py --max-eval $MAX_EVAL"
+2026-11-09T01:05:09.0023550Z ##[debug]if [ "$DRY_RUN" = "true" ]; then
+2026-11-09T01:05:09.0023771Z ##[debug]  CMD="$CMD --dry-run"
+2026-11-09T01:05:09.0023957Z ##[debug]fi
+2026-11-09T01:05:09.0024102Z ##[debug]
+2026-11-09T01:05:09.0024262Z ##[debug]echo "Executando: $CMD"
+2026-11-09T01:05:09.0024454Z ##[debug]eval $CMD
+2026-11-09T01:05:09.0024745Z ##[debug]', (github.event.inputs.max_eval || '15'), (github.event.inputs.dry_run || 'false'))
+2026-11-09T01:05:09.0025089Z ##[debug]Evaluating format:
+2026-11-09T01:05:09.0028560Z ##[debug]..Evaluating String:
+2026-11-09T01:05:09.0028831Z ##[debug]..=> 'MAX_EVAL="{0}"
+2026-11-09T01:05:09.0029027Z ##[debug]DRY_RUN="{1}"
+2026-11-09T01:05:09.0029203Z ##[debug]
+2026-11-09T01:05:09.0029424Z ##[debug]CMD="python python_app/main.py --max-eval $MAX_EVAL"
+2026-11-09T01:05:09.0029710Z ##[debug]if [ "$DRY_RUN" = "true" ]; then
+2026-11-09T01:05:09.0029933Z ##[debug]  CMD="$CMD --dry-run"
+2026-11-09T01:05:09.0030119Z ##[debug]fi
+2026-11-09T01:05:09.0030276Z ##[debug]
+2026-11-09T01:05:09.0030439Z ##[debug]echo "Executando: $CMD"
+2026-11-09T01:05:09.0030630Z ##[debug]eval $CMD
+2026-11-09T01:05:09.0030789Z ##[debug]'
+2026-11-09T01:05:09.0040588Z ##[debug]..Evaluating Or:
+2026-11-09T01:05:09.0040846Z ##[debug]....Evaluating Index:
+2026-11-09T01:05:09.0041065Z ##[debug]......Evaluating Index:
+2026-11-09T01:05:09.0041278Z ##[debug]........Evaluating Index:
+2026-11-09T01:05:09.0041503Z ##[debug]..........Evaluating github:
+2026-11-09T01:05:09.0041753Z ##[debug]..........=> Object
+2026-11-09T01:05:09.0041982Z ##[debug]..........Evaluating String:
+2026-11-09T01:05:09.0042215Z ##[debug]..........=> 'event'
+2026-11-09T01:05:09.0042449Z ##[debug]........=> Object
+2026-11-09T01:05:09.0042652Z ##[debug]........Evaluating String:
+2026-11-09T01:05:09.0042883Z ##[debug]........=> 'inputs'
+2026-11-09T01:05:09.0043440Z ##[debug]......=> null
+2026-11-09T01:05:09.0043628Z ##[debug]....=> null
+2026-11-09T01:05:09.0043835Z ##[debug]....Evaluating String:
+2026-11-09T01:05:09.0044241Z ##[debug]....=> '15'
+2026-11-09T01:05:09.0044419Z ##[debug]..=> '15'
+2026-11-09T01:05:09.0045511Z ##[debug]..Evaluating Or:
+2026-11-09T01:05:09.0045739Z ##[debug]....Evaluating Index:
+2026-11-09T01:05:09.0045947Z ##[debug]......Evaluating Index:
+2026-11-09T01:05:09.0046151Z ##[debug]........Evaluating Index:
+2026-11-09T01:05:09.0046372Z ##[debug]..........Evaluating github:
+2026-11-09T01:05:09.0046603Z ##[debug]..........=> Object
+2026-11-09T01:05:09.0046817Z ##[debug]..........Evaluating String:
+2026-11-09T01:05:09.0047036Z ##[debug]..........=> 'event'
+2026-11-09T01:05:09.0047262Z ##[debug]........=> Object
+2026-11-09T01:05:09.0047465Z ##[debug]........Evaluating String:
+2026-11-09T01:05:09.0047681Z ##[debug]........=> 'inputs'
+2026-11-09T01:05:09.0047899Z ##[debug]......=> null
+2026-11-09T01:05:09.0048089Z ##[debug]....=> null
+2026-11-09T01:05:09.0048291Z ##[debug]....Evaluating String:
+2026-11-09T01:05:09.0048492Z ##[debug]....=> 'false'
+2026-11-09T01:05:09.0048672Z ##[debug]..=> 'false'
+2026-11-09T01:05:09.0048943Z ##[debug]=> 'MAX_EVAL="15"
+2026-11-09T01:05:09.0049126Z ##[debug]DRY_RUN="false"
+2026-11-09T01:05:09.0049299Z ##[debug]
+2026-11-09T01:05:09.0049523Z ##[debug]CMD="python python_app/main.py --max-eval $MAX_EVAL"
+2026-11-09T01:05:09.0049806Z ##[debug]if [ "$DRY_RUN" = "true" ]; then
+2026-11-09T01:05:09.0050031Z ##[debug]  CMD="$CMD --dry-run"
+2026-11-09T01:05:09.0050227Z ##[debug]fi
+2026-11-09T01:05:09.0050375Z ##[debug]
+2026-11-09T01:05:09.0050538Z ##[debug]echo "Executando: $CMD"
+2026-11-09T01:05:09.0050734Z ##[debug]eval $CMD
+2026-11-09T01:05:09.0050896Z ##[debug]'
+2026-11-09T01:05:09.0051086Z ##[debug]Result: 'MAX_EVAL="15"
+2026-11-09T01:05:09.0051278Z ##[debug]DRY_RUN="false"
+2026-11-09T01:05:09.0051453Z ##[debug]
+2026-11-09T01:05:09.0051665Z ##[debug]CMD="python python_app/main.py --max-eval $MAX_EVAL"
+2026-11-09T01:05:09.0052126Z ##[debug]if [ "$DRY_RUN" = "true" ]; then
+2026-11-09T01:05:09.0052341Z ##[debug]  CMD="$CMD --dry-run"
+2026-11-09T01:05:09.0052531Z ##[debug]fi
+2026-11-09T01:05:09.0052682Z ##[debug]
+2026-11-09T01:05:09.0052845Z ##[debug]echo "Executando: $CMD"
+2026-11-09T01:05:09.0053278Z ##[debug]eval $CMD
+2026-11-09T01:05:09.0053443Z ##[debug]'
+2026-11-09T01:05:09.0053790Z ##[debug]Loading env
+2026-11-09T01:05:09.0057647Z ##[group]Run MAX_EVAL="15"
+2026-11-09T01:05:09.0057861Z [36;1mMAX_EVAL="15"[0m
+2026-11-09T01:05:09.0058041Z [36;1mDRY_RUN="false"[0m
+2026-11-09T01:05:09.0058221Z [36;1m[0m
+2026-11-09T01:05:09.0058445Z [36;1mCMD="python python_app/main.py --max-eval $MAX_EVAL"[0m
+2026-11-09T01:05:09.0058730Z [36;1mif [ "$DRY_RUN" = "true" ]; then[0m
+2026-11-09T01:05:09.0058954Z [36;1m  CMD="$CMD --dry-run"[0m
+2026-11-09T01:05:09.0059148Z [36;1mfi[0m
+2026-11-09T01:05:09.0059303Z [36;1m[0m
+2026-11-09T01:05:09.0059464Z [36;1mecho "Executando: $CMD"[0m
+2026-11-09T01:05:09.0059669Z [36;1meval $CMD[0m
+2026-11-09T01:05:09.0078614Z shell: /usr/bin/bash -e {0}
+2026-11-09T01:05:09.0078826Z env:
+2026-11-09T01:05:09.0079054Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-09T01:05:09.0079404Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-09T01:05:09.0079752Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-09T01:05:09.0080047Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-09T01:05:09.0080344Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-09T01:05:09.0080666Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-09T01:05:09.0080961Z   GEMINI_API_KEY: 
+2026-11-09T01:05:09.0081134Z   TELEGRAM_BOT_TOKEN: 
+2026-11-09T01:05:09.0081311Z   TELEGRAM_CHAT_ID: 
+2026-11-09T01:05:09.0098322Z ##[endgroup]
+2026-11-09T01:05:09.0119444Z ##[debug]/usr/bin/bash -e /home/runner/work/_temp/4b373d06-70e8-4879-a1fc-79396fbce2b7.sh
+2026-11-09T01:05:09.0139689Z Executando: python python_app/main.py --max-eval 15
+2026-11-09T01:05:09.0486828Z Traceback (most recent call last):
+2026-11-09T01:05:09.0495141Z   File "/home/runner/work/screp-jobs/screp-jobs/python_app/main.py", line 32, in <module>
+2026-11-09T01:05:09.0496912Z     from python_app.scraper import scrape_jobs_feed, DEFAULT_SEARCH_TERMS, DEFAULT_LOCATIONS
+2026-11-09T01:05:09.0497521Z ModuleNotFoundError: No module named 'python_app'
+2026-11-09T01:05:09.0576213Z ##[error]Process completed with exit code 1.
+2026-11-09T01:05:09.0587968Z ##[debug]Finishing: Run Job Hunter Pipeline
+2026-11-09T01:05:09.0605065Z ##[debug]Evaluating condition for step: 'Commit & Push Updated seen_jobs.json'
+2026-11-09T01:05:09.0606987Z ##[debug]Evaluating: success()
+2026-11-09T01:05:09.0607320Z ##[debug]Evaluating success:
+2026-11-09T01:05:09.0607728Z ##[debug]=> false
+2026-11-09T01:05:09.0608013Z ##[debug]Result: false
+2026-11-09T01:05:09.0631859Z ##[debug]Evaluating condition for step: 'Post Set up Python 3.11'
+2026-11-09T01:05:09.0633355Z ##[debug]Evaluating: success()
+2026-11-09T01:05:09.0633650Z ##[debug]Evaluating success:
+2026-11-09T01:05:09.0633963Z ##[debug]=> false
+2026-11-09T01:05:09.0634251Z ##[debug]Result: false
+2026-11-09T01:05:09.0638257Z ##[debug]Evaluating condition for step: 'Post Checkout Repository'
+2026-11-09T01:05:09.0640019Z ##[debug]Evaluating: always()
+2026-11-09T01:05:09.0640311Z ##[debug]Evaluating always:
+2026-11-09T01:05:09.0640891Z ##[debug]=> true
+2026-11-09T01:05:09.0641187Z ##[debug]Result: true
+2026-11-09T01:05:09.0641634Z ##[debug]Starting: Post Checkout Repository
+2026-11-09T01:05:09.0683630Z ##[debug]Loading inputs
+2026-11-09T01:05:09.0684935Z ##[debug]Evaluating: secrets.GITHUB_TOKEN
+2026-11-09T01:05:09.0685205Z ##[debug]Evaluating Index:
+2026-11-09T01:05:09.0685423Z ##[debug]..Evaluating secrets:
+2026-11-09T01:05:09.0685654Z ##[debug]..=> Object
+2026-11-09T01:05:09.0685860Z ##[debug]..Evaluating String:
+2026-11-09T01:05:09.0686070Z ##[debug]..=> 'GITHUB_TOKEN'
+2026-11-09T01:05:09.0688795Z ##[debug]=> '***'
+2026-11-09T01:05:09.0690974Z ##[debug]Result: '***'
+2026-11-09T01:05:09.0691805Z ##[debug]Evaluating: github.repository
+2026-11-09T01:05:09.0692033Z ##[debug]Evaluating Index:
+2026-11-09T01:05:09.0692266Z ##[debug]..Evaluating github:
+2026-11-09T01:05:09.0692480Z ##[debug]..=> Object
+2026-11-09T01:05:09.0692668Z ##[debug]..Evaluating String:
+2026-11-09T01:05:09.0692867Z ##[debug]..=> 'repository'
+2026-11-09T01:05:09.0693331Z ##[debug]=> 'felipeteixeirams/screp-jobs'
+2026-11-09T01:05:09.0693592Z ##[debug]Result: 'felipeteixeirams/screp-jobs'
+2026-11-09T01:05:09.0703596Z ##[debug]Loading env
+2026-11-09T01:05:09.0707508Z Post job cleanup.
+2026-11-09T01:05:09.1558097Z ##[debug]Getting git version
+2026-11-09T01:05:09.1583492Z [command]/usr/bin/git version
+2026-11-09T01:05:09.1611035Z git version 2.56.0
+2026-11-09T01:05:09.1612008Z ##[debug]0
+2026-11-09T01:05:09.1613149Z ##[debug]git version 2.56.0
+2026-11-09T01:05:09.1613544Z ##[debug]
+2026-11-09T01:05:09.1614741Z ##[debug]Set git useragent to: git/2.56.0 (github-actions-checkout)
+2026-11-09T01:05:09.1616515Z ::add-mask::***
+2026-11-09T01:05:09.1619255Z Temporarily overriding HOME='/home/runner/work/_temp/f8fea228-03db-4768-9494-fa3b1399ce53' before making global git config changes
+2026-11-09T01:05:09.1620854Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-09T01:05:09.1621895Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/screp-jobs/screp-jobs
+2026-11-09T01:05:09.1668438Z ##[debug]0
+2026-11-09T01:05:09.1671138Z ##[debug]
+2026-11-09T01:05:09.1671576Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-09T01:05:09.1745665Z ##[debug]1
+2026-11-09T01:05:09.1763577Z ##[debug]
+2026-11-09T01:05:09.1776419Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-09T01:05:09.2066834Z ##[debug]0
+2026-11-09T01:05:09.2084671Z ##[debug]
+2026-11-09T01:05:09.2085597Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-09T01:05:09.2160053Z http.https://github.com/.extraheader
+2026-11-09T01:05:09.2161465Z ##[debug]0
+2026-11-09T01:05:09.2162724Z ##[debug]http.https://github.com/.extraheader
+2026-11-09T01:05:09.2163550Z ##[debug]
+2026-11-09T01:05:09.2164436Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-09T01:05:09.2208639Z ##[debug]0
+2026-11-09T01:05:09.2210803Z ##[debug]
+2026-11-09T01:05:09.2294921Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-09T01:05:09.2572429Z ##[debug]0
+2026-11-09T01:05:09.2573233Z ##[debug]
+2026-11-09T01:05:09.2575549Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-09T01:05:09.2609468Z ##[debug]1
+2026-11-09T01:05:09.2610102Z ##[debug]
+2026-11-09T01:05:09.2628447Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-09T01:05:09.2847364Z ##[debug]0
+2026-11-09T01:05:09.2848333Z ##[debug]
+2026-11-09T01:05:09.2849481Z ##[debug]Unsetting HOME override
+2026-11-09T01:05:09.2928636Z ##[debug]Node Action run completed with exit code 0
+2026-11-09T01:05:09.2931777Z ##[debug]Finishing: Post Checkout Repository
+2026-11-09T01:05:09.2994718Z ##[debug]Starting: Complete job
+2026-11-09T01:05:09.2996487Z Uploading runner diagnostic logs
+2026-11-09T01:05:09.3007099Z ##[debug]Starting diagnostic file upload.
+2026-11-09T01:05:09.3007378Z ##[debug]Setting up diagnostic log folders.
+2026-11-09T01:05:09.3008936Z ##[debug]Creating diagnostic log files folder.
+2026-11-09T01:05:09.3016003Z ##[debug]Copying 1 worker diagnostic logs.
+2026-11-09T01:05:09.3022716Z ##[debug]Copying 1 runner diagnostic logs.
+2026-11-09T01:05:09.3024241Z ##[debug]Zipping diagnostic files.
+2026-11-09T01:05:09.3082552Z ##[debug]Uploading diagnostic metadata file.
+2026-11-09T01:05:09.3107562Z ##[debug]Diagnostic file upload complete.
+2026-11-09T01:05:09.3108025Z Completed runner diagnostic log upload
+2026-11-09T01:05:09.3108259Z Cleaning up orphan processes
+2026-11-09T01:05:09.3402503Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-11-09T01:05:09.3404307Z ##[debug]Finishing: Complete job
+2026-11-09T01:05:09.3429392Z ##[debug]Finishing: Scrape Jobs, Evaluate with Gemini & Notify Telegram

@@ -51,7 +51,7 @@ jobs:
           MAX_EVAL="${{ github.event.inputs.max_eval || '15' }}"
           DRY_RUN="${{ github.event.inputs.dry_run || 'false' }}"
           
-          CMD="python python_app/main.py --max-eval $MAX_EVAL"
+          CMD="PYTHONPATH=. python python_app/main.py --max-eval $MAX_EVAL"
           if [ "$DRY_RUN" = "true" ]; then
             CMD="$CMD --dry-run"
           fi

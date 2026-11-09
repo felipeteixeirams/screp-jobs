@@ -28,11 +28,21 @@ logging.basicConfig(
 )
 logger = logging.getLogger("JobHunterPipeline")
 
-# Importações dos módulos do projeto
-from python_app.scraper import scrape_jobs_feed, DEFAULT_SEARCH_TERMS, DEFAULT_LOCATIONS
-from python_app.filters import check_fast_opt_out
-from python_app.ai_evaluator import evaluate_job_with_gemini
-from python_app.telegram_bot import send_telegram_alert
+# Adiciona o diretório raiz ao path para permitir importações absolutas ou relativas
+root_dir = Path(__file__).resolve().parent.parent
+if str(root_dir) not in sys.path:
+    sys.path.insert(0, str(root_dir))
+
+try:
+    from python_app.scraper import scrape_jobs_feed, DEFAULT_SEARCH_TERMS, DEFAULT_LOCATIONS
+    from python_app.filters import check_fast_opt_out
+    from python_app.ai_evaluator import evaluate_job_with_gemini
+    from python_app.telegram_bot import send_telegram_alert
+except ImportError:
+    from scraper import scrape_jobs_feed, DEFAULT_SEARCH_TERMS, DEFAULT_LOCATIONS
+    from filters import check_fast_opt_out
+    from ai_evaluator import evaluate_job_with_gemini
+    from telegram_bot import send_telegram_alert
 
 SEEN_JOBS_FILE = Path(__file__).resolve().parent.parent / "seen_jobs.json"
 
