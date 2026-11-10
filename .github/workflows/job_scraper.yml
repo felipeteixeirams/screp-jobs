@@ -43,11 +43,47 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Pre-Flight Secrets & Environment Verification
+        env:
+          CHECK_GEMINI: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY || secrets.GEMINI_KEY || vars.GEMINI_API_KEY || vars.GOOGLE_API_KEY || '' }}
+          CHECK_TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || vars.TELEGRAM_BOT_TOKEN || '' }}
+          CHECK_TG_CHAT: ${{ vars.TELEGRAM_CHAT_ID || secrets.TELEGRAM_CHAT_ID || '' }}
+        run: |
+          echo "=========================================================="
+          echo "🔍 DIAGNÓSTICO DE AMBIENTE E SECRETS - GITHUB ACTIONS"
+          echo "=========================================================="
+          echo "Repositório: ${{ github.repository }}"
+          echo "Branch/Ref:  ${{ github.ref }}"
+          echo "Evento:      ${{ github.event_name }}"
+          echo "Disparador:  ${{ github.actor }}"
+          echo "----------------------------------------------------------"
+          if [ -n "$CHECK_GEMINI" ]; then
+            echo "✅ GEMINI_API_KEY detectada com sucesso (${#CHECK_GEMINI} caracteres)."
+          else
+            echo "❌ ATENÇÃO: Nenhuma chave da API Gemini foi detectada no runner!"
+            echo "   Dica: Verifique se a secret está cadastrada em:"
+            echo "   Settings > Secrets and variables > Actions > Secrets"
+            echo "   (Certifique-se de estar na aba 'Secrets', e NÃO 'Variables')."
+          fi
+          
+          if [ -n "$CHECK_TG_TOKEN" ]; then
+            echo "✅ TELEGRAM_BOT_TOKEN detectado via GitHub Secrets/Vars."
+          else
+            echo "ℹ️ TELEGRAM_BOT_TOKEN usando fallback do bot configurado (@minhasvagastechbot)."
+          fi
+
+          if [ -n "$CHECK_TG_CHAT" ]; then
+            echo "✅ TELEGRAM_CHAT_ID detectado: $CHECK_TG_CHAT"
+          else
+            echo "ℹ️ TELEGRAM_CHAT_ID usando fallback padrão (939664615)."
+          fi
+          echo "=========================================================="
+
       - name: Run Job Hunter Pipeline
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY || secrets.GEMINI_KEY || secrets.GEMINI_APIKEY || vars.GEMINI_API_KEY || vars.GOOGLE_API_KEY || vars.GEMINI_KEY || vars.GEMINI_APIKEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || vars.TELEGRAM_BOT_TOKEN || '9297509711:AAE4O0WBStpjHFKCnTukYOQrqm6CEAi-VKY' }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || secrets.TELEGRAM_CHAT_ID || '939664615' }}
         run: |
           MAX_EVAL="${{ github.event.inputs.max_eval || '15' }}"
           DRY_RUN="${{ github.event.inputs.dry_run || 'false' }}"

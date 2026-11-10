@@ -87,9 +87,22 @@ def evaluate_job_with_gemini(
     }
     """
     selected_model = model_name or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    gemini_key = api_key or os.getenv("GEMINI_API_KEY")
+    gemini_key = (
+        api_key
+        or os.getenv("GEMINI_API_KEY")
+        or os.getenv("GOOGLE_API_KEY")
+        or os.getenv("GEMINI_KEY")
+        or os.getenv("GEMINI_APIKEY")
+    )
     if not gemini_key:
-        logger.error("GEMINI_API_KEY não encontrada nas variáveis de ambiente.")
+        error_msg = (
+            "GEMINI_API_KEY não encontrada nas variáveis de ambiente.\n"
+            "Verifique se a secret foi criada no repositório GitHub:\n"
+            "1. Acesse: Settings > Secrets and variables > Actions > Secrets (Aba 'Secrets', NÃO 'Variables').\n"
+            "2. Crie ou verifique a secret com nome 'GEMINI_API_KEY' ou 'GOOGLE_API_KEY'.\n"
+            "3. Se você utiliza GitHub Environment, certifique-se de que a secret está presente no Environment."
+        )
+        logger.error(error_msg)
         raise ValueError("GEMINI_API_KEY obrigatória para avaliação com IA.")
 
     from google import genai

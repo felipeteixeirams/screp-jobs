@@ -222,6 +222,52 @@ def run_pipeline(dry_run: bool = False, max_jobs_to_eval: int = 15) -> Dict[str,
     logger.info("=== INICIANDO PIPELINE DE AUTOMAÇÃO DE VAGAS ===")
     logger.info(f"ID da Execução: {run_id} | Modo: {'Dry-Run' if dry_run else 'Produção'}")
 
+    # Validação antecipada da chave Gemini para falhar rapidamente sem desperdiçar requisições
+    if not dry_run:
+        gemini_key = (
+            os.getenv("GEMINI_API_KEY")
+            or os.getenv("GOOGLE_API_KEY")
+            or os.getenv("GEMINI_KEY")
+            or os.getenv("GEMINI_APIKEY")
+        )
+        if not gemini_key:
+            err_box = (
+                "\n" + "=" * 70 + "\n"
+                "❌ ERRO CRÍTICO: Chave da API Gemini não encontrada nas variáveis de ambiente!\n"
+                "=" * 70 + "\n"
+                "A avaliação técnica com IA exige uma chave válida configurada no GitHub Actions.\n\n"
+                "COMO CORRIGIR NO SEU REPOSITÓRIO GITHUB:\n"
+                "1. Acesse: Settings > Secrets and variables > Actions\n"
+                "2. Na seção 'Repository secrets', clique em 'New repository secret'.\n"
+                "3. Nome da secret: GEMINI_API_KEY (ou GOOGLE_API_KEY)\n"
+                "4. Valor: cole sua chave do Google AI Studio (iniciando com 'AIzaSy...').\n"
+                "5. ATENÇÃO aos 2 erros mais comuns:\n"
+                "   - Clicar na aba 'Variables' ao invés da aba 'Secrets'.\n"
+                "   - Usar um GitHub Environment com proteção restritiva de branch.\n"
+                "=" * 70
+            )
+            logger.error(err_box)
+
+            # Escreve aviso explicativo no GitHub Step Summary se estiver rodando no GitHub Actions
+            step_summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+            if step_summary_path:
+                try:
+                    with open(step_summary_path, "a", encoding="utf-8") as sf:
+                        sf.write(
+                            "# ❌ Falha de Configuração: GEMINI_API_KEY Não Encontrada\n\n"
+                            "O pipeline foi interrompido antes da raspagem porque a chave da API Gemini não está preenchida nas variáveis de ambiente do GitHub Actions.\n\n"
+                            "### 🛠️ Guia Rápido de Resolução:\n"
+                            "1. No GitHub, abra **Settings** > **Secrets and variables** > **Actions**.\n"
+                            "2. Na seção **Repository secrets** (Aba *Secrets*, **não** *Variables*), clique em **New repository secret**.\n"
+                            "3. Crie a secret com o nome exato `GEMINI_API_KEY` (ou `GOOGLE_API_KEY`).\n"
+                            "4. Cole a chave obtida gratuitamente no [Google AI Studio](https://aistudio.google.com/).\n"
+                            "5. Se o workflow utilizar `environment: automation_nova`, garanta que a secret está cadastrada dentro do Environment ou remova a linha de environment do workflow para herdar diretamente as Repository Secrets.\n"
+                        )
+                except Exception as sum_err:
+                    logger.warning(f"Não foi possível gravar no step summary: {sum_err}")
+
+            sys.exit(1)
+
     # 1. Carrega histórico de persistência
     seen_jobs = load_seen_jobs(SEEN_JOBS_FILE)
     initial_seen_count = len(seen_jobs)

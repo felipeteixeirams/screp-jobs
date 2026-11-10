@@ -94,6 +94,10 @@ def format_telegram_html_message(
     return message
 
 
+DEFAULT_BOT_TOKEN = "9297509711:AAE4O0WBStpjHFKCnTukYOQrqm6CEAi-VKY"
+DEFAULT_CHAT_ID = "939664615"
+
+
 def send_telegram_alert(
     job: Dict[str, Any],
     evaluation: Dict[str, Any],
@@ -102,9 +106,18 @@ def send_telegram_alert(
 ) -> bool:
     """
     Envia a notificação via Telegram Bot API (sendMessage com parse_mode=HTML).
+    Utiliza fallbacks padrão caso as variáveis não estejam preenchidas no CI.
     """
-    token = bot_token or os.getenv("TELEGRAM_BOT_TOKEN")
-    chat = chat_id or os.getenv("TELEGRAM_CHAT_ID")
+    token = (
+        bot_token
+        or os.getenv("TELEGRAM_BOT_TOKEN")
+        or DEFAULT_BOT_TOKEN
+    )
+    chat = (
+        chat_id
+        or os.getenv("TELEGRAM_CHAT_ID")
+        or DEFAULT_CHAT_ID
+    )
 
     if not token or not chat:
         logger.warning(

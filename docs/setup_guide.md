@@ -75,12 +75,34 @@ Este guia orienta sobre como configurar o ambiente de desenvolvimento local, cri
 
 Para que o pipeline rode automaticamente na nuvem a cada 6 horas:
 
-1. Acesse seu repositório no GitHub.
+1. Acesse seu repositório no GitHub: `https://github.com/felipeteixeirams/screp-jobs`.
 2. Vá em **Settings** > **Secrets and variables** > **Actions**.
-3. Clique em **New repository secret** e adicione:
-   - `GEMINI_API_KEY`
-   - `TELEGRAM_BOT_TOKEN`
-   - `TELEGRAM_CHAT_ID`
-4. Vá em **Settings** > **Actions** > **General** > **Workflow permissions**:
-   - Selecione **"Read and write permissions"** (essencial para que o bot comite as atualizações do `seen_jobs.json` de volta ao repositório).
-5. O workflow localizado em `.github/workflows/job_scraper.yml` já está ativo e pronto para uso.
+3. **MUITO IMPORTANTE (Aba Secrets vs Variables)**:
+   - Certifique-se de que está na aba **Secrets** (e **não** na aba *Variables*).
+   - Clique no botão verde **New repository secret**.
+4. Adicione as seguintes secrets:
+   - `GEMINI_API_KEY`: sua chave do [Google AI Studio](https://aistudio.google.com/) (inicia com `AIzaSy...`).
+   - `TELEGRAM_BOT_TOKEN`: `9297509711:AAE4O0WBStpjHFKCnTukYOQrqm6CEAi-VKY`
+   - `TELEGRAM_CHAT_ID`: `939664615`
+5. **Se utilizar GitHub Environment (`automation_nova`)**:
+   - Se o seu workflow possui a linha `environment: automation_nova`, vá em **Settings** > **Environments** > **automation_nova**.
+   - Em **Environment secrets**, certifique-se de cadastrar `GEMINI_API_KEY` também dentro desse ambiente.
+   - Em **Deployment branches**, defina como **"No restriction"** (ou garanta que a branch `main` ou `master` onde o workflow executa está incluída).
+6. Vá em **Settings** > **Actions** > **General** > **Workflow permissions**:
+   - Selecione **"Read and write permissions"** (essencial para que o bot comite as atualizações do `seen_jobs.json` e `pipeline_metrics.json` de volta ao repositório).
+7. O workflow localizado em `.github/workflows/job_scraper.yml` já está ativo com diagnósticos automáticos e pronto para uso.
+
+---
+
+## 6. Solução de Problemas Frequentes (Troubleshooting)
+
+### A. Erro: `ValueError: GEMINI_API_KEY obrigatória para avaliação com IA`
+- **Causa**: O runner do GitHub Actions não encontrou a chave da API Gemini nas variáveis de ambiente injetadas.
+- **Diagnóstico Rápido**:
+  1. No log do GitHub Actions, expanda o step **"Pre-Flight Secrets & Environment Verification"**.
+  2. Ele indicará explicitamente se a chave foi encontrada ou se está vazia.
+- **Como corrigir**:
+  - Verifique se a secret foi cadastrada na aba **Secrets** (e não por engano na aba **Variables**).
+  - Se o job tiver `environment: automation_nova`, adicione a secret dentro do ambiente `automation_nova` ou remova a linha de `environment` no workflow para que o runner herde diretamente as Repository Secrets.
+  - O pipeline suporta tanto o nome `GEMINI_API_KEY` quanto `GOOGLE_API_KEY`.
+
