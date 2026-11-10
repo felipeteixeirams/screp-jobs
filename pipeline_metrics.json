@@ -1,17 +1,61 @@
 {
   "summary": {
-    "total_runs": 5,
-    "last_run_timestamp": "2026-11-10T19:03:59.192Z",
-    "total_raw_scraped": 165,
-    "total_unseen_detected": 145,
-    "total_pre_filtered_out": 88,
-    "total_ai_evaluated": 17,
+    "total_runs": 6,
+    "last_run_timestamp": "2026-11-10T23:02:20.747255",
+    "total_raw_scraped": 308,
+    "total_unseen_detected": 270,
+    "total_pre_filtered_out": 99,
+    "total_ai_evaluated": 32,
     "total_ai_approved": 5,
     "total_telegram_alerts": 5,
-    "avg_execution_time_seconds": 5.1,
-    "overall_approval_rate_percent": 29.4
+    "avg_execution_time_seconds": 5.6,
+    "overall_approval_rate_percent": 15.6
   },
   "runs": [
+    {
+      "run_id": "run_20261110_230220",
+      "timestamp": "2026-11-10T23:02:20.747255",
+      "trigger": "github_actions",
+      "status": "success",
+      "execution_time_seconds": 7.9,
+      "metrics": {
+        "raw_scraped": 143,
+        "seen_before": 18,
+        "unseen": 125,
+        "pre_filtered_out": 11,
+        "surviving_pre_filter": 114,
+        "ai_evaluated": 15,
+        "ai_approved": 0,
+        "ai_rejected": 15,
+        "telegram_alerts_sent": 0
+      },
+      "funnel_rates": {
+        "novelty_rate": 87.4,
+        "pre_filter_pass_rate": 91.2,
+        "ai_approval_rate": 0.0,
+        "end_to_end_conversion": 0.0
+      },
+      "by_portal": {
+        "indeed": 67,
+        "linkedin": 76
+      },
+      "by_query": {
+        "Full Stack - Remote": 20,
+        "Full Stack - Brasil": 20,
+        "AI Engineer - Remote": 20,
+        "AI Engineer - Brasil": 19,
+        "Desenvolvedor Python - Remote": 10,
+        "Desenvolvedor Python - Brasil": 20,
+        "Software Analyst - Remote": 20,
+        "Software Analyst - Brasil": 14
+      },
+      "top_filter_reasons": {
+        "júnior / estágio": 3,
+        "Contém palavra-chave indesejada: 'hybrid'": 3,
+        "presencial / híbrido": 5
+      },
+      "health_notes": []
+    },
     {
       "run_id": "sim_20261110190359",
       "timestamp": "2026-11-10T19:03:59.192Z",
