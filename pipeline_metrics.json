@@ -1,67 +1,96 @@
 {
   "summary": {
-    "total_runs": 4,
-    "last_run_timestamp": "2026-11-10T16:22:56.921664",
-    "total_raw_scraped": 275,
-    "total_unseen_detected": 234,
-    "total_pre_filtered_out": 90,
-    "total_ai_evaluated": 30,
-    "total_ai_approved": 3,
-    "total_telegram_alerts": 3,
-    "avg_execution_time_seconds": 6.8,
-    "overall_approval_rate_percent": 10.0
+    "total_runs": 5,
+    "last_run_timestamp": "2026-11-10T19:03:59.192Z",
+    "total_raw_scraped": 165,
+    "total_unseen_detected": 145,
+    "total_pre_filtered_out": 88,
+    "total_ai_evaluated": 17,
+    "total_ai_approved": 5,
+    "total_telegram_alerts": 5,
+    "avg_execution_time_seconds": 5.1,
+    "overall_approval_rate_percent": 29.4
   },
   "runs": [
     {
-      "run_id": "run_20261110_162256",
-      "timestamp": "2026-11-10T16:22:56.921664",
-      "trigger": "github_actions",
+      "run_id": "sim_20261110190359",
+      "timestamp": "2026-11-10T19:03:59.192Z",
+      "trigger": "web_simulation",
       "status": "success",
-      "execution_time_seconds": 8.84,
+      "execution_time_seconds": 3.5,
       "metrics": {
-        "raw_scraped": 126,
-        "seen_before": 27,
-        "unseen": 99,
-        "pre_filtered_out": 5,
-        "surviving_pre_filter": 94,
-        "ai_evaluated": 15,
+        "raw_scraped": 10,
+        "seen_before": 0,
+        "unseen": 10,
+        "pre_filtered_out": 3,
+        "surviving_pre_filter": 7,
+        "ai_evaluated": 2,
+        "ai_approved": 2,
+        "ai_rejected": 0,
+        "telegram_alerts_sent": 2
+      },
+      "funnel_rates": {
+        "novelty_rate": 100,
+        "pre_filter_pass_rate": 70,
+        "ai_approval_rate": 100,
+        "end_to_end_conversion": 20
+      },
+      "by_portal": {
+        "linkedin": 5,
+        "indeed": 5
+      },
+      "by_query": {
+        "Simulação Live Dashboard": 10
+      },
+      "top_filter_reasons": {
+        "presencial / híbrido": 2,
+        "júnior / estágio": 1
+      },
+      "health_notes": [
+        "Execução de auditoria interativa realizada pelo dashboard."
+      ]
+    },
+    {
+      "run_id": "sim_20261110190324",
+      "timestamp": "2026-11-10T19:03:24.241Z",
+      "trigger": "web_simulation",
+      "status": "success",
+      "execution_time_seconds": 3.5,
+      "metrics": {
+        "raw_scraped": 6,
+        "seen_before": 6,
+        "unseen": 0,
+        "pre_filtered_out": 0,
+        "surviving_pre_filter": 0,
+        "ai_evaluated": 0,
         "ai_approved": 0,
-        "ai_rejected": 15,
+        "ai_rejected": 0,
         "telegram_alerts_sent": 0
       },
       "funnel_rates": {
-        "novelty_rate": 78.6,
-        "pre_filter_pass_rate": 94.9,
-        "ai_approval_rate": 0.0,
-        "end_to_end_conversion": 0.0
+        "novelty_rate": 0,
+        "pre_filter_pass_rate": 0,
+        "ai_approval_rate": 0,
+        "end_to_end_conversion": 0
       },
       "by_portal": {
-        "indeed": 66,
-        "linkedin": 60
+        "linkedin": 3,
+        "indeed": 3
       },
       "by_query": {
-        "Full Stack - Remote": 20,
-        "Full Stack - Brasil": 20,
-        "AI Engineer - Remote": 10,
-        "AI Engineer - Brasil": 19,
-        "Desenvolvedor Python - Remote": 10,
-        "Desenvolvedor Python - Brasil": 19,
-        "Software Analyst - Remote": 20,
-        "Software Analyst - Brasil": 8
+        "Simulação Live Dashboard": 6
       },
-      "top_filter_reasons": {
-        "júnior / estágio": 1,
-        "Contém palavra-chave indesejada: 'hybrid'": 3,
-        "presencial / híbrido": 1
-      },
-      "health_notes": []
+      "top_filter_reasons": {},
+      "health_notes": [
+        "Execução de auditoria interativa realizada pelo dashboard."
+      ]
     },
     {
       "run_id": "run_20261110_121124",
       "timestamp": "2026-11-10T12:11:24.533907",
       "trigger": "local_or_manual",
       "status": "success",
-      "execution_time_seconds": 0.0,
+      "execution_time_seconds": 0,
       "metrics": {
         "raw_scraped": 4,
         "seen_before": 4,
@@ -74,10 +103,10 @@
         "telegram_alerts_sent": 0
       },
       "funnel_rates": {
-        "novelty_rate": 0.0,
-        "pre_filter_pass_rate": 0.0,
-        "ai_approval_rate": 0.0,
-        "end_to_end_conversion": 0.0
+        "novelty_rate": 0,
+        "pre_filter_pass_rate": 0,
+        "ai_approval_rate": 0,
+        "end_to_end_conversion": 0
       },
       "by_portal": {
         "linkedin": 2,
@@ -94,7 +123,7 @@
       "timestamp": "2026-11-09T20:28:42.310322",
       "trigger": "local_or_manual",
       "status": "success",
-      "execution_time_seconds": 0.0,
+      "execution_time_seconds": 0,
       "metrics": {
         "raw_scraped": 4,
         "seen_before": 4,
@@ -107,10 +136,10 @@
         "telegram_alerts_sent": 0
       },
       "funnel_rates": {
-        "novelty_rate": 0.0,
-        "pre_filter_pass_rate": 0.0,
-        "ai_approval_rate": 0.0,
-        "end_to_end_conversion": 0.0
+        "novelty_rate": 0,
+        "pre_filter_pass_rate": 0,
+        "ai_approval_rate": 0,
+        "end_to_end_conversion": 0
       },
       "by_portal": {
         "linkedin": 2,
@@ -141,8 +170,8 @@
       },
       "funnel_rates": {
         "novelty_rate": 95.7,
-        "pre_filter_pass_rate": 37.0,
-        "ai_approval_rate": 20.0,
+        "pre_filter_pass_rate": 37,
+        "ai_approval_rate": 20,
         "end_to_end_conversion": 2.1
       },
       "by_portal": {

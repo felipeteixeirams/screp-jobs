@@ -1,6 +1,6 @@
 {
-  "summary":  "Plano de implementação para correção de Environment Secrets no workflow do GitHub Actions e resiliência com backoff no scraper do LinkedIn.",
-  "updatedAt":  "2026-11-10T11:49:57.956530387Z",
+  "summary":  "Implementation plan for enhanced filter inspection and real-time parameter management in the web dashboard",
+  "updatedAt":  "2026-11-10T22:56:36.145136129Z",
   "requestFeedback":  true,
   "userFacing":  true
 }

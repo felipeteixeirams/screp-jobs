@@ -1,0 +1,2 @@
+seen_jobs.json merge=jsonmerge
+pipeline_metrics.json merge=jsonmerge

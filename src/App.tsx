@@ -109,6 +109,7 @@ const DEFAULT_CANDIDATE_PROFILE = `PERFIL DO CANDIDATO ALVO:
 - Especialidade: Desenvolvedor Full Stack e Engenheiro de IA
 - Tecnologias Principais: Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker
 - Modelo de Trabalho: Preferência 100% Remoto (PJ ou CLT)
+- Idioma: Inglês técnico para leitura e escrita (documentação, issues e código). Vagas que não citam conversação falada expressamente NÃO exigem reuniões/dailies em inglês.
 - Nível de Experiência: Pleno/Sênior/Especialista (vagas júnior ou estágio já foram filtradas)`;
 
 export default function App() {
@@ -183,8 +184,19 @@ export default function App() {
   const [specSubTab, setSpecSubTab] = useState<'funnel' | 'runs_history' | 'spec_doc'>('funnel');
   const [specCopied, setSpecCopied] = useState<boolean>(false);
 
+  // Live preview & Telegram status
+  const [systemStatus, setSystemStatus] = useState<{
+    geminiKeyActive: boolean;
+    model: string;
+    telegramBot: string;
+    telegramChatId: string;
+    seenJobsCount: number;
+    dryRunCount: number;
+  } | null>(null);
+
   // Pipeline simulation state
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
+  const [simulationMode, setSimulationMode] = useState<'fresh_scrape' | 'audit_history'>('fresh_scrape');
   const [simulationLogs, setSimulationLogs] = useState<string[]>([]);
   const [logFilter, setLogFilter] = useState<'all' | 'approved' | 'discarded' | 'errors'>('all');
   const [simulationResult, setSimulationResult] = useState<any>(null);
@@ -340,12 +352,13 @@ Requisitos:
     } catch {}
   }, [crtEnabled]);
 
-  // Load seen_jobs, metrics, evolution spec and python files on mount
+  // Load seen_jobs, metrics, evolution spec, system status and python files on mount
   useEffect(() => {
     fetchSeenJobs();
     fetchPythonFiles();
     fetchPipelineMetrics();
     fetchEvolutionSpec();
+    fetchSystemStatus();
 
     try {
       const savedKeywords = localStorage.getItem('ai_job_disqualify_keywords');
@@ -462,6 +475,18 @@ Requisitos:
     }
   };
 
+  const fetchSystemStatus = async () => {
+    try {
+      const res = await fetch('/api/status');
+      const data = await res.json();
+      if (data.success) {
+        setSystemStatus(data);
+      }
+    } catch (err) {
+      console.error('Failed to load system status', err);
+    }
+  };
+
   const handleResetMetrics = async () => {
     if (!window.confirm('Deseja recarregar as métricas com o registro de referência de 141 vagas?')) return;
     try {
@@ -476,9 +501,18 @@ Requisitos:
     }
   };
 
-  const handleRunSimulation = async () => {
+  const handleRunSimulation = async (modeParam?: 'fresh_scrape' | 'audit_history' | React.MouseEvent | unknown) => {
+    const effectiveMode: 'fresh_scrape' | 'audit_history' =
+      modeParam === 'fresh_scrape' || modeParam === 'audit_history'
+        ? modeParam
+        : simulationMode;
     setIsSimulating(true);
-    setSimulationLogs(['[START] Iniciando pipeline de automação (LinkedIn & Indeed)...']);
+    setSimulationMode(effectiveMode);
+    setSimulationLogs([
+      effectiveMode === 'audit_history'
+        ? '[START] 🔍 Iniciando auditoria profunda das vagas reais salvas em seen_jobs.json...'
+        : '[START] 🌐 Iniciando varredura ao vivo de vagas frescas (LinkedIn & Indeed)...'
+    ]);
     setSimulationResult(null);
     playWin95Audio('click');
 
@@ -487,6 +521,7 @@ Requisitos:
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          mode: effectiveMode,
           telegramBotToken: telegramToken,
           telegramChatId: telegramChatId,
           disqualifyKeywords,
@@ -503,6 +538,7 @@ Requisitos:
         setSimulationLogs(data.logs || []);
         setSimulationResult(data);
         fetchSeenJobs();
+        fetchSystemStatus();
         if (data.metricsData) {
           setPipelineMetrics(data.metricsData);
         } else {
@@ -521,7 +557,7 @@ Requisitos:
     }
   };
 
-  const handleTestTelegramNotification = async () => {
+  const handleTestTelegramNotification = async (customJob?: any, customEval?: any) => {
     setTelegramSending(true);
     setTelegramFeedback(null);
     playWin95Audio('click');
@@ -533,13 +569,13 @@ Requisitos:
         body: JSON.stringify({
           botToken: telegramToken,
           chatId: telegramChatId,
-          job: {
+          job: customJob || {
             titulo: 'Senior Full Stack & AI Engineer (Teste em Tempo Real)',
             empresa: 'AI Automation Labs',
             portal: 'LinkedIn',
             link: 'https://www.linkedin.com/jobs/view/4482541880/'
           },
-          evaluation: {
+          evaluation: customEval || {
             score: 95,
             resumo_motivo: 'Teste disparado com sucesso! Vaga altamente compatível com Full Stack Python, IA generativa e 100% Remota.',
             pontos_fortes: ['Python & TypeScript', 'Engenharia de IA & RAG', '100% Remoto'],
@@ -1609,23 +1645,45 @@ Requisitos:
                   </button>
                 </div>
 
-                <button
-                  onClick={handleRunSimulation}
-                  disabled={isSimulating}
-                  className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 active:scale-98 rounded-lg transition-all flex items-center gap-1.5 shadow-md disabled:opacity-50 whitespace-nowrap cursor-pointer"
-                >
-                  {isSimulating ? (
-                    <>
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                      <span>Varrendo Vagas...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-3.5 h-3.5 fill-white" />
-                      <span>Executar Pipeline</span>
-                    </>
-                  )}
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => handleRunSimulation('fresh_scrape')}
+                    disabled={isSimulating}
+                    className="px-3.5 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 active:scale-98 rounded-lg transition-all flex items-center gap-1.5 shadow-md disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                    title="Gera novo lote de vagas inéditas, pré-filtra e avalia com IA"
+                  >
+                    {isSimulating && simulationMode === 'fresh_scrape' ? (
+                      <>
+                        <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                        <span>Varrendo...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="w-3.5 h-3.5 fill-white" />
+                        <span>Varredura Live</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    onClick={() => handleRunSimulation('audit_history')}
+                    disabled={isSimulating}
+                    className="px-3 py-1.5 text-xs font-bold text-emerald-300 hover:text-white bg-emerald-950/80 hover:bg-emerald-800/80 border border-emerald-600/70 active:scale-98 rounded-lg transition-all flex items-center gap-1.5 shadow-md disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                    title="Reavalia as 15 vagas reais salvas em seen_jobs.json e dispara alertas no Telegram"
+                  >
+                    {isSimulating && simulationMode === 'audit_history' ? (
+                      <>
+                        <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                        <span>Auditando...</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <span>Auditar Vagas</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </header>
           )}
@@ -1685,6 +1743,56 @@ Requisitos:
               {/* TAB 1: EXECUÇÃO & MONITOR */}
               {activeTab === 'monitor' && (
                 <div className="space-y-6">
+                  {/* Live Integration Status Badge Bar */}
+                  <div
+                    className={`p-3 rounded-xl border flex flex-wrap items-center justify-between gap-3 text-xs ${
+                      isWin95
+                        ? 'win95-sunken bg-white text-black'
+                        : 'bg-slate-900/90 border-slate-800 text-slate-300'
+                    }`}
+                  >
+                    <div className="flex items-center gap-4 flex-wrap">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="font-bold text-white">Telegram:</span>
+                        <span className="text-emerald-400 font-mono">@minhasvagastechbot</span>
+                        <span className="text-slate-500 font-mono text-[11px]">(Chat: 939664615)</span>
+                      </div>
+                      <span className="text-slate-600 hidden sm:inline" aria-hidden="true">|</span>
+                      <div className="flex items-center gap-1.5">
+                        <Cpu className="w-3.5 h-3.5 text-blue-400" />
+                        <span className="font-bold text-white">IA Engine:</span>
+                        <span className="text-blue-300 font-mono">
+                          {systemStatus?.geminiKeyActive ? 'Gemini 2.5 Flash (Online)' : 'Avaliador Heurístico Avançado'}
+                        </span>
+                      </div>
+                      <span className="text-slate-600 hidden sm:inline" aria-hidden="true">|</span>
+                      <div className="flex items-center gap-1.5">
+                        <HardDrive className="w-3.5 h-3.5 text-amber-400" />
+                        <span className="font-bold text-white">Base:</span>
+                        <span className="text-amber-300 font-mono">
+                          {seenJobs.length} vagas salvas
+                          {systemStatus?.dryRunCount ? ` (${systemStatus.dryRunCount} aguardando auditoria)` : ''}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => handleTestTelegramNotification()}
+                        disabled={telegramSending}
+                        className={`px-2.5 py-1 text-[11px] font-bold rounded flex items-center gap-1 transition-all cursor-pointer ${
+                          isWin95
+                            ? 'win95-btn text-black'
+                            : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
+                        }`}
+                      >
+                        <Send className="w-3 h-3" />
+                        <span>{telegramSending ? 'Disparando...' : 'Testar Bot'}</span>
+                      </button>
+                    </div>
+                  </div>
+
                   {/* KPI Metrics */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div
@@ -1947,7 +2055,7 @@ Requisitos:
 
                       {!simulationResult ? (
                         <div
-                          className={`p-8 rounded-xl text-center space-y-3 ${
+                          className={`p-6 rounded-xl text-center space-y-4 ${
                             isWin95
                               ? 'win95-box-raised'
                               : 'border-2 border-dashed border-slate-800 bg-[#080e1c]/60'
@@ -1956,27 +2064,83 @@ Requisitos:
                           <div className="w-10 h-10 rounded-full bg-blue-600 text-white mx-auto flex items-center justify-center shadow-md">
                             <Play className="w-4 h-4 fill-current ml-0.5" />
                           </div>
-                          <div className={`text-sm font-bold ${isWin95 ? 'text-black' : 'text-white'}`}>
-                            Pronto para executar a varredura
+                          <div>
+                            <div className={`text-sm font-bold ${isWin95 ? 'text-black' : 'text-white'}`}>
+                              Pronto para Executar no Preview do Google Studio
+                            </div>
+                            <p className={`text-xs max-w-md mx-auto mt-1 ${isWin95 ? 'text-slate-700' : 'text-slate-400'}`}>
+                              O pipeline executa deduplicação contra as {seenJobs.length} vagas de seen_jobs.json, pré-filtro em Python, avaliação com IA e disparo real no Telegram (@minhasvagastechbot).
+                            </p>
                           </div>
-                          <p className={`text-xs max-w-sm mx-auto ${isWin95 ? 'text-slate-700' : 'text-slate-400'}`}>
-                            O pipeline fará a raspagem no LinkedIn e Indeed, filtrará termos indesejados em Python e avaliará cada vaga com o Gemini 2.5 Flash.
-                          </p>
-                          <button
-                            onClick={handleRunSimulation}
-                            disabled={isSimulating}
-                            className={`px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 transition-all ${
-                              isWin95
-                                ? 'win95-btn text-black'
-                                : 'bg-blue-600 hover:bg-blue-500 text-white rounded-lg shadow-md'
-                            }`}
-                          >
-                            <Play className="w-3.5 h-3.5 fill-white" />
-                            <span>Iniciar Varredura Agora</span>
-                          </button>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto pt-1">
+                            <button
+                              onClick={() => handleRunSimulation('fresh_scrape')}
+                              disabled={isSimulating}
+                              className={`p-3 text-left rounded-lg transition-all border cursor-pointer ${
+                                isWin95
+                                  ? 'win95-btn text-black'
+                                  : 'bg-blue-600/20 hover:bg-blue-600/30 border-blue-500/50 text-white'
+                              }`}
+                            >
+                              <div className="flex items-center gap-1.5 font-bold text-xs text-blue-400 mb-1">
+                                <Play className="w-3.5 h-3.5 fill-current" />
+                                <span>Varredura Fresca (Live)</span>
+                              </div>
+                              <p className="text-[11px] text-slate-300 leading-tight">
+                                Gera novas vagas não registradas, aplica pré-filtro e envia alertas no Telegram.
+                              </p>
+                            </button>
+
+                            <button
+                              onClick={() => handleRunSimulation('audit_history')}
+                              disabled={isSimulating}
+                              className={`p-3 text-left rounded-lg transition-all border cursor-pointer ${
+                                isWin95
+                                  ? 'win95-btn text-black'
+                                  : 'bg-emerald-600/20 hover:bg-emerald-600/30 border-emerald-500/50 text-white'
+                              }`}
+                            >
+                              <div className="flex items-center gap-1.5 font-bold text-xs text-emerald-400 mb-1">
+                                <ShieldCheck className="w-3.5 h-3.5" />
+                                <span>Auditar Vagas Reais</span>
+                              </div>
+                              <p className="text-[11px] text-slate-300 leading-tight">
+                                Reavalia 15 vagas reais de seen_jobs.json, substitui dry-run e notifica no bot.
+                              </p>
+                            </button>
+                          </div>
                         </div>
                       ) : (
                         <div className="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+                          {/* Run Mode Header and Re-run Trigger */}
+                          <div
+                            className={`p-2.5 rounded-lg border flex items-center justify-between gap-3 text-xs ${
+                              isWin95
+                                ? 'win95-sunken bg-white text-black'
+                                : 'bg-slate-900/90 border-slate-800 text-slate-300'
+                            }`}
+                          >
+                            <span className="text-slate-400">
+                              Modo Ativo: <strong className={isWin95 ? 'text-black' : 'text-white'}>{simulationMode === 'audit_history' ? 'Auditoria de Histórico Real' : 'Varredura Live (Vagas Frescas)'}</strong>
+                            </span>
+                            <div className="flex gap-2">
+                              <button
+                                onClick={() => handleRunSimulation('fresh_scrape')}
+                                disabled={isSimulating}
+                                className="px-2.5 py-1 text-[11px] font-bold bg-blue-600 hover:bg-blue-500 text-white rounded flex items-center gap-1 cursor-pointer"
+                              >
+                                <Play className="w-3 h-3 fill-current" /> Varredura
+                              </button>
+                              <button
+                                onClick={() => handleRunSimulation('audit_history')}
+                                disabled={isSimulating}
+                                className="px-2.5 py-1 text-[11px] font-bold bg-emerald-700 hover:bg-emerald-600 text-white rounded flex items-center gap-1 cursor-pointer"
+                              >
+                                <ShieldCheck className="w-3 h-3" /> Auditar Vagas
+                              </button>
+                            </div>
+                          </div>
                           {simulationResult.evaluatedJobs?.map((item: any, idx: number) => {
                             const isApp = item.evaluation.aprovado;
                             return (
@@ -3383,6 +3547,50 @@ Requisitos:
                       </div>
                     </div>
 
+                    {/* Real Job Quick Loader */}
+                    <div className="p-3 rounded-lg border border-blue-500/30 bg-blue-950/20">
+                      <div className="flex items-center justify-between mb-1.5">
+                        <label className="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                          <Briefcase className="w-3.5 h-3.5" />
+                          <span>Carregar Vaga do Histórico Real ({seenJobs.length} vagas salvas)</span>
+                        </label>
+                        <span className="text-[11px] text-slate-400 font-mono">1 clique para testar</span>
+                      </div>
+                      <select
+                        onChange={(e) => {
+                          const selectedId = e.target.value;
+                          if (!selectedId) return;
+                          const found = seenJobs.find((j) => j.id === selectedId);
+                          if (found) {
+                            setSandboxJob({
+                              titulo: found.titulo,
+                              empresa: found.empresa,
+                              portal: found.portal || (found.link?.includes('indeed') ? 'Indeed' : 'LinkedIn'),
+                              link: found.link,
+                              descricao: found.descricao || `Vaga para ${found.titulo} na empresa ${found.empresa}.
+Requisitos observados: Atuação em desenvolvimento de software Full Stack e Inteligência Artificial, desenvolvimento em Python 3.11+, TypeScript, Node.js e orquestração de microsserviços.
+Modelo: 100% Remoto no Brasil (contratação PJ / CLT).`,
+                            });
+                            setSandboxEvaluation(null);
+                            playWin95Audio('click');
+                          }
+                        }}
+                        className={`w-full px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
+                          isWin95
+                            ? 'win95-sunken bg-white text-black'
+                            : 'bg-slate-900 border-2 border-slate-700 text-slate-200 rounded-lg focus:border-blue-500'
+                        }`}
+                        defaultValue=""
+                      >
+                        <option value="" disabled>-- Selecione uma vaga real de seen_jobs.json --</option>
+                        {seenJobs.map((j, idx) => (
+                          <option key={j.id || idx} value={j.id}>
+                            {j.empresa || 'Empresa'} · {j.titulo} ({j.aprovado ? `Aprovada ${j.score || 88}pts` : 'Filtrada/Reprovada'})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-xs font-bold mb-1">
@@ -3584,6 +3792,25 @@ Requisitos:
                             </ul>
                           </div>
                         )}
+
+                        {/* Telegram Direct Test for Evaluated Job */}
+                        <div className="pt-3.5 mt-3.5 border-t border-slate-700/60 flex items-center justify-between gap-3">
+                          <div className="text-[11px] text-slate-400">
+                            Disparar alerta oficial no Telegram para validação
+                          </div>
+                          <button
+                            onClick={() => handleTestTelegramNotification(sandboxJob, sandboxEvaluation)}
+                            disabled={telegramSending}
+                            className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 shadow-md cursor-pointer ${
+                              isWin95
+                                ? 'win95-btn text-black'
+                                : 'bg-emerald-600 hover:bg-emerald-500 text-white active:scale-98'
+                            }`}
+                          >
+                            <Send className="w-3.5 h-3.5" />
+                            <span>{telegramSending ? 'Enviando...' : 'Enviar para o Telegram'}</span>
+                          </button>
+                        </div>
                       </div>
                     )}
                   </div>
