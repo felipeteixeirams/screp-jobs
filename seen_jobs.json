@@ -101,5 +101,495 @@
       "A tecnologia C# não é mencionada na descrição da vaga"
     ],
     "status": "Aprovada e notificada"
+  },
+  {
+    "id": "6f47a8672ad99301",
+    "link": "https://br.indeed.com/viewjob?jk=6f47a8672ad99301",
+    "titulo": "Junior Fullstack Engineer",
+    "empresa": "QUO",
+    "data_processado": "2026-11-10T11:53:23.914192",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'júnior'"
+  },
+  {
+    "id": "dff758b2303dd240",
+    "link": "https://br.indeed.com/viewjob?jk=dff758b2303dd240",
+    "titulo": "Senior Full-Stack Engineer",
+    "empresa": "Allegrow",
+    "data_processado": "2026-11-10T11:53:23.915041",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'júnior'"
+  },
+  {
+    "id": "941ec44565061184",
+    "link": "https://br.indeed.com/viewjob?jk=941ec44565061184",
+    "titulo": "Retail IT Systems Lead",
+    "empresa": "Mars",
+    "data_processado": "2026-11-10T11:53:23.932398",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'on-site'"
+  },
+  {
+    "id": "52f8b48c1dfaa94f",
+    "link": "https://br.indeed.com/viewjob?jk=52f8b48c1dfaa94f",
+    "titulo": "Installation Engineer - Advanced",
+    "empresa": "Siemens",
+    "data_processado": "2026-11-10T11:53:23.933245",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'hybrid'"
+  },
+  {
+    "id": "23d666665085ee94",
+    "link": "https://br.indeed.com/viewjob?jk=23d666665085ee94",
+    "titulo": "Pessoa Desenvolvedora Full Stack Pleno | Remoto",
+    "empresa": "Aurum",
+    "data_processado": "2026-11-10T11:53:23.934038",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'presencial'"
+  },
+  {
+    "id": "747ec38ab77b6939",
+    "link": "https://br.indeed.com/viewjob?jk=747ec38ab77b6939",
+    "titulo": "[Job - 32567] Senior React Frontend, Brazil",
+    "empresa": "Ci&T",
+    "data_processado": "2026-11-10T11:53:23.938773",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'júnior'"
+  },
+  {
+    "id": "895ad8ffc518521d",
+    "link": "https://br.indeed.com/viewjob?jk=895ad8ffc518521d",
+    "titulo": "Junior AI/ML Engineer (GenAI, AWS)",
+    "empresa": "Provectus",
+    "data_processado": "2026-11-10T11:53:23.942781",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'júnior'"
+  },
+  {
+    "id": "d8370096fd760a21",
+    "link": "https://br.indeed.com/viewjob?jk=d8370096fd760a21",
+    "titulo": "Analista de Segurança da Informação Sênior",
+    "empresa": "Junto Seguros",
+    "data_processado": "2026-11-10T11:53:23.966019",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'presencial'"
+  },
+  {
+    "id": "0b13d6ea30f97593",
+    "link": "https://br.indeed.com/viewjob?jk=0b13d6ea30f97593",
+    "titulo": "SDR CKA Clients",
+    "empresa": "DiDi Global",
+    "data_processado": "2026-11-10T11:53:23.967015",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'hybrid'"
+  },
+  {
+    "id": "d4839c3edf108572",
+    "link": "https://br.indeed.com/viewjob?jk=d4839c3edf108572",
+    "titulo": "(JUNIOR TO MID-LEVEL) BI DATA ANALYST - 36523/36524/36525",
+    "empresa": "Bosch",
+    "data_processado": "2026-11-10T11:53:23.979190",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'híbrido'"
+  },
+  {
+    "id": "85b0003224df14e6",
+    "link": "https://br.indeed.com/viewjob?jk=85b0003224df14e6",
+    "titulo": "Developer - L3",
+    "empresa": "Wipro Brazil",
+    "data_processado": "2026-11-10T11:53:23.982042",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'júnior'"
+  },
+  {
+    "id": "fb415a5c1ee603c5",
+    "link": "https://br.indeed.com/viewjob?jk=fb415a5c1ee603c5",
+    "titulo": "Arquiteta(o) Digital (Foco em Engenharia de Cloud)",
+    "empresa": "Embraer",
+    "data_processado": "2026-11-10T11:53:23.982259",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'presencial'"
+  },
+  {
+    "id": "464b778fbeab47fc",
+    "link": "https://br.indeed.com/viewjob?jk=464b778fbeab47fc",
+    "titulo": "Programador Junior",
+    "empresa": "RADIANTE ENGENHARIA",
+    "data_processado": "2026-11-10T11:53:23.985230",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'júnior'"
+  },
+  {
+    "id": "a2dfae4bacb77a0e",
+    "link": "https://br.indeed.com/viewjob?jk=a2dfae4bacb77a0e",
+    "titulo": "Desenvolvedor de Sustentação e Suporte N2",
+    "empresa": "GIRO.TECH - Tecnologia para originação e distribuição de crédito.",
+    "data_processado": "2026-11-10T11:53:23.993067",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'júnior'"
+  },
+  {
+    "id": "25dca9b8606ae4b9",
+    "link": "https://br.indeed.com/viewjob?jk=25dca9b8606ae4b9",
+    "titulo": "Client Delivery Analyst II (Strategic Ops and Implementations) - Remote",
+    "empresa": "Velera",
+    "data_processado": "2026-11-10T11:53:24.001010",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'on-site'"
+  },
+  {
+    "id": "a09485f117c29e49",
+    "link": "https://br.indeed.com/viewjob?jk=a09485f117c29e49",
+    "titulo": "MID-LEVEL - SOFTWARE QUALITY ANALYST - 36527",
+    "empresa": "Bosch",
+    "data_processado": "2026-11-10T11:53:24.021697",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'híbrido'"
+  },
+  {
+    "id": "1a014d1351ffe14f",
+    "link": "https://br.indeed.com/viewjob?jk=1a014d1351ffe14f",
+    "titulo": "Analista de Requisitos | Goiânia",
+    "empresa": "Log Lab",
+    "data_processado": "2026-11-10T11:53:24.021961",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'presencial'"
+  },
+  {
+    "id": "f6089682295ab408",
+    "link": "https://br.indeed.com/viewjob?jk=f6089682295ab408",
+    "titulo": "Especialista I - Product Owner/Analista de Negócios",
+    "empresa": "TecBan",
+    "data_processado": "2026-11-10T11:53:24.022452",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'híbrido'"
+  },
+  {
+    "id": "9bf32d0fc0ebc7a2",
+    "link": "https://br.indeed.com/viewjob?jk=9bf32d0fc0ebc7a2",
+    "titulo": "Onboard Analyst",
+    "empresa": "Wabtec",
+    "data_processado": "2026-11-10T11:53:24.022883",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada: 'presencial'"
+  },
+  {
+    "id": "546bd7ab950dc038",
+    "link": "https://br.indeed.com/viewjob?jk=546bd7ab950dc038",
+    "titulo": "Software Engineer I Full Stack Developer",
+    "empresa": "Leonardo DRS",
+    "data_processado": "2026-11-10T11:53:24.023437",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "5d0993c11553bd28",
+    "link": "https://br.indeed.com/viewjob?jk=5d0993c11553bd28",
+    "titulo": "Senior Full-Stack Software Developer",
+    "empresa": "Beckman Coulter Life Sciences",
+    "data_processado": "2026-11-10T11:53:24.023557",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "d14f9b00455e70fb",
+    "link": "https://br.indeed.com/viewjob?jk=d14f9b00455e70fb",
+    "titulo": "Full Stack Engineer (TypeScript)",
+    "empresa": "Last Call Media",
+    "data_processado": "2026-11-10T11:53:24.023704",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "687e412506af91b3",
+    "link": "https://br.indeed.com/viewjob?jk=687e412506af91b3",
+    "titulo": "Senior Java Full Stack Engineer – Spring Boot & AWS",
+    "empresa": "Cognizant",
+    "data_processado": "2026-11-10T11:53:24.023820",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "6fcf0acf179526a9",
+    "link": "https://br.indeed.com/viewjob?jk=6fcf0acf179526a9",
+    "titulo": "Senior Full Stack Engineer – .NET & C#",
+    "empresa": "Cognizant",
+    "data_processado": "2026-11-10T11:53:24.023940",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "d9b16a2abc00fd76",
+    "link": "https://br.indeed.com/viewjob?jk=d9b16a2abc00fd76",
+    "titulo": "Senior .NET Full Stack Developer – C#",
+    "empresa": "Cognizant",
+    "data_processado": "2026-11-10T11:53:24.024054",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "0c2cc4497b1c988d",
+    "link": "https://br.indeed.com/viewjob?jk=0c2cc4497b1c988d",
+    "titulo": "Senior .NET Full Stack Engineer with C#",
+    "empresa": "Cognizant",
+    "data_processado": "2026-11-10T11:53:24.024175",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "6ff3ac1036cf4bd0",
+    "link": "https://br.indeed.com/viewjob?jk=6ff3ac1036cf4bd0",
+    "titulo": "RHEL - Sr. Full Stack Engineer - FT Telework",
+    "empresa": "Lockheed Martin",
+    "data_processado": "2026-11-10T11:53:24.024289",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "b7be8a0663d4c69d",
+    "link": "https://br.indeed.com/viewjob?jk=b7be8a0663d4c69d",
+    "titulo": "Software Engineer",
+    "empresa": "Google",
+    "data_processado": "2026-11-10T11:53:24.024398",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "016350e544e9b368",
+    "link": "https://br.indeed.com/viewjob?jk=016350e544e9b368",
+    "titulo": "Desenvolvedor Full Stack- Pleno",
+    "empresa": "IESDE",
+    "data_processado": "2026-11-10T11:53:24.024514",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "b6b396e0a791f966",
+    "link": "https://br.indeed.com/viewjob?jk=b6b396e0a791f966",
+    "titulo": "Senior Software Engineer - Full Stack",
+    "empresa": "ClickBus",
+    "data_processado": "2026-11-10T11:53:24.024651",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "2b19cf2d089db5e0",
+    "link": "https://br.indeed.com/viewjob?jk=2b19cf2d089db5e0",
+    "titulo": "Backend Developer (Brazil)",
+    "empresa": "Anyone AI",
+    "data_processado": "2026-11-10T11:53:24.024763",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "efd27e1cb796ca20",
+    "link": "https://br.indeed.com/viewjob?jk=efd27e1cb796ca20",
+    "titulo": "QA Manual Engineer",
+    "empresa": "Azumo",
+    "data_processado": "2026-11-10T11:53:24.024874",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "4488309260",
+    "link": "https://www.linkedin.com/jobs/view/4488309260/",
+    "titulo": "Software Engineer",
+    "empresa": "Two Barrels LLC",
+    "data_processado": "2026-11-10T11:53:24.024980",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "4387607502",
+    "link": "https://www.linkedin.com/jobs/view/4387607502/",
+    "titulo": "Software Engineer, Full Stack",
+    "empresa": "Boom Supersonic",
+    "data_processado": "2026-11-10T11:53:24.025094",
+    "score": 88,
+    "aprovado": true,
+    "resumo_motivo": "Simulação dry-run: Vaga Full Stack Python & IA com alta compatibilidade e 100% Remoto.",
+    "pontos_fortes": [
+      "Python",
+      "Docker",
+      "Engenharia de IA",
+      "100% Remoto"
+    ],
+    "pontos_atencao": [
+      "Simulação de teste"
+    ],
+    "status": "Aprovada e notificada"
   }
 ]
