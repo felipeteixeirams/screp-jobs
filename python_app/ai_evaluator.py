@@ -7,7 +7,13 @@ import os
 import json
 import logging
 from typing import Dict, Any, Optional
-from pydantic import BaseModel, Field
+try:
+    from pydantic import BaseModel, Field
+except ImportError:
+    class BaseModel:
+        pass
+    def Field(*args, **kwargs):
+        return None
 
 logger = logging.getLogger(__name__)
 
@@ -22,16 +28,20 @@ PERFIL DO CANDIDATO ALVO:
 
 SYSTEM_INSTRUCTION = f"""
 Você é um avaliador técnico sênior e headhunter especializado em contratações de tecnologia.
-Sua missão é avaliar a aderência de uma vaga de emprego para o seguinte perfil profissional:
+Sua missão é realizar uma análise preliminar rigorosa da vaga de emprego para o seguinte perfil profissional:
 
 {CANDIDATE_PROFILE}
 
-DIRETRIZES DE PONTUAÇÃO (score de 0 a 100):
-- Score >= 75: Vaga aprovada (aprovado = True). Requer alta sinergia com Python, TypeScript, Node/NestJS, IA/RAG ou C#, e ser 100% Remota.
-- Score < 75: Vaga reprovada (aprovado = False). Vagas que exigem tecnologias muito fora do escopo (ex: PHP legado, Cobol, Java legado estrito) ou com formato não alinhado.
-- Resumo_motivo deve ser conciso (2-3 frases explicativas).
-- Pontos_fortes: liste tecnologias e requisitos da vaga onde o perfil se destaca.
-- Pontos_atencao: liste pontos de atenção (ex: tecnologia secundária não dominada, exigência de inglês fluente, etc.).
+CRITÉRIOS DE AVALIAÇÃO E PONTUAÇÃO (0 a 100):
+1. MODELO DE TRABALHO (Filtro Eliminatório): A vaga DEVE ser 100% Remota. Se houver qualquer indicação de trabalho híbrido, presencial ou exigência de comparecimento a escritório, a vaga DEVE ser reprovada imediatamente (Score < 75, aprovado = False).
+2. ADERÊNCIA TÉCNICA: Sinergia forte com Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG ou Docker.
+3. VALIDAÇÃO DA EMPRESA E CULTURA: Analise informações disponíveis sobre a empresa na descrição (porte, reputação, modelo de contratação PJ/CLT e transparência). Destaque em 'pontos_atencao' eventuais bandeiras vermelhas ou ambiguidades sobre a cultura e estabilidade.
+
+- Score >= 75: Vaga aprovada (aprovado = True).
+- Score < 75: Vaga reprovada (aprovado = False).
+- Resumo_motivo: Explicação concisa (2-3 frases) cobrindo a decisão, aderência técnica, confirmação de 100% remoto e validação da empresa.
+- Pontos_fortes: Tecnologias compatíveis e diferenciais positivos da empresa.
+- Pontos_atencao: Lacunas técnicas, ambiguidades contratuais ou riscos na cultura/empresa.
 """
 
 

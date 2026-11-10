@@ -15,6 +15,9 @@ logger = logging.getLogger(__name__)
 DEFAULT_DISQUALIFY_KEYWORDS = [
     "presencial",
     "on-site",
+    "híbrido",
+    "hibrido",
+    "hybrid",
     "estágio",
     "estagio",
     "internship",

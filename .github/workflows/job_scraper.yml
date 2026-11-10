@@ -23,6 +23,7 @@ jobs:
   scrape-and-notify:
     name: Scrape Jobs, Evaluate with Gemini & Notify Telegram
     runs-on: ubuntu-latest
+    environment: automation_nova
     timeout-minutes: 25
 
     steps:
@@ -59,20 +60,20 @@ jobs:
           echo "Executando: $CMD"
           eval $CMD
 
-      - name: Commit & Push Updated seen_jobs.json
+      - name: Commit & Push Updated seen_jobs.json & pipeline_metrics.json
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           
-          # Adiciona o arquivo se houver alterações
-          git add seen_jobs.json
+          # Adiciona os arquivos de persistência de estado e métricas
+          git add seen_jobs.json pipeline_metrics.json
           
           if git diff --staged --quiet; then
-            echo "Nenhuma nova vaga adicionada ao seen_jobs.json. Nada a commitar."
+            echo "Nenhuma nova alteração em seen_jobs.json ou pipeline_metrics.json. Nada a commitar."
           else
-            git commit -m "chore(jobs): atualiza histórico de vagas vistas [skip ci]"
+            git commit -m "chore(jobs): atualiza histórico de vagas e telemetria de métricas [skip ci]"
             # Sincroniza com o remoto via rebase para evitar conflitos de concorrência
             git pull --rebase origin main || git pull --rebase origin master || true
             git push
-            echo "Histórico seen_jobs.json persistido com sucesso no repositório!"
+            echo "Histórico e métricas persistidos com sucesso no repositório!"
           fi

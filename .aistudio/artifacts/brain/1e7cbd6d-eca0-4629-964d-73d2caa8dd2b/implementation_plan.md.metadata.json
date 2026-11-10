@@ -1,6 +1,6 @@
 {
-  "summary": "AI-Powered Job Hunter & Automation System (Python CLI, GitHub Actions CI/CD, and React Web Companion Dashboard)",
-  "updatedAt": "2026-11-03T22:48:08.314137602Z",
-  "requestFeedback": true,
-  "userFacing": true
+  "summary":  "Plano de implementação para correção de Environment Secrets no workflow do GitHub Actions e resiliência com backoff no scraper do LinkedIn.",
+  "updatedAt":  "2026-11-10T11:49:57.956530387Z",
+  "requestFeedback":  true,
+  "userFacing":  true
 }

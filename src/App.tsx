@@ -45,7 +45,14 @@ import {
   Sliders,
   Tv,
   HelpCircle,
-  ExternalLink
+  ExternalLink,
+  BarChart3,
+  TrendingUp,
+  Activity,
+  Layers,
+  ShieldCheck,
+  FileText,
+  PieChart
 } from 'lucide-react';
 
 interface Job {
@@ -105,7 +112,7 @@ const DEFAULT_CANDIDATE_PROFILE = `PERFIL DO CANDIDATO ALVO:
 - Nível de Experiência: Pleno/Sênior/Especialista (vagas júnior ou estágio já foram filtradas)`;
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'monitor' | 'history' | 'filters' | 'sandbox' | 'telegram' | 'code'>('monitor');
+  const [activeTab, setActiveTab] = useState<'monitor' | 'history' | 'metrics' | 'filters' | 'sandbox' | 'telegram' | 'code'>('monitor');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [startMenuOpen, setStartMenuOpen] = useState<boolean>(false);
   const [activeDropdown, setActiveDropdown] = useState<'file' | 'view' | 'options' | 'help' | null>(null);
@@ -168,6 +175,13 @@ export default function App() {
   // Stats & History
   const [seenJobs, setSeenJobs] = useState<Job[]>([]);
   const [loadingHistory, setLoadingHistory] = useState<boolean>(false);
+
+  // Pipeline Metrics & Evolution Spec State
+  const [pipelineMetrics, setPipelineMetrics] = useState<any>(null);
+  const [loadingMetrics, setLoadingMetrics] = useState<boolean>(false);
+  const [evolutionSpec, setEvolutionSpec] = useState<string>('');
+  const [specSubTab, setSpecSubTab] = useState<'funnel' | 'runs_history' | 'spec_doc'>('funnel');
+  const [specCopied, setSpecCopied] = useState<boolean>(false);
 
   // Pipeline simulation state
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
@@ -326,10 +340,12 @@ Requisitos:
     } catch {}
   }, [crtEnabled]);
 
-  // Load seen_jobs and python files on mount
+  // Load seen_jobs, metrics, evolution spec and python files on mount
   useEffect(() => {
     fetchSeenJobs();
     fetchPythonFiles();
+    fetchPipelineMetrics();
+    fetchEvolutionSpec();
 
     try {
       const savedKeywords = localStorage.getItem('ai_job_disqualify_keywords');
@@ -419,6 +435,47 @@ Requisitos:
     }
   };
 
+  const fetchPipelineMetrics = async () => {
+    setLoadingMetrics(true);
+    try {
+      const res = await fetch('/api/metrics');
+      const data = await res.json();
+      if (data.success && data.metrics) {
+        setPipelineMetrics(data.metrics);
+      }
+    } catch (err) {
+      console.error('Failed to load pipeline metrics', err);
+    } finally {
+      setLoadingMetrics(false);
+    }
+  };
+
+  const fetchEvolutionSpec = async () => {
+    try {
+      const res = await fetch('/api/specs/evolution');
+      const data = await res.json();
+      if (data.success && data.content) {
+        setEvolutionSpec(data.content);
+      }
+    } catch (err) {
+      console.error('Failed to load evolution spec', err);
+    }
+  };
+
+  const handleResetMetrics = async () => {
+    if (!window.confirm('Deseja recarregar as métricas com o registro de referência de 141 vagas?')) return;
+    try {
+      const res = await fetch('/api/metrics/reset', { method: 'POST' });
+      const data = await res.json();
+      if (data.success && data.metrics) {
+        setPipelineMetrics(data.metrics);
+        playWin95Audio('success');
+      }
+    } catch (err) {
+      console.error('Failed to reset metrics', err);
+    }
+  };
+
   const handleRunSimulation = async () => {
     setIsSimulating(true);
     setSimulationLogs(['[START] Iniciando pipeline de automação (LinkedIn & Indeed)...']);
@@ -446,6 +503,11 @@ Requisitos:
         setSimulationLogs(data.logs || []);
         setSimulationResult(data);
         fetchSeenJobs();
+        if (data.metricsData) {
+          setPipelineMetrics(data.metricsData);
+        } else {
+          fetchPipelineMetrics();
+        }
         playWin95Audio('success');
       } else {
         setSimulationLogs((prev) => [...prev, `[ERRO] Falha ao rodar simulação: ${data.error || 'Erro desconhecido'}`]);
@@ -590,6 +652,7 @@ Requisitos:
   const tabTitles: Record<string, string> = {
     monitor: 'Execução & Monitor',
     history: 'Vagas & Histórico',
+    metrics: 'Auditoria & Funil',
     filters: 'Filtros & Parâmetros',
     sandbox: 'Sandbox Gemini 2.5 Flash',
     telegram: 'Telegram Bot (@minhasvagastechbot)',
@@ -834,6 +897,28 @@ Requisitos:
                       </div>
                       <span className={`font-mono text-[11px] font-bold px-1.5 py-0.5 rounded ${activeTab === 'history' ? 'bg-blue-800 text-white' : themeMode === 'light' ? 'bg-slate-200 text-slate-800' : 'bg-slate-800 text-slate-200'}`}>
                         {seenJobs.length}
+                      </span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setActiveTab('metrics');
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold rounded-lg transition-all ${
+                        activeTab === 'metrics'
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : themeMode === 'light'
+                          ? 'text-slate-800 hover:bg-slate-200'
+                          : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <BarChart3 className="w-4 h-4 shrink-0" />
+                        <span>Auditoria &amp; Funil</span>
+                      </div>
+                      <span className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${activeTab === 'metrics' ? 'bg-blue-800 text-white' : themeMode === 'light' ? 'bg-amber-100 text-amber-800' : 'bg-amber-950/80 text-amber-300'}`}>
+                        {pipelineMetrics?.runs?.[0]?.metrics?.raw_scraped ? `${pipelineMetrics.runs[0].metrics.raw_scraped} vagas` : '141 vagas'}
                       </span>
                     </button>
                   </div>
@@ -1153,13 +1238,23 @@ Requisitos:
                       </div>
                       <div
                         onClick={() => {
+                          setActiveTab('metrics');
+                          setActiveDropdown(null);
+                          playWin95Audio('click');
+                        }}
+                        className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                      >
+                        📊 3. Auditoria &amp; Funil
+                      </div>
+                      <div
+                        onClick={() => {
                           setActiveTab('filters');
                           setActiveDropdown(null);
                           playWin95Audio('click');
                         }}
                         className="px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
                       >
-                        🎯 3. Filtros &amp; Parâmetros
+                        🎯 4. Filtros &amp; Parâmetros
                       </div>
                       <div
                         onClick={() => {
@@ -1367,6 +1462,18 @@ Requisitos:
                   }`}
                 >
                   📋 Vagas &amp; Histórico ({seenJobs.length})
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTab('metrics');
+                    playWin95Audio('click');
+                  }}
+                  className={`px-3 py-1 text-xs rounded-t ${
+                    activeTab === 'metrics' ? 'win95-tab-active' : 'win95-tab hover:bg-[#d0d0d0]'
+                  }`}
+                >
+                  📊 Auditoria &amp; Funil
                 </button>
 
                 <button
@@ -2156,6 +2263,712 @@ Requisitos:
                       </table>
                     </div>
                   </div>
+                </div>
+              )}
+
+              {/* TAB: AUDITORIA, TELEMETRIA & SPEC DE EVOLUÇÃO */}
+              {activeTab === 'metrics' && (
+                <div className="space-y-6">
+                  {/* Header & Sub-Tabs */}
+                  <div
+                    className={`p-5 rounded-xl border flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+                      isWin95
+                        ? 'win95-box-raised font-sans text-black'
+                        : themeMode === 'light'
+                        ? 'bg-white border-2 border-slate-300 shadow-sm'
+                        : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <BarChart3 className={`w-5 h-5 ${isWin95 ? 'text-black' : 'text-blue-400'}`} />
+                        <h2 className={`text-lg font-black tracking-tight ${isWin95 ? 'text-black' : 'text-white'}`}>
+                          Auditoria de Qualidade &amp; Telemetria do Funil
+                        </h2>
+                      </div>
+                      <p className={`text-xs mt-1 ${isWin95 ? 'text-slate-800' : 'text-slate-400'}`}>
+                        Métricas de conversão de ponta a ponta registradas em <code className="font-mono text-blue-400">pipeline_metrics.json</code> e geradas automaticamente no <code className="font-mono text-emerald-400">$GITHUB_STEP_SUMMARY</code>.
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <button
+                        onClick={fetchPipelineMetrics}
+                        disabled={loadingMetrics}
+                        className={`px-3 py-1.5 text-xs font-bold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${
+                          isWin95
+                            ? 'win95-btn'
+                            : themeMode === 'light'
+                            ? 'bg-slate-200 hover:bg-slate-300 text-slate-800'
+                            : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
+                        }`}
+                        title="Recarregar dados de telemetria"
+                      >
+                        <RefreshCw className={`w-3.5 h-3.5 ${loadingMetrics ? 'animate-spin' : ''}`} />
+                        <span>Atualizar</span>
+                      </button>
+
+                      <button
+                        onClick={handleRunSimulation}
+                        disabled={isSimulating}
+                        className={`px-3 py-1.5 text-xs font-bold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${
+                          isWin95
+                            ? 'win95-btn'
+                            : 'bg-blue-600 hover:bg-blue-500 text-white'
+                        }`}
+                        title="Simular execução do funil no navegador"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-current" />
+                        <span>{isSimulating ? 'Processando...' : 'Simular Rodada'}</span>
+                      </button>
+
+                      <button
+                        onClick={handleResetMetrics}
+                        className={`px-3 py-1.5 text-xs font-bold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${
+                          isWin95
+                            ? 'win95-btn'
+                            : themeMode === 'light'
+                            ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'
+                            : 'bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-700'
+                        }`}
+                        title="Recarregar dados da última auditoria real (141 vagas)"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>Restaurar Referência</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Sub-Tabs Switcher */}
+                  <div className="flex items-center gap-2 border-b pb-1 border-slate-800">
+                    <button
+                      onClick={() => {
+                        setSpecSubTab('funnel');
+                        playWin95Audio('click');
+                      }}
+                      className={`px-3.5 py-1.5 text-xs font-bold rounded-lg flex items-center gap-2 transition-all cursor-pointer ${
+                        specSubTab === 'funnel'
+                          ? isWin95
+                            ? 'win95-btn-active bg-[#dfdfdf] text-black'
+                            : 'bg-blue-600 text-white'
+                          : isWin95
+                          ? 'win95-btn'
+                          : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                      }`}
+                    >
+                      <Layers className="w-3.5 h-3.5" />
+                      <span>1. Funil de Conversão &amp; Saúde</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setSpecSubTab('runs_history');
+                        playWin95Audio('click');
+                      }}
+                      className={`px-3.5 py-1.5 text-xs font-bold rounded-lg flex items-center gap-2 transition-all cursor-pointer ${
+                        specSubTab === 'runs_history'
+                          ? isWin95
+                            ? 'win95-btn-active bg-[#dfdfdf] text-black'
+                            : 'bg-blue-600 text-white'
+                          : isWin95
+                          ? 'win95-btn'
+                          : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                      }`}
+                    >
+                      <History className="w-3.5 h-3.5" />
+                      <span>2. Histórico de Execuções ({pipelineMetrics?.runs?.length || 0})</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setSpecSubTab('spec_doc');
+                        playWin95Audio('click');
+                      }}
+                      className={`px-3.5 py-1.5 text-xs font-bold rounded-lg flex items-center gap-2 transition-all cursor-pointer ${
+                        specSubTab === 'spec_doc'
+                          ? isWin95
+                            ? 'win95-btn-active bg-[#dfdfdf] text-black'
+                            : 'bg-blue-600 text-white'
+                          : isWin95
+                          ? 'win95-btn'
+                          : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                      }`}
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>3. Especificação de Evolução v2.0</span>
+                    </button>
+                  </div>
+
+                  {/* SUB-TAB 1: FUNIL DE CONVERSÃO & SAÚDE */}
+                  {specSubTab === 'funnel' && (() => {
+                    const latest = pipelineMetrics?.runs?.[0] || {
+                      metrics: {
+                        raw_scraped: 141,
+                        seen_before: 6,
+                        unseen: 135,
+                        pre_filtered_out: 85,
+                        surviving_pre_filter: 50,
+                        ai_evaluated: 15,
+                        ai_approved: 3,
+                        ai_rejected: 12,
+                        telegram_alerts_sent: 3,
+                      },
+                      funnel_rates: {
+                        novelty_rate: 95.7,
+                        pre_filter_pass_rate: 37.0,
+                        ai_approval_rate: 20.0,
+                        end_to_end_conversion: 2.1,
+                      },
+                      by_portal: { indeed: 120, linkedin: 21 },
+                      top_filter_reasons: {
+                        'presencial / híbrido': 48,
+                        'júnior / estágio': 24,
+                        'banco de talentos': 13,
+                      },
+                      execution_time_seconds: 18.5,
+                      trigger: 'github_actions',
+                      timestamp: '2026-11-09T01:49:48Z',
+                    };
+                    const m = latest.metrics;
+                    const fr = latest.funnel_rates;
+
+                    return (
+                      <div className="space-y-6">
+                        {/* KPI Highlights Bar */}
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                          <div
+                            className={`p-4 rounded-xl border ${
+                              isWin95
+                                ? 'win95-groupbox'
+                                : themeMode === 'light'
+                                ? 'bg-white border-2 border-slate-300'
+                                : 'bg-[#0b1220] border-2 border-slate-800'
+                            }`}
+                          >
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                              <span>Raspagem Bruta</span>
+                              <span className="text-[10px] text-blue-400 font-mono">100%</span>
+                            </div>
+                            <div className="mt-1 flex items-baseline gap-2">
+                              <span className="text-3xl font-black font-mono tabular-nums text-blue-400">
+                                {m.raw_scraped}
+                              </span>
+                              <span className="text-xs text-slate-400 font-medium">vagas coletadas</span>
+                            </div>
+                            <div className="mt-1 text-[11px] text-slate-400 flex items-center gap-1">
+                              <span>Indeed: <b>{latest.by_portal?.indeed || 120}</b></span>
+                              <span>·</span>
+                              <span>LinkedIn: <b>{latest.by_portal?.linkedin || 21}</b></span>
+                            </div>
+                          </div>
+
+                          <div
+                            className={`p-4 rounded-xl border ${
+                              isWin95
+                                ? 'win95-groupbox'
+                                : themeMode === 'light'
+                                ? 'bg-white border-2 border-slate-300'
+                                : 'bg-[#0b1220] border-2 border-slate-800'
+                            }`}
+                          >
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                              <span>Filtro de Ruído</span>
+                              <span className="text-[10px] text-rose-400 font-mono">62.9% descartadas</span>
+                            </div>
+                            <div className="mt-1 flex items-baseline gap-2">
+                              <span className="text-3xl font-black font-mono tabular-nums text-rose-400">
+                                {m.pre_filtered_out}
+                              </span>
+                              <span className="text-xs text-slate-400 font-medium">cortadas em Python</span>
+                            </div>
+                            <div className="mt-1 text-[11px] text-slate-400">
+                              Zero custo de tokens em vagas híbridas/júnior
+                            </div>
+                          </div>
+
+                          <div
+                            className={`p-4 rounded-xl border ${
+                              isWin95
+                                ? 'win95-groupbox'
+                                : themeMode === 'light'
+                                ? 'bg-white border-2 border-slate-300'
+                                : 'bg-[#0b1220] border-2 border-slate-800'
+                            }`}
+                          >
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                              <span>Aprovação IA</span>
+                              <span className="text-[10px] text-emerald-400 font-mono">{fr.ai_approval_rate}%</span>
+                            </div>
+                            <div className="mt-1 flex items-baseline gap-2">
+                              <span className="text-3xl font-black font-mono tabular-nums text-emerald-400">
+                                {m.ai_approved}
+                              </span>
+                              <span className="text-xs text-slate-400 font-medium">de {m.ai_evaluated} analisadas</span>
+                            </div>
+                            <div className="mt-1 text-[11px] text-slate-400">
+                              Score de corte rigoroso ≥ 75/100
+                            </div>
+                          </div>
+
+                          <div
+                            className={`p-4 rounded-xl border ${
+                              isWin95
+                                ? 'win95-groupbox'
+                                : themeMode === 'light'
+                                ? 'bg-white border-2 border-slate-300'
+                                : 'bg-[#0b1220] border-2 border-slate-800'
+                            }`}
+                          >
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                              <span>Velocidade Total</span>
+                              <span className="text-[10px] text-amber-400 font-mono">Automático</span>
+                            </div>
+                            <div className="mt-1 flex items-baseline gap-2">
+                              <span className="text-3xl font-black font-mono tabular-nums text-amber-400">
+                                {latest.execution_time_seconds || 18.5}s
+                              </span>
+                              <span className="text-xs text-slate-400 font-medium">tempo total</span>
+                            </div>
+                            <div className="mt-1 text-[11px] text-slate-400">
+                              Economia estimada: ~45 min de leitura manual
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Visual Funnel Card */}
+                        <div
+                          className={`p-5 rounded-xl border space-y-5 ${
+                            isWin95
+                              ? 'win95-box-raised font-sans text-black'
+                              : themeMode === 'light'
+                              ? 'bg-white border-2 border-slate-300 shadow-sm'
+                              : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between border-b pb-3 border-slate-800">
+                            <div>
+                              <h3 className="font-bold text-sm tracking-tight flex items-center gap-2">
+                                <Activity className="w-4 h-4 text-blue-400" />
+                                <span>Fluxo Quantitativo do Funil (Execução Real de Referência)</span>
+                              </h3>
+                              <p className="text-xs text-slate-400 mt-0.5">
+                                Como 141 vagas brutas são transformadas em 3 oportunidades de alta precisão no Telegram.
+                              </p>
+                            </div>
+                            <div className="text-right font-mono text-[11px] text-slate-400 hidden sm:block">
+                              Conversão Total: <b className="text-emerald-400">{fr.end_to_end_conversion}%</b>
+                            </div>
+                          </div>
+
+                          {/* 5-Step Funnel Stages */}
+                          <div className="space-y-3">
+                            {/* Stage 1 */}
+                            <div className="space-y-1">
+                              <div className="flex items-center justify-between text-xs font-semibold">
+                                <div className="flex items-center gap-2">
+                                  <span className="w-5 h-5 rounded-full bg-blue-600/30 text-blue-400 border border-blue-500/50 flex items-center justify-center font-mono text-[10px]">1</span>
+                                  <span>1. Coleta e Raspagem Multicanal (LinkedIn &amp; Indeed)</span>
+                                </div>
+                                <div className="flex items-center gap-2 font-mono">
+                                  <span className="font-bold text-white">{m.raw_scraped} vagas</span>
+                                  <span className="text-slate-400 text-[11px]">(100.0%)</span>
+                                </div>
+                              </div>
+                              <div className="h-3 w-full bg-slate-900 rounded-md overflow-hidden border border-slate-800">
+                                <div className="h-full bg-blue-600 rounded-md" style={{ width: '100%' }} />
+                              </div>
+                            </div>
+
+                            {/* Stage 2 */}
+                            <div className="space-y-1">
+                              <div className="flex items-center justify-between text-xs font-semibold">
+                                <div className="flex items-center gap-2">
+                                  <span className="w-5 h-5 rounded-full bg-sky-600/30 text-sky-400 border border-sky-500/50 flex items-center justify-center font-mono text-[10px]">2</span>
+                                  <span>2. Deduplicação com Histórico (<code className="font-mono text-slate-400">seen_jobs.json</code>)</span>
+                                </div>
+                                <div className="flex items-center gap-2 font-mono">
+                                  <span className="font-bold text-white">{m.unseen} vagas inéditas</span>
+                                  <span className="text-slate-400 text-[11px]">({fr.novelty_rate}%)</span>
+                                </div>
+                              </div>
+                              <div className="h-3 w-full bg-slate-900 rounded-md overflow-hidden border border-slate-800">
+                                <div className="h-full bg-sky-500 rounded-md" style={{ width: `${fr.novelty_rate}%` }} />
+                              </div>
+                            </div>
+
+                            {/* Stage 3 */}
+                            <div className="space-y-1">
+                              <div className="flex items-center justify-between text-xs font-semibold">
+                                <div className="flex items-center gap-2">
+                                  <span className="w-5 h-5 rounded-full bg-amber-600/30 text-amber-400 border border-amber-500/50 flex items-center justify-center font-mono text-[10px]">3</span>
+                                  <span>3. Pré-Filtro Rápido em Python (Opt-out de Híbrido, Presencial e Júnior)</span>
+                                </div>
+                                <div className="flex items-center gap-2 font-mono">
+                                  <span className="font-bold text-white">{m.surviving_pre_filter} vagas aprovadas</span>
+                                  <span className="text-slate-400 text-[11px]">({fr.pre_filter_pass_rate}%)</span>
+                                </div>
+                              </div>
+                              <div className="h-3 w-full bg-slate-900 rounded-md overflow-hidden border border-slate-800">
+                                <div className="h-full bg-amber-500 rounded-md" style={{ width: `${(m.surviving_pre_filter / m.raw_scraped) * 100}%` }} />
+                              </div>
+                            </div>
+
+                            {/* Stage 4 */}
+                            <div className="space-y-1">
+                              <div className="flex items-center justify-between text-xs font-semibold">
+                                <div className="flex items-center gap-2">
+                                  <span className="w-5 h-5 rounded-full bg-purple-600/30 text-purple-400 border border-purple-500/50 flex items-center justify-center font-mono text-[10px]">4</span>
+                                  <span>4. Avaliação com Gemini 2.5 Flash (Cota Controlada de IA)</span>
+                                </div>
+                                <div className="flex items-center gap-2 font-mono">
+                                  <span className="font-bold text-white">{m.ai_evaluated} vagas submetidas</span>
+                                  <span className="text-slate-400 text-[11px]">(Limite: 15)</span>
+                                </div>
+                              </div>
+                              <div className="h-3 w-full bg-slate-900 rounded-md overflow-hidden border border-slate-800">
+                                <div className="h-full bg-purple-500 rounded-md" style={{ width: `${(m.ai_evaluated / m.raw_scraped) * 100}%` }} />
+                              </div>
+                            </div>
+
+                            {/* Stage 5 */}
+                            <div className="space-y-1">
+                              <div className="flex items-center justify-between text-xs font-semibold">
+                                <div className="flex items-center gap-2">
+                                  <span className="w-5 h-5 rounded-full bg-emerald-600/30 text-emerald-400 border border-emerald-500/50 flex items-center justify-center font-mono text-[10px]">5</span>
+                                  <span>5. Vagas Aprovadas &amp; Alertas no Telegram (@minhasvagastechbot)</span>
+                                </div>
+                                <div className="flex items-center gap-2 font-mono">
+                                  <span className="font-bold text-emerald-400">{m.ai_approved} vagas entregues</span>
+                                  <span className="text-slate-400 text-[11px]">({fr.ai_approval_rate}% da IA)</span>
+                                </div>
+                              </div>
+                              <div className="h-3 w-full bg-slate-900 rounded-md overflow-hidden border border-slate-800">
+                                <div className="h-full bg-emerald-500 rounded-md" style={{ width: `${Math.max(4, (m.ai_approved / m.raw_scraped) * 100)}%` }} />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Detailed Scraper Breakdown & Rejection Reasons */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {/* Platform Health & Scrapers */}
+                          <div
+                            className={`p-5 rounded-xl border space-y-4 ${
+                              isWin95
+                                ? 'win95-box-raised font-sans text-black'
+                                : themeMode === 'light'
+                                ? 'bg-white border-2 border-slate-300 shadow-sm'
+                                : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between">
+                              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                                <span>Saúde dos Scrapers por Plataforma</span>
+                              </h4>
+                              <span className="text-[10px] text-slate-400 font-mono">Rodada 09/11</span>
+                            </div>
+
+                            <div className="space-y-3 text-xs">
+                              <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800 space-y-1.5">
+                                <div className="flex items-center justify-between font-bold">
+                                  <span className="text-white">Indeed (Brasil &amp; Remoto)</span>
+                                  <span className="text-emerald-400 font-mono font-bold">120 vagas (100% OK)</span>
+                                </div>
+                                <p className="text-[11px] text-slate-400">
+                                  Executado com zero bloqueios ou captchas. Suporta termos combinados e geolocalização remota.
+                                </p>
+                              </div>
+
+                              <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800 space-y-1.5">
+                                <div className="flex items-center justify-between font-bold">
+                                  <span className="text-white">LinkedIn (Jobs View)</span>
+                                  <span className="text-amber-400 font-mono font-bold">21 vagas (429 Rate-Limit)</span>
+                                </div>
+                                <p className="text-[11px] text-slate-400">
+                                  IPs de runners do GitHub Actions (Microsoft Azure) sofrem rate-limit com código HTTP 429. As vagas retornadas são capturadas e normalizadas para IDs canônicos de 10 dígitos.
+                                </p>
+                              </div>
+
+                              <div className="p-2.5 rounded-lg bg-blue-950/40 border border-blue-800/60 text-[11px] text-blue-300 flex items-start gap-2">
+                                <span className="font-bold">💡 Dica da Spec:</span>
+                                <span>No Pilar 2 do roadmap, adicionamos suporte a Glassdoor e Google Jobs para garantir mais de 200 vagas por rodada sem depender do IP do LinkedIn.</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Pre-Filter Rejection Reasons */}
+                          <div
+                            className={`p-5 rounded-xl border space-y-4 ${
+                              isWin95
+                                ? 'win95-box-raised font-sans text-black'
+                                : themeMode === 'light'
+                                ? 'bg-white border-2 border-slate-300 shadow-sm'
+                                : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between">
+                              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                                <PieChart className="w-4 h-4 text-rose-400" />
+                                <span>Motivos de Descarte no Pré-Filtro (85 vagas)</span>
+                              </h4>
+                              <span className="text-[10px] text-slate-400 font-mono">Opt-out Python</span>
+                            </div>
+
+                            <div className="space-y-3 text-xs">
+                              <div className="space-y-1">
+                                <div className="flex items-center justify-between">
+                                  <span className="font-semibold text-slate-200">Presencial / Híbrido (100% Remoto estrito)</span>
+                                  <span className="font-mono text-rose-400 font-bold">48 vagas (56.5%)</span>
+                                </div>
+                                <div className="h-2 w-full bg-slate-900 rounded border border-slate-800 overflow-hidden">
+                                  <div className="h-full bg-rose-500 rounded" style={{ width: '56.5%' }} />
+                                </div>
+                              </div>
+
+                              <div className="space-y-1">
+                                <div className="flex items-center justify-between">
+                                  <span className="font-semibold text-slate-200">Júnior / Estágio (Filtro de Senioridade Pleno/Sênior)</span>
+                                  <span className="font-mono text-amber-400 font-bold">24 vagas (28.2%)</span>
+                                </div>
+                                <div className="h-2 w-full bg-slate-900 rounded border border-slate-800 overflow-hidden">
+                                  <div className="h-full bg-amber-500 rounded" style={{ width: '28.2%' }} />
+                                </div>
+                              </div>
+
+                              <div className="space-y-1">
+                                <div className="flex items-center justify-between">
+                                  <span className="font-semibold text-slate-200">Banco de Talentos / Vagas Sem Escopo</span>
+                                  <span className="font-mono text-purple-400 font-bold">13 vagas (15.3%)</span>
+                                </div>
+                                <div className="h-2 w-full bg-slate-900 rounded border border-slate-800 overflow-hidden">
+                                  <div className="h-full bg-purple-500 rounded" style={{ width: '15.3%' }} />
+                                </div>
+                              </div>
+
+                              <p className="text-[11px] text-slate-400 pt-1">
+                                O pré-filtro opera com expressões regulares compiladas com suporte Unicode e limites de palavra, executando em menos de 10ms para todo o lote.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })()}
+
+                  {/* SUB-TAB 2: HISTÓRICO DE EXECUÇÕES */}
+                  {specSubTab === 'runs_history' && (
+                    <div
+                      className={`p-5 rounded-xl border space-y-4 ${
+                        isWin95
+                          ? 'win95-box-raised font-sans text-black'
+                          : themeMode === 'light'
+                          ? 'bg-white border-2 border-slate-300 shadow-sm'
+                          : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <h3 className="font-bold text-sm tracking-tight">Histórico de Execuções e Telemetria</h3>
+                          <p className="text-xs text-slate-400">
+                            Registros persistidos no arquivo <code className="font-mono text-blue-400">pipeline_metrics.json</code> (mantém os últimos 50 disparos).
+                          </p>
+                        </div>
+                        <span className="font-mono text-xs text-slate-400">
+                          Total gravado: <b>{pipelineMetrics?.runs?.length || 0}</b> rodadas
+                        </span>
+                      </div>
+
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs border-collapse">
+                          <thead>
+                            <tr
+                              className={`border-b font-bold uppercase tracking-wider text-[11px] ${
+                                isWin95
+                                  ? 'border-[#808080] text-black bg-[#d4d4d4]'
+                                  : 'border-slate-800 text-slate-400 bg-slate-900/60'
+                              }`}
+                            >
+                              <th className="py-2.5 px-3">ID / Trigger</th>
+                              <th className="py-2.5 px-3">Data / Duração</th>
+                              <th className="py-2.5 px-3 text-right">Brutas</th>
+                              <th className="py-2.5 px-3 text-right">Inéditas</th>
+                              <th className="py-2.5 px-3 text-right">Descarte</th>
+                              <th className="py-2.5 px-3 text-right">Avaliadas</th>
+                              <th className="py-2.5 px-3 text-right">Aprovadas</th>
+                              <th className="py-2.5 px-3 text-right">Telegram</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-800/60 font-mono text-xs">
+                            {(!pipelineMetrics?.runs || pipelineMetrics.runs.length === 0) ? (
+                              <tr>
+                                <td colSpan={8} className="py-6 text-center text-slate-400 font-sans">
+                                  Nenhuma execução registrada ainda. Execute o pipeline para gerar telemetria.
+                                </td>
+                              </tr>
+                            ) : (
+                              pipelineMetrics.runs.map((r: any, idx: number) => {
+                                const rm = r.metrics || {};
+                                return (
+                                  <tr
+                                    key={idx}
+                                    className={`transition-colors ${
+                                      isWin95 ? 'hover:bg-[#000080] hover:text-white' : 'hover:bg-slate-800/40 text-slate-200'
+                                    }`}
+                                  >
+                                    <td className="py-2.5 px-3 font-bold">
+                                      <div>{r.run_id}</div>
+                                      <div className="text-[10px] text-slate-400 font-sans">{r.trigger}</div>
+                                    </td>
+                                    <td className="py-2.5 px-3 text-slate-400 font-sans">
+                                      <div>{new Date(r.timestamp).toLocaleString()}</div>
+                                      <div className="font-mono text-[10px] text-amber-400">{r.execution_time_seconds}s</div>
+                                    </td>
+                                    <td className="py-2.5 px-3 text-right font-bold text-blue-400">
+                                      {rm.raw_scraped || 0}
+                                    </td>
+                                    <td className="py-2.5 px-3 text-right text-slate-300">
+                                      {rm.unseen || 0}
+                                    </td>
+                                    <td className="py-2.5 px-3 text-right text-rose-400">
+                                      {rm.pre_filtered_out || 0}
+                                    </td>
+                                    <td className="py-2.5 px-3 text-right text-purple-300">
+                                      {rm.ai_evaluated || 0}
+                                    </td>
+                                    <td className="py-2.5 px-3 text-right font-bold text-emerald-400">
+                                      {rm.ai_approved || 0}
+                                    </td>
+                                    <td className="py-2.5 px-3 text-right text-emerald-400 font-bold">
+                                      {rm.telegram_alerts_sent || 0} 📲
+                                    </td>
+                                  </tr>
+                                );
+                              })
+                            )}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* SUB-TAB 3: ESPECIFICAÇÃO DE EVOLUÇÃO V2.0 */}
+                  {specSubTab === 'spec_doc' && (
+                    <div className="space-y-6">
+                      {/* Document Toolbar */}
+                      <div
+                        className={`p-4 rounded-xl border flex items-center justify-between gap-3 ${
+                          isWin95
+                            ? 'win95-box-raised font-sans text-black'
+                            : themeMode === 'light'
+                            ? 'bg-white border-2 border-slate-300'
+                            : 'bg-[#0b1220] border-2 border-slate-800'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <FileText className="w-4 h-4 text-blue-400" />
+                          <span className="text-xs font-bold text-slate-300">
+                            Documento: <code className="font-mono text-blue-400">docs/specs/evolution_spec.md</code>
+                          </span>
+                        </div>
+                        <button
+                          onClick={() => {
+                            if (evolutionSpec) {
+                              navigator.clipboard.writeText(evolutionSpec);
+                              setSpecCopied(true);
+                              playWin95Audio('click');
+                              setTimeout(() => setSpecCopied(false), 2000);
+                            }
+                          }}
+                          className={`px-3 py-1.5 text-xs font-bold rounded-lg flex items-center gap-1.5 cursor-pointer ${
+                            isWin95
+                              ? 'win95-btn'
+                              : 'bg-blue-600 hover:bg-blue-500 text-white'
+                          }`}
+                        >
+                          {specCopied ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
+                          <span>{specCopied ? 'Copiado!' : 'Copiar Spec Completa'}</span>
+                        </button>
+                      </div>
+
+                      {/* 5 Evolutionary Pillars Summary Cards */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div
+                          className={`p-4 rounded-xl border space-y-2 ${
+                            isWin95
+                              ? 'win95-groupbox'
+                              : themeMode === 'light'
+                              ? 'bg-white border-2 border-slate-300'
+                              : 'bg-[#0b1220] border-2 border-slate-800'
+                          }`}
+                        >
+                          <div className="text-xs font-bold text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-blue-500 inline-block" />
+                            <span>Pilar 1: Telemetria &amp; Funil</span>
+                          </div>
+                          <p className="text-xs text-slate-300">
+                            Persistência em <code className="font-mono text-blue-400">pipeline_metrics.json</code> e publicação automática do relatório visual na aba Summary do GitHub Actions via <code className="font-mono text-emerald-400">$GITHUB_STEP_SUMMARY</code>.
+                          </p>
+                          <span className="inline-block text-[10px] font-bold text-emerald-400 font-mono">Status: Concluído na v2.0</span>
+                        </div>
+
+                        <div
+                          className={`p-4 rounded-xl border space-y-2 ${
+                            isWin95
+                              ? 'win95-groupbox'
+                              : themeMode === 'light'
+                              ? 'bg-white border-2 border-slate-300'
+                              : 'bg-[#0b1220] border-2 border-slate-800'
+                          }`}
+                        >
+                          <div className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-amber-500 inline-block" />
+                            <span>Pilar 2: Amplitude &amp; Anti-Bloqueio</span>
+                          </div>
+                          <p className="text-xs text-slate-300">
+                            Adição de Glassdoor e Google Jobs no JobSpy e integração de APIs abertas 100% remotas (Remotive API, RemoteOK, Arbeitnow) para isolar bloqueios 429 do LinkedIn.
+                          </p>
+                          <span className="inline-block text-[10px] font-bold text-amber-400 font-mono">Status: Especificado &amp; Pronto</span>
+                        </div>
+
+                        <div
+                          className={`p-4 rounded-xl border space-y-2 ${
+                            isWin95
+                              ? 'win95-groupbox'
+                              : themeMode === 'light'
+                              ? 'bg-white border-2 border-slate-300'
+                              : 'bg-[#0b1220] border-2 border-slate-800'
+                          }`}
+                        >
+                          <div className="text-xs font-bold text-purple-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-purple-500 inline-block" />
+                            <span>Pilar 3: Validação de Empresa</span>
+                          </div>
+                          <p className="text-xs text-slate-300">
+                            Avaliação preliminar estrita de 100% remoto, clareza do modelo de negócio da empresa, estabilidade, regime PJ/CLT e transparência salarial com Gemini 2.5 Flash.
+                          </p>
+                          <span className="inline-block text-[10px] font-bold text-emerald-400 font-mono">Status: Concluído na v2.0</span>
+                        </div>
+                      </div>
+
+                      {/* Interactive Markdown Spec Viewer */}
+                      <div
+                        className={`p-5 rounded-xl border space-y-3 font-mono text-xs leading-relaxed overflow-x-auto ${
+                          isWin95
+                            ? 'win95-box-sunken bg-white text-black p-4'
+                            : 'bg-[#050914] border-2 border-slate-800 text-slate-300'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2 mb-2 font-sans font-bold">
+                          <span>Pré-visualização do Documento Técnico</span>
+                          <span>Markdown Format</span>
+                        </div>
+                        <pre className="whitespace-pre-wrap font-mono text-xs">
+                          {evolutionSpec || 'Carregando especificação técnica...'}
+                        </pre>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -3103,6 +3916,17 @@ Requisitos:
                 >
                   <span>📋</span>
                   <span>Vagas ({seenJobs.length})</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setActiveTab('metrics');
+                    setWindowState('normal');
+                    playWin95Audio('click');
+                  }}
+                  className="w-full text-left px-2.5 py-1 hover:bg-[#000080] hover:text-white flex items-center gap-2"
+                >
+                  <span>📊</span>
+                  <span>Auditoria &amp; Funil</span>
                 </button>
                 <button
                   onClick={() => {
