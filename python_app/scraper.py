@@ -62,6 +62,26 @@ def normalize_job_link(portal: str, raw_link: str, raw_id: str = "") -> Tuple[st
     return (raw_id or clean_link), clean_link
 
 
+def get_composite_job_key(job: Dict[str, Any]) -> str:
+    """
+    Gera uma chave composta robusta para deduplicação entre LinkedIn e Indeed,
+    combinando ID, link canônico, título normalizado e empresa normalizada.
+    """
+    import hashlib
+    raw_id = str(job.get("id") or "").strip().lower()
+    raw_link = str(job.get("link") or "").strip().lower().split("?")[0]
+    titulo = re.sub(r'[^a-z0-9]', '', str(job.get("titulo") or "").strip().lower())
+    empresa = re.sub(r'[^a-z0-9]', '', str(job.get("empresa") or "").strip().lower())
+
+    if raw_id and raw_id not in ["none", "null", ""]:
+        return raw_id
+    if raw_link and "http" in raw_link:
+        return raw_link
+    
+    composite = f"{titulo}_{empresa}"
+    return hashlib.md5(composite.encode("utf-8")).hexdigest()
+
+
 def scrape_jobs_feed(
     search_terms: List[str] = None,
     locations: List[str] = None,

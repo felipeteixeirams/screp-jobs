@@ -205,6 +205,22 @@ export function normalizeJobLink(portal?: string, rawLink?: string, rawId?: stri
   return linkStr ? `https://${linkStr}` : '';
 }
 
+// Helper: Composite job key generator for robust deduplication across LinkedIn and Indeed
+export function getCompositeJobKey(job: { id?: string; link?: string; titulo?: string; empresa?: string }): string {
+  const rawId = String(job.id || '').trim().toLowerCase();
+  const rawLink = String(job.link || '').trim().toLowerCase().split('?')[0];
+  const titulo = String(job.titulo || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  const empresa = String(job.empresa || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  if (rawId && rawId !== 'none' && rawId !== 'null' && rawId !== '') {
+    return rawId;
+  }
+  if (rawLink && rawLink.startsWith('http')) {
+    return rawLink;
+  }
+  return `${titulo}_${empresa}`;
+}
+
 // Dynamic fresh batch generator to guarantee fresh, non-duplicated candidate jobs in preview runs
 export function generateFreshBatch(searchTerms: string[] = ["Full Stack", "AI Engineer", "Python"]): any[] {
   const timestamp = Date.now();
