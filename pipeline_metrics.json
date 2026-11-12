@@ -1,17 +1,63 @@
 {
   "summary": {
-    "total_runs": 8,
-    "last_run_timestamp": "2026-11-11T13:53:48.428924",
-    "total_raw_scraped": 593,
-    "total_unseen_detected": 471,
-    "total_pre_filtered_out": 109,
-    "total_ai_evaluated": 62,
+    "total_runs": 9,
+    "last_run_timestamp": "2026-11-12T00:19:34.805880",
+    "total_raw_scraped": 740,
+    "total_unseen_detected": 574,
+    "total_pre_filtered_out": 117,
+    "total_ai_evaluated": 77,
     "total_ai_approved": 5,
     "total_telegram_alerts": 5,
-    "avg_execution_time_seconds": 6.1,
-    "overall_approval_rate_percent": 8.1
+    "avg_execution_time_seconds": 6.2,
+    "overall_approval_rate_percent": 6.5
   },
   "runs": [
+    {
+      "run_id": "run_20261112_001934",
+      "timestamp": "2026-11-12T00:19:34.805880",
+      "trigger": "github_actions",
+      "status": "success",
+      "execution_time_seconds": 7.23,
+      "metrics": {
+        "raw_scraped": 147,
+        "seen_before": 44,
+        "unseen": 103,
+        "pre_filtered_out": 8,
+        "surviving_pre_filter": 95,
+        "ai_evaluated": 15,
+        "ai_approved": 0,
+        "ai_rejected": 15,
+        "telegram_alerts_sent": 0
+      },
+      "funnel_rates": {
+        "novelty_rate": 70.1,
+        "pre_filter_pass_rate": 92.2,
+        "ai_approval_rate": 0.0,
+        "end_to_end_conversion": 0.0
+      },
+      "by_portal": {
+        "indeed": 70,
+        "linkedin": 77
+      },
+      "by_query": {
+        "Full Stack - Remote": 20,
+        "Full Stack - Brasil": 20,
+        "AI Engineer - Remote": 20,
+        "AI Engineer - Brasil": 19,
+        "Desenvolvedor Python - Remote": 10,
+        "Desenvolvedor Python - Brasil": 20,
+        "Software Analyst - Remote": 20,
+        "Software Analyst - Brasil": 18
+      },
+      "top_filter_reasons": {
+        "Contém palavra-chave indesejada: 'hybrid'": 3,
+        "Contém palavra-chave indesejada: 'internship'": 1,
+        "júnior / estágio": 2,
+        "Contém palavra-chave indesejada: 'intern'": 1,
+        "presencial / híbrido": 1
+      },
+      "health_notes": []
+    },
     {
       "run_id": "run_20261111_135348",
       "timestamp": "2026-11-11T13:53:48.428924",
