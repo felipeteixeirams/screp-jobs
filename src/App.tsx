@@ -84,8 +84,6 @@ type ThemeMode = 'dark' | 'light' | 'win95';
 type WindowState = 'normal' | 'minimized' | 'maximized';
 
 const DEFAULT_DISQUALIFY_LIST = [
-  'presencial',
-  'on-site',
   'estágio',
   'estagio',
   'internship',

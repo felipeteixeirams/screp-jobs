@@ -1,6 +1,8 @@
 # 🤖 AI Job Hunter & Automation System
 
-Pipeline profissional e modular em **Python** projetado para rodar localmente ou de forma agendada no **GitHub Actions**. Ele automatiza a busca de vagas no **LinkedIn** e **Indeed**, elimina vagas repetidas via deduplicação com `seen_jobs.json`, descarta vagas indesejadas com pré-filtro rápido, avalia a compatibilidade usando o modelo **Gemini 2.5 Flash** (`google-genai` com resposta estruturada em JSON) e dispara notificações instantâneas no **Telegram**.
+Pipeline profissional e modular em **Python** projetado para rodar localmente ou de forma agendada no **GitHub Actions**. Ele automatiza a busca de vagas no **LinkedIn**, **Indeed** e **Nerdin**, elimina vagas repetidas via deduplicação robusta com chave composta em `seen_jobs.json`, descarta vagas indesejadas com pré-filtro rápido, avalia a compatibilidade usando o modelo **Gemini 2.5 Flash** (`google-genai` com resposta estruturada em JSON) e dispara notificações instantâneas no **Telegram** com rate limiting para evitar flood.
+
+> 📖 **Regras Canônicas do Sistema**: Consulte [`/docs/domain_rules.md`](docs/domain_rules.md) para a especificação completa e imutável de todas as regras de domínio aprovadas (senioridade, localização/Campo Grande MS, CLT/PJ, Telegram e deduplicação).
 
 ---
 
@@ -10,17 +12,17 @@ Pipeline profissional e modular em **Python** projetado para rodar localmente ou
 [GitHub Actions Cron (a cada 6h)]
              │
              ▼
-1. Raspagem (LinkedIn e Indeed via JobSpy)
+1. Raspagem Multi-portal (LinkedIn, Indeed & Nerdin)
    Termos: "Full Stack", "AI Engineer", "Desenvolvedor Python", "Software Analyst"
    Local: "Remote", "Brasil"
              │
              ▼
-2. Deduplicação O(1) via `seen_jobs.json`
-   (Ignora vagas cujo 'id' ou 'link' já foram processados)
+2. Deduplicação Composta via `seen_jobs.json`
+   (ID canônico, URL normalizada e Hash Título + Empresa)
              │
              ▼
 3. Pré-Filtro em Python (Opt-out Rápido)
-   (Descarta "Presencial", "Estágio", "Internship", "Júnior", etc.)
+   (Descarta "Estágio", "Júnior", "Trainee" e Presencial fora de Campo Grande MS)
              │
              ▼
 4. Avaliação com IA (Gemini 2.5 Flash)
@@ -28,8 +30,8 @@ Pipeline profissional e modular em **Python** projetado para rodar localmente ou
              │
              ▼
 5. Decisão de Aprovação (Score >= 75)
-   ├─ Se Aprovado: Envia alerta formatado em HTML no Telegram
-   └─ Grava ID no `seen_jobs.json` e comita de volta no GitHub Repo
+   ├─ Se Aprovado: Envia alerta em HTML no Telegram (com throttling de 1.5s)
+   └─ Grava status `telegram_notified: true` em `seen_jobs.json` e comita de volta
 ```
 
 ---

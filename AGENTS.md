@@ -6,15 +6,16 @@ Welcome, AI Agent, to the **AI Job Hunter & Automation System** repository. This
 
 ## ⚠️ Mandatory First Step: Consult Documentation Base
 **Before reading or modifying any source code files**, you **MUST** review the project documentation located in the `/docs/` directory to fully understand the system architecture, setup guides, and module specifications:
-1. **`/docs/architecture.md`**: System architecture diagram, flow of execution, and modular responsibilities.
-2. **`/docs/setup_guide.md`**: Local installation, environment variables, Telegram bot setup, and GitHub Actions Secrets guide.
-3. **`/docs/api_reference.md`**: Detailed signatures and behaviors of Python modules (`scraper.py`, `filters.py`, `ai_evaluator.py`, `telegram_bot.py`) and Express API endpoints (`server.ts`).
+1. **`/docs/domain_rules.md`**: **CRITICAL CANONICAL RULES**. User-approved domain rules (Seniority Plena/Sênior, Location/Campo Grande MS, CLT/PJ, Telegram 24/7 rate-limiting, deduplication, language criteria). **NEVER re-ask questions about rules already documented here.**
+2. **`/docs/architecture.md`**: System architecture diagram, flow of execution, and modular responsibilities.
+3. **`/docs/setup_guide.md`**: Local installation, environment variables, Telegram bot setup, and GitHub Actions Secrets guide.
+4. **`/docs/api_reference.md`**: Detailed signatures and behaviors of Python modules (`scraper.py`, `filters.py`, `ai_evaluator.py`, `telegram_bot.py`) and Express API endpoints (`server.ts`).
 
 ---
 
 ## 1. Project Overview & Scope
-- **Purpose**: Modular Python automation system for scraping remote/Brazil job listings (LinkedIn & Indeed), deduplicating via local state (`seen_jobs.json`), filtering unwanted roles in Python, evaluating candidate fit using Google Gemini 2.5 Flash (`google-genai` SDK with JSON Schema), and notifying via Telegram.
-- **Companion UI**: Full-stack React + Tailwind dashboard running on Express (`server.ts`) to manage search parameters, test evaluation prompts, preview mock/real feeds, and inspect code.
+- **Purpose**: Modular Python automation system for scraping remote/Brazil job listings (LinkedIn, Indeed & Nerdin), deduplicating via local state (`seen_jobs.json`), filtering unwanted roles in Python, evaluating candidate fit using Google Gemini 2.5 Flash (`google-genai` SDK with JSON Schema), and notifying via Telegram.
+- **Companion UI**: Full-stack React + Tailwind dashboard running on Express (`server.ts`) to manage search parameters, test evaluation prompts, preview mock/real feeds, audit history, and inspect code.
 - **CI/CD**: Scheduled cron workflow via GitHub Actions (`.github/workflows/job_scraper.yml`).
 
 ---

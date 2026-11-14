@@ -43,9 +43,10 @@ const CANDIDATE_PROFILE = `
 PERFIL DO CANDIDATO ALVO:
 - Especialidade: Desenvolvedor Full Stack e Engenheiro de IA
 - Tecnologias Principais: Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker
-- Modelo de Trabalho: Preferência 100% Remoto (PJ ou CLT)
+- Modelo de Trabalho: 100% Remoto (Brasil), Híbrido, ou Presencial restrito a Campo Grande (MS) (ou aceitando candidatos de outras regiões).
+- Regime de Contratação: PJ ou CLT aceitos indistintamente.
 - Idioma: Inglês instrumental/técnico para leitura e escrita (documentação, código e comunicação assíncrona).
-- Nível de Experiência: Pleno/Sênior/Especialista (vagas júnior ou estágio já foram filtradas)
+- Nível de Experiência: Pleno e Sênior (vagas júnior, estágio e trainee são desqualificadas).
 `;
 
 const SYSTEM_INSTRUCTION = `
@@ -55,16 +56,20 @@ Sua missão é realizar uma análise preliminar rigorosa da vaga de emprego para
 ${CANDIDATE_PROFILE}
 
 CRITÉRIOS DE AVALIAÇÃO E PONTUAÇÃO (0 a 100):
-1. MODELO DE TRABALHO (Filtro Eliminatório): A vaga DEVE ser 100% Remota. Se houver qualquer indicação de trabalho híbrido, presencial ou exigência de comparecimento a escritório, a vaga DEVE ser reprovada imediatamente (Score < 75, aprovado = False).
-2. ADERÊNCIA TÉCNICA: Sinergia forte com Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG ou Docker.
-3. VALIDAÇÃO DA EMPRESA E CULTURA: Analise informações disponíveis sobre a empresa na descrição (porte, reputação, modelo de contratação PJ/CLT e transparência). Destaque em 'pontos_atencao' eventuais bandeiras vermelhas ou ambiguidades sobre a cultura e estabilidade.
-4. FIDELIDADE ESTRITA AOS FATOS E IDIOMA (ANTI-ALUCINAÇÃO):
+1. MODELO DE TRABALHO E LOCALIZAÇÃO: 
+   - Vagas 100% Remotas ou Híbridas são aprovadas.
+   - Vagas Presenciais só são aprovadas se forem em Campo Grande (MS) ou aceitarem relocalização/outras regiões. Vagas presenciais em outras localidades devem ser reprovadas imediatamente (Score < 75, aprovado = False).
+2. SENIORIDADE: Foco exclusivo em Pleno, Sênior e Especialista/Lead. Reprovar se a vaga for para Júnior ou Estágio.
+3. REGIME: PJ e CLT aceitos com equivalência.
+4. ADERÊNCIA TÉCNICA: Sinergia forte com Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG ou Docker.
+5. VALIDAÇÃO DA EMPRESA E CULTURA: Analise informações disponíveis sobre a empresa na descrição (porte, reputação, modelo de contratação PJ/CLT e transparência). Destaque em 'pontos_atencao' eventuais bandeiras vermelhas ou ambiguidades sobre a cultura e estabilidade.
+6. FIDELIDADE ESTRITA AOS FATOS E IDIOMA (ANTI-ALUCINAÇÃO):
    - NUNCA deduza ou invente que a vaga exige "inglês fluente para daily meetings / reuniões diárias" se isso não estiver EXPLICITAMENTE escrito na descrição da vaga.
    - Se a vaga requerer inglês apenas para leitura, escrita ou documentação técnica, registre com precisão em 'pontos_fortes' ou 'pontos_atencao' como "Inglês técnico para leitura/escrita de documentação", SEM tratar como exigência de conversação falada ou reuniões.
 
 - Score >= 75: Vaga aprovada (aprovado = True).
 - Score < 75: Vaga reprovada (aprovado = False).
-- Resumo_motivo: Explicação concisa (2-3 frases) cobrindo a decisão, aderência técnica, confirmação de 100% remoto e validação da empresa.
+- Resumo_motivo: Explicação concisa (2-3 frases) cobrindo a decisão, senioridade, aderência técnica, confirmação de modelo de trabalho e validação da empresa.
 - Pontos_fortes: Tecnologias compatíveis e diferenciais positivos da empresa.
 - Pontos_atencao: Lacunas técnicas, ambiguidades contratuais ou riscos na cultura/empresa (apenas o que estiver comprovado na descrição).
 `;
@@ -131,10 +136,8 @@ function writePipelineMetrics(data: any): boolean {
   }
 }
 
-// Pre-filter keywords (Opt-out rápido)
+// Pre-filter keywords (Opt-out rápido para Pleno/Sênior e exclusão de estágio/júnior)
 const DISQUALIFY_KEYWORDS = [
-  'presencial',
-  'on-site',
   'estágio',
   'estagio',
   'internship',
@@ -148,10 +151,10 @@ const DISQUALIFY_KEYWORDS = [
 ];
 
 function checkOptOut(
-  job: { titulo: string; descricao: string },
+  job: { titulo: string; descricao: string; local?: string },
   customKeywords?: string[]
 ): { shouldDiscard: boolean; reason: string } {
-  const text = `${job.titulo} ${job.descricao}`.toLowerCase();
+  const text = `${job.titulo || ''} ${job.descricao || ''} ${job.local || ''}`.toLowerCase();
   const list = Array.isArray(customKeywords) && customKeywords.length > 0 ? customKeywords : DISQUALIFY_KEYWORDS;
   for (const kw of list) {
     const cleanKw = kw.trim().toLowerCase();
@@ -160,9 +163,22 @@ function checkOptOut(
       ? new RegExp(cleanKw, 'i')
       : new RegExp(`(?:^|[\\s,.;:!?/\\-])${cleanKw}(?=[\\s,.;:!?/\\-]|$)`, 'i');
     if (pattern.test(text)) {
-      return { shouldDiscard: true, reason: `Contém termo indesejado: '${cleanKw}'` };
+      return { shouldDiscard: true, reason: `Contém termo indesejado ou nível incompatível: '${cleanKw}'` };
     }
   }
+
+  // Regra canônica de presencial: somente Campo Grande (MS)
+  const isPresencial = /presencial|on-site|escrit[oó]rio/i.test(text);
+  const isRemoto = /remoto|remote|home office|anywhere/i.test(text);
+  const isHibrido = /h[ií]brido|hybrid/i.test(text);
+
+  if (isPresencial && !isRemoto && !isHibrido) {
+    const hasCampoGrande = /campo grande|\bms\b|m\.s\./i.test(text);
+    if (!hasCampoGrande) {
+      return { shouldDiscard: true, reason: 'Vaga presencial fora de Campo Grande (MS).' };
+    }
+  }
+
   return { shouldDiscard: false, reason: '' };
 }
 
@@ -340,14 +356,17 @@ export function evaluateJobDeepHeuristic(
   const text = `${job.titulo} ${job.descricao || ''}`.toLowerCase();
   const empresa = job.empresa || 'Empresa contratante';
 
-  const isHybridOrPresencial =
+  const isPresencial =
     text.includes('presencial') ||
     text.includes('on-site') ||
     text.includes('onsite') ||
-    text.includes('híbrido') ||
-    text.includes('hibrido') ||
     text.includes('escritório') ||
     text.includes('escritorio');
+
+  const isHibrido =
+    text.includes('híbrido') ||
+    text.includes('hibrido') ||
+    text.includes('hybrid');
 
   const isExplicitlyRemote =
     text.includes('remoto') ||
@@ -356,13 +375,17 @@ export function evaluateJobDeepHeuristic(
     text.includes('telework') ||
     text.includes('100%');
 
-  if (isHybridOrPresencial && !isExplicitlyRemote) {
+  const isCampoGrande = text.includes('campo grande') || /\bms\b/i.test(text) || text.includes('m.s.');
+  const acceptsRelocation = text.includes('relocação') || text.includes('relocacao') || text.includes('outras regiões') || text.includes('outras regioes');
+
+  // Presencial fora de Campo Grande (MS) sem flexibilidade é reprovado
+  if (isPresencial && !isExplicitlyRemote && !isHibrido && !isCampoGrande && !acceptsRelocation) {
     return {
       score: 35,
       aprovado: false,
-      resumo_motivo: `Reprovada pelo critério eliminatório: Vaga exige modelo de trabalho presencial ou híbrido na ${empresa}. O perfil requer atuação estritamente 100% remota.`,
+      resumo_motivo: `Reprovada pelo critério de localização: Vaga exige atuação presencial fora de Campo Grande (MS) na ${empresa}. O perfil aceita apenas remoto, híbrido ou presencial em Campo Grande (MS).`,
       pontos_fortes: [],
-      pontos_atencao: ['Modelo de trabalho presencial / híbrido detectado', 'Incompatível com requisito eliminatório de 100% remoto'],
+      pontos_atencao: ['Modelo de trabalho presencial fora de Campo Grande (MS)', 'Incompatível com regras canônicas de localização'],
     };
   }
 
@@ -372,7 +395,13 @@ export function evaluateJobDeepHeuristic(
 
   if (isExplicitlyRemote) {
     score += 15;
-    fortes.push('Modelo de trabalho 100% Remoto estrito');
+    fortes.push('Modelo de trabalho 100% Remoto');
+  } else if (isHibrido) {
+    score += 12;
+    fortes.push('Modelo de trabalho Híbrido aprovado');
+  } else if (isPresencial && isCampoGrande) {
+    score += 12;
+    fortes.push('Presencial em Campo Grande (MS) - local de residência');
   }
 
   if (text.includes('python')) {
