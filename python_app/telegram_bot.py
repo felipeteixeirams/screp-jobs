@@ -1,12 +1,14 @@
 """
 Módulo de Notificação via Telegram Bot API.
-Envia alertas formatados em HTML para vagas aprovadas (score >= 75).
+Envia alertas formatados em HTML para vagas aprovadas (score >= 75)
+com controle de taxa (throttling / rate-limiting) para respeitar os limites do Telegram.
 """
 
 import os
 import re
 import json
 import html
+import time
 import logging
 import urllib.request
 import urllib.error
@@ -105,8 +107,8 @@ def send_telegram_alert(
     chat_id: Optional[str] = None
 ) -> bool:
     """
-    Envia a notificação via Telegram Bot API (sendMessage com parse_mode=HTML).
-    Utiliza fallbacks padrão caso as variáveis não estejam preenchidas no CI.
+    Envia a notificação via Telegram Bot API (sendMessage com parse_mode=HTML)
+    com controle de taxa (throttling / rate-limiting) e suporte a retry em 429.
     """
     token = (
         bot_token
@@ -135,31 +137,49 @@ def send_telegram_alert(
         "disable_web_page_preview": False
     }
 
-    try:
-        if requests is not None:
-            response = requests.post(url, json=payload, timeout=15)
-            if response.status_code == 200:
-                logger.info(f"Notificação Telegram enviada com sucesso para vaga '{job.get('titulo')}'.")
-                return True
-            else:
-                logger.error(
-                    f"Erro na Telegram Bot API (HTTP {response.status_code}): {response.text}"
-                )
-                return False
-        else:
-            # Fallback nativo usando urllib padrão do Python (sem dependências externas)
-            req_data = json.dumps(payload).encode("utf-8")
-            req = urllib.request.Request(
-                url,
-                data=req_data,
-                headers={"Content-Type": "application/json"},
-                method="POST"
-            )
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                if resp.status == 200:
-                    logger.info(f"Notificação Telegram enviada via urllib para vaga '{job.get('titulo')}'.")
+    # Pausa de throttling entre mensagens para respeitar os limites da Telegram Bot API (evita flood)
+    time.sleep(1.5)
+
+    max_retries = 2
+    for attempt in range(max_retries + 1):
+        try:
+            if requests is not None:
+                response = requests.post(url, json=payload, timeout=15)
+                if response.status_code == 200:
+                    logger.info(f"Notificação Telegram enviada com sucesso para vaga '{job.get('titulo')}'.")
                     return True
+                elif response.status_code == 429:
+                    retry_after = 5
+                    try:
+                        err_json = response.json()
+                        retry_after = err_json.get("parameters", {}).get("retry_after", 5)
+                    except Exception:
+                        pass
+                    logger.warning(f"Telegram rate limit (429) atingido. Aguardando {retry_after}s para retry...")
+                    time.sleep(retry_after)
+                    continue
+                else:
+                    logger.error(
+                        f"Erro na Telegram Bot API (HTTP {response.status_code}): {response.text}"
+                    )
+                    return False
+            else:
+                req_data = json.dumps(payload).encode("utf-8")
+                req = urllib.request.Request(
+                    url,
+                    data=req_data,
+                    headers={"Content-Type": "application/json"},
+                    method="POST"
+                )
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    if resp.status == 200:
+                        logger.info(f"Notificação Telegram enviada via urllib para vaga '{job.get('titulo')}'.")
+                        return True
+                    return False
+        except Exception as ex:
+            if attempt == max_retries:
+                logger.error(f"Exceção ao conectar à Telegram Bot API após {max_retries} tentativas: {ex}", exc_info=True)
                 return False
-    except Exception as ex:
-        logger.error(f"Exceção ao conectar à Telegram Bot API: {ex}", exc_info=True)
-        return False
+            time.sleep(3)
+
+    return False
