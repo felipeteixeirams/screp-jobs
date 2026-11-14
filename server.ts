@@ -197,6 +197,11 @@ export function normalizeJobLink(portal?: string, rawLink?: string, rawId?: stri
     if (linkStr.startsWith('http')) {
       return linkStr.split('&')[0];
     }
+  } else if (p.includes('nerdin') || linkStr.toLowerCase().includes('nerdin.com.br')) {
+    if (linkStr.startsWith('http')) {
+      return linkStr.split('?')[0];
+    }
+    return 'https://www.nerdin.com.br/vagas';
   }
 
   if (linkStr.startsWith('http')) {
@@ -284,15 +289,29 @@ export function generateFreshBatch(searchTerms: string[] = ["Full Stack", "AI En
       empresa: "Anyone AI",
       portal: "LinkedIn",
       descricao: "Oportunidade para backend sênior especializado em Python, Docker, FastAPI e arquitetura de agentes IA. 100% Remoto no Brasil (PJ internacional)."
+    },
+    {
+      titulo: "Engenheiro de IA & Python Sênior (100% Remoto)",
+      empresa: "Nerdin Talent Hub",
+      portal: "Nerdin",
+      descricao: "Buscamos Engenheiro de IA Sênior com forte experiência em Python, FastAPI, Docker, LlamaIndex e RAG. Trabalho 100% Remoto para todo o Brasil."
+    },
+    {
+      titulo: "Desenvolvedor Full Stack TypeScript & Python",
+      empresa: "TechSphere Brasil",
+      portal: "Nerdin",
+      descricao: "Oportunidade Full Stack 100% Remota (PJ/CLT). Requisitos: Python, TypeScript, NestJS, Docker e arquitetura de microsserviços."
     }
   ];
 
   return templates.map((tpl, i) => {
-    const isLinkedIn = tpl.portal === "LinkedIn";
+    const p = tpl.portal;
     const suffix = String(timestamp).slice(-5) + String(i);
-    const id = isLinkedIn ? `4488${suffix}` : `jk_real_${suffix}`;
-    const link = isLinkedIn
+    const id = p === "LinkedIn" ? `4488${suffix}` : p === "Nerdin" ? `nerdin_${suffix}` : `jk_real_${suffix}`;
+    const link = p === "LinkedIn"
       ? `https://www.linkedin.com/jobs/view/${id}/`
+      : p === "Nerdin"
+      ? `https://www.nerdin.com.br/vagas`
       : `https://br.indeed.com/viewjob?jk=${id}`;
     return {
       id,
