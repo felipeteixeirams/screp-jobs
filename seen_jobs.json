@@ -4448,5 +4448,240 @@
       "Erro no processamento da IA"
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "bd01802b542741d8",
+    "link": "https://br.indeed.com/viewjob?jk=bd01802b542741d8",
+    "titulo": "Senior IT Security Engineer - Incident Response (4833)",
+    "empresa": "Keep Simple",
+    "data_processado": "2026-11-15T22:39:38.424882",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "effca1a042d6d0de",
+    "link": "https://br.indeed.com/viewjob?jk=effca1a042d6d0de",
+    "titulo": "Senior Full Stack Engineer | Experimentation - Product Analytics | NASA | Remote",
+    "empresa": "Grafana Labs",
+    "data_processado": "2026-11-15T22:39:38.877066",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "5aab4a68d978512c",
+    "link": "https://br.indeed.com/viewjob?jk=5aab4a68d978512c",
+    "titulo": "Staff Software Engineer, Fullstack (Auth Experiences)",
+    "empresa": "Affirm",
+    "data_processado": "2026-11-15T22:39:39.037519",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4491048059",
+    "link": "https://www.linkedin.com/jobs/view/4491048059/",
+    "titulo": "Desenvolvedor FullStack Java + Angular Sênior",
+    "empresa": "Jobbol",
+    "data_processado": "2026-11-15T22:39:39.227304",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4490743756",
+    "link": "https://www.linkedin.com/jobs/view/4490743756/",
+    "titulo": "Fullstackutvecklare – HR-tech i Lund",
+    "empresa": "Talentech",
+    "data_processado": "2026-11-15T22:39:39.380248",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "3624ad61ad620a48",
+    "link": "https://br.indeed.com/viewjob?jk=3624ad61ad620a48",
+    "titulo": "Desenvolvimento Full Stack Sênior (Java/React)",
+    "empresa": "GFT TECHNOLOGIES",
+    "data_processado": "2026-11-15T22:39:39.530656",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "145f18b2e62f2006",
+    "link": "https://br.indeed.com/viewjob?jk=145f18b2e62f2006",
+    "titulo": "Desenvolvedor de Software Pleno | Full Stack (React + .NET + IA)",
+    "empresa": "Tech6 Group",
+    "data_processado": "2026-11-15T22:39:39.724635",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4456453176",
+    "link": "https://www.linkedin.com/jobs/view/4456453176/",
+    "titulo": "Software Engineer (Application Software)",
+    "empresa": "SpaceX",
+    "data_processado": "2026-11-15T22:39:39.904258",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4465094113",
+    "link": "https://www.linkedin.com/jobs/view/4465094113/",
+    "titulo": "Full Stack Developer",
+    "empresa": "Leader Bank",
+    "data_processado": "2026-11-15T22:39:40.042324",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4488979525",
+    "link": "https://www.linkedin.com/jobs/view/4488979525/",
+    "titulo": "Software Engineer",
+    "empresa": "Lockheed Martin",
+    "data_processado": "2026-11-15T22:39:40.192182",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4488922800",
+    "link": "https://www.linkedin.com/jobs/view/4488922800/",
+    "titulo": "Software Engineer",
+    "empresa": "Leidos",
+    "data_processado": "2026-11-15T22:39:40.357306",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "aa3b0b705453f1f3",
+    "link": "https://br.indeed.com/viewjob?jk=aa3b0b705453f1f3",
+    "titulo": "Data Engineer - Data & AL Solution",
+    "empresa": "MD Anderson Cancer Center",
+    "data_processado": "2026-11-15T22:39:40.515364",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "2e976c156cc18bcf",
+    "link": "https://br.indeed.com/viewjob?jk=2e976c156cc18bcf",
+    "titulo": "Software Engineer — Open Source Contributions",
+    "empresa": "Greenwich Global",
+    "data_processado": "2026-11-15T22:39:40.667498",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "383409f8b6e17d66",
+    "link": "https://br.indeed.com/viewjob?jk=383409f8b6e17d66",
+    "titulo": "Senior Software Engineer (Medhub / AI Insurance SaaS)",
+    "empresa": "EvolutionIQ",
+    "data_processado": "2026-11-15T22:39:40.822966",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4454155718",
+    "link": "https://www.linkedin.com/jobs/view/4454155718/",
+    "titulo": "Software Engineer, Machine Learning Engineer (Agentic AI)",
+    "empresa": "FuriosaAI",
+    "data_processado": "2026-11-15T22:39:40.961196",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4491257365",
+    "link": "https://www.linkedin.com/jobs/view/4491257365/",
+    "titulo": "Generative AI Engineer",
+    "empresa": "Tam creative",
+    "data_processado": "2026-11-15T22:39:41.106093",
+    "score": 0,
+    "aprovado": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
   }
 ]
