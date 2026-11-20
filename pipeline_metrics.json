@@ -1,17 +1,64 @@
 {
   "summary": {
-    "total_runs": 29,
-    "last_run_timestamp": "2026-11-20T00:28:13.523424",
-    "total_raw_scraped": 3568,
-    "total_unseen_detected": 2338,
-    "total_pre_filtered_out": 195,
-    "total_ai_evaluated": 377,
+    "total_runs": 30,
+    "last_run_timestamp": "2026-11-20T15:09:13.518344",
+    "total_raw_scraped": 3718,
+    "total_unseen_detected": 2449,
+    "total_pre_filtered_out": 198,
+    "total_ai_evaluated": 392,
     "total_ai_approved": 5,
     "total_telegram_alerts": 5,
     "avg_execution_time_seconds": 7.4,
     "overall_approval_rate_percent": 1.3
   },
   "runs": [
+    {
+      "run_id": "run_20261120_150913",
+      "timestamp": "2026-11-20T15:09:13.518344",
+      "trigger": "github_actions",
+      "status": "success",
+      "execution_time_seconds": 8.62,
+      "metrics": {
+        "raw_scraped": 150,
+        "seen_before": 39,
+        "unseen": 111,
+        "pre_filtered_out": 3,
+        "surviving_pre_filter": 108,
+        "ai_evaluated": 15,
+        "ai_approved": 0,
+        "ai_rejected": 15,
+        "telegram_alerts_sent": 0
+      },
+      "funnel_rates": {
+        "novelty_rate": 74.0,
+        "pre_filter_pass_rate": 97.3,
+        "ai_approval_rate": 0.0,
+        "end_to_end_conversion": 0.0
+      },
+      "by_portal": {
+        "indeed": 68,
+        "linkedin": 73,
+        "nerdin": 40
+      },
+      "by_query": {
+        "Full Stack - Remote": 20,
+        "Full Stack - Brasil": 20,
+        "AI Engineer - Remote": 20,
+        "AI Engineer - Brasil": 20,
+        "Desenvolvedor Python - Remote": 10,
+        "Desenvolvedor Python - Brasil": 19,
+        "Software Analyst - Remote": 20,
+        "Software Analyst - Brasil": 12
+      },
+      "top_filter_reasons": {
+        "Contém palavra-chave indesejada ou nível incompatível: 'internship'": 1,
+        "júnior / estágio": 1,
+        "presencial / híbrido": 1
+      },
+      "health_notes": [
+        "Portal Nerdin raspado com sucesso (40 vagas)."
+      ]
+    },
     {
       "run_id": "run_20261120_002813",
       "timestamp": "2026-11-20T00:28:13.523424",
