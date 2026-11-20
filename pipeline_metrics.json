@@ -1,17 +1,63 @@
 {
   "summary": {
-    "total_runs": 30,
-    "last_run_timestamp": "2026-11-20T15:09:13.518344",
-    "total_raw_scraped": 3718,
-    "total_unseen_detected": 2449,
-    "total_pre_filtered_out": 198,
-    "total_ai_evaluated": 392,
+    "total_runs": 31,
+    "last_run_timestamp": "2026-11-20T23:50:56.844931",
+    "total_raw_scraped": 3845,
+    "total_unseen_detected": 2544,
+    "total_pre_filtered_out": 200,
+    "total_ai_evaluated": 407,
     "total_ai_approved": 5,
     "total_telegram_alerts": 5,
     "avg_execution_time_seconds": 7.4,
-    "overall_approval_rate_percent": 1.3
+    "overall_approval_rate_percent": 1.2
   },
   "runs": [
+    {
+      "run_id": "run_20261120_235056",
+      "timestamp": "2026-11-20T23:50:56.844931",
+      "trigger": "github_actions",
+      "status": "success",
+      "execution_time_seconds": 6.89,
+      "metrics": {
+        "raw_scraped": 127,
+        "seen_before": 32,
+        "unseen": 95,
+        "pre_filtered_out": 2,
+        "surviving_pre_filter": 93,
+        "ai_evaluated": 15,
+        "ai_approved": 0,
+        "ai_rejected": 15,
+        "telegram_alerts_sent": 0
+      },
+      "funnel_rates": {
+        "novelty_rate": 74.8,
+        "pre_filter_pass_rate": 97.9,
+        "ai_approval_rate": 0.0,
+        "end_to_end_conversion": 0.0
+      },
+      "by_portal": {
+        "indeed": 68,
+        "linkedin": 50,
+        "nerdin": 40
+      },
+      "by_query": {
+        "Full Stack - Remote": 20,
+        "Full Stack - Brasil": 10,
+        "AI Engineer - Remote": 20,
+        "AI Engineer - Brasil": 10,
+        "Desenvolvedor Python - Remote": 10,
+        "Desenvolvedor Python - Brasil": 19,
+        "Software Analyst - Remote": 10,
+        "Software Analyst - Brasil": 19
+      },
+      "top_filter_reasons": {
+        "presencial / híbrido": 1,
+        "júnior / estágio": 1
+      },
+      "health_notes": [
+        "Portal Nerdin raspado com sucesso (40 vagas)."
+      ]
+    },
     {
       "run_id": "run_20261120_150913",
       "timestamp": "2026-11-20T15:09:13.518344",
