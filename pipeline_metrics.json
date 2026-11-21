@@ -1,17 +1,62 @@
 {
   "summary": {
-    "total_runs": 31,
-    "last_run_timestamp": "2026-11-20T23:50:56.844931",
-    "total_raw_scraped": 3845,
-    "total_unseen_detected": 2544,
-    "total_pre_filtered_out": 200,
-    "total_ai_evaluated": 407,
+    "total_runs": 32,
+    "last_run_timestamp": "2026-11-21T06:28:36.970509",
+    "total_raw_scraped": 3973,
+    "total_unseen_detected": 2638,
+    "total_pre_filtered_out": 203,
+    "total_ai_evaluated": 422,
     "total_ai_approved": 5,
     "total_telegram_alerts": 5,
     "avg_execution_time_seconds": 7.4,
     "overall_approval_rate_percent": 1.2
   },
   "runs": [
+    {
+      "run_id": "run_20261121_062836",
+      "timestamp": "2026-11-21T06:28:36.970509",
+      "trigger": "github_actions",
+      "status": "success",
+      "execution_time_seconds": 7.12,
+      "metrics": {
+        "raw_scraped": 128,
+        "seen_before": 34,
+        "unseen": 94,
+        "pre_filtered_out": 3,
+        "surviving_pre_filter": 91,
+        "ai_evaluated": 15,
+        "ai_approved": 0,
+        "ai_rejected": 15,
+        "telegram_alerts_sent": 0
+      },
+      "funnel_rates": {
+        "novelty_rate": 73.4,
+        "pre_filter_pass_rate": 96.8,
+        "ai_approval_rate": 0.0,
+        "end_to_end_conversion": 0.0
+      },
+      "by_portal": {
+        "indeed": 67,
+        "linkedin": 52,
+        "nerdin": 40
+      },
+      "by_query": {
+        "Full Stack - Remote": 20,
+        "Full Stack - Brasil": 20,
+        "AI Engineer - Remote": 20,
+        "AI Engineer - Brasil": 10,
+        "Desenvolvedor Python - Remote": 10,
+        "Desenvolvedor Python - Brasil": 9,
+        "Software Analyst - Remote": 20,
+        "Software Analyst - Brasil": 10
+      },
+      "top_filter_reasons": {
+        "júnior / estágio": 3
+      },
+      "health_notes": [
+        "Portal Nerdin raspado com sucesso (40 vagas)."
+      ]
+    },
     {
       "run_id": "run_20261120_235056",
       "timestamp": "2026-11-20T23:50:56.844931",
