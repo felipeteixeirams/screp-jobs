@@ -1,6 +1,6 @@
 # 🤖 AI Job Hunter & Automation System
 
-Pipeline profissional e modular em **Python** projetado para rodar localmente ou de forma agendada no **GitHub Actions**. Ele automatiza a busca de vagas no **LinkedIn**, **Indeed** e **Nerdin**, elimina vagas repetidas via deduplicação robusta com chave composta em `seen_jobs.json`, descarta vagas indesejadas com pré-filtro rápido, avalia a compatibilidade usando o modelo **Gemini 2.5 Flash** (`google-genai` com resposta estruturada em JSON) e dispara notificações instantâneas no **Telegram** com rate limiting para evitar flood.
+Pipeline profissional e modular em **Python** projetado para rodar localmente ou de forma agendada no **GitHub Actions**. Ele automatiza a busca de vagas no **LinkedIn**, **Indeed** e **Nerdin**, elimina vagas repetidas via deduplicação robusta com chave composta em `seen_jobs.json`, descarta vagas indesejadas com pré-filtro rápido, avalia a compatibilidade usando o modelo **Gemini 3.1 Flash Lite** (`google-genai` com resposta estruturada em JSON) e dispara notificações instantâneas no **Telegram** com rate limiting para evitar flood.
 
 > 📖 **Regras Canônicas do Sistema**: Consulte [`/docs/domain_rules.md`](docs/domain_rules.md) para a especificação completa e imutável de todas as regras de domínio aprovadas (senioridade, localização/Campo Grande MS, CLT/PJ, Telegram e deduplicação).
 
@@ -25,7 +25,7 @@ Pipeline profissional e modular em **Python** projetado para rodar localmente ou
    (Descarta "Estágio", "Júnior", "Trainee" e Presencial fora de Campo Grande MS)
              │
              ▼
-4. Avaliação com IA (Gemini 2.5 Flash)
+4. Avaliação com IA (Gemini 3.1 Flash Lite)
    (Compara com perfil Full Stack + AI Engineer e retorna JSON Schema)
              │
              ▼
@@ -110,7 +110,7 @@ python python_app/main.py --max-eval 15
 ├── python_app/
 │   ├── scraper.py            # Coleta no LinkedIn e Indeed (JobSpy)
 │   ├── filters.py            # Pré-filtro de descarte rápido
-│   ├── ai_evaluator.py       # Integração com Gemini 2.5 Flash & JSON Schema
+│   ├── ai_evaluator.py       # Integração com Gemini 3.1 Flash Lite & JSON Schema
 │   ├── telegram_bot.py       # Formatação HTML e envio Telegram
 │   └── main.py               # Orquestrador do pipeline
 ├── seen_jobs.json            # Histórico persistido de vagas processadas

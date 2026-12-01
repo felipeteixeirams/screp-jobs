@@ -171,7 +171,7 @@ def write_github_step_summary(run_record: Dict[str, Any], approved_items: List[D
 | 🌐 **1. Vagas Brutas Raspadas** | **{m.get('raw_scraped', 0)}** | 100.0% | Coleta multicanal (LinkedIn & Indeed) |
 | 🆕 **2. Vagas Inéditas (Deduplicadas)** | **{m.get('unseen', 0)}** | {fr.get('novelty_rate', 0):.1f}% | {m.get('seen_before', 0)} já estavam em `seen_jobs.json` |
 | ⚡ **3. Sobreviventes ao Pré-Filtro** | **{m.get('surviving_pre_filter', 0)}** | {fr.get('pre_filter_pass_rate', 0):.1f}% | {m.get('pre_filtered_out', 0)} descartadas por critérios rápidos |
-| 🤖 **4. Avaliadas com IA (Gemini 2.5)** | **{m.get('ai_evaluated', 0)}** | - | Avaliação profunda com JSON Schema |
+| 🤖 **4. Avaliadas com IA (Gemini 3.1 Flash Lite)** | **{m.get('ai_evaluated', 0)}** | - | Avaliação profunda com JSON Schema |
 | 🏆 **5. Aprovadas na IA (Score ≥ 75)** | **{m.get('ai_approved', 0)}** | {fr.get('ai_approval_rate', 0):.1f}% | 100% Remoto estrito + Stack Full Stack/IA |
 | 📲 **6. Notificações no Telegram** | **{m.get('telegram_alerts_sent', 0)}** | 100.0% | Alertas entregues em `@minhasvagastechbot` |
 
@@ -361,7 +361,8 @@ def run_pipeline(dry_run: bool = False, max_jobs_to_eval: int = 15) -> Dict[str,
     approved_items_list: List[Dict[str, Any]] = []
 
     # 5. Avaliação com Gemini API e Notificação Telegram
-    logger.info(f"Etapa 4 & 5: Avaliando {len(jobs_to_evaluate)} vagas com Gemini 2.5 Flash...")
+    active_model_label = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+    logger.info(f"Etapa 4 & 5: Avaliando {len(jobs_to_evaluate)} vagas com {active_model_label}...")
 
     for idx, job in enumerate(jobs_to_evaluate, start=1):
         logger.info(f"[{idx}/{len(jobs_to_evaluate)}] Avaliando: '{job.get('titulo')}' na empresa '{job.get('empresa')}'...")
@@ -381,6 +382,7 @@ def run_pipeline(dry_run: bool = False, max_jobs_to_eval: int = 15) -> Dict[str,
         is_approved = evaluation.get("aprovado", False)
         score = evaluation.get("score", 0)
 
+        was_notified = False
         if is_approved:
             approved_count += 1
             approved_items_list.append({
@@ -395,6 +397,7 @@ def run_pipeline(dry_run: bool = False, max_jobs_to_eval: int = 15) -> Dict[str,
                 sent = send_telegram_alert(job, evaluation)
                 if sent:
                     notifications_sent += 1
+                    was_notified = True
             else:
                 logger.info("[Dry Run] Notificação Telegram não disparada fisicamente.")
                 notifications_sent += 1
@@ -410,10 +413,11 @@ def run_pipeline(dry_run: bool = False, max_jobs_to_eval: int = 15) -> Dict[str,
             "data_processado": datetime.now().isoformat(),
             "score": score,
             "aprovado": is_approved,
+            "telegram_notified": was_notified,
             "resumo_motivo": evaluation.get("resumo_motivo", ""),
             "pontos_fortes": evaluation.get("pontos_fortes", []),
             "pontos_atencao": evaluation.get("pontos_atencao", []),
-            "status": "Aprovada e notificada" if is_approved else "Reprovada na IA"
+            "status": "Aprovada e notificada" if was_notified else ("Aprovada (sem envio Telegram)" if is_approved else "Reprovada na IA")
         }
         seen_jobs.append(seen_entry)
         if job.get("id"):

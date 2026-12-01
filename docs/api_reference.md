@@ -19,8 +19,8 @@ Este documento lista as funções, classes e endpoints disponíveis tanto no bac
   - Retorna `(should_discard, reason)`.
 
 ### `python_app/ai_evaluator.py`
-- **`evaluate_job_with_gemini(job: Dict[str, Any], api_key=None, model_name="gemini-2.5-flash") -> Dict[str, Any]`**
-  - Conecta com a Gemini API usando o modelo `gemini-2.5-flash`.
+- **`evaluate_job_with_gemini(job: Dict[str, Any], api_key=None, model_name="gemini-3.1-flash-lite") -> Dict[str, Any]`**
+  - Conecta com a Gemini API usando o modelo `gemini-3.1-flash-lite`.
   - Retorna o dicionário validado pelo schema Pydantic `JobEvaluation` (`score`, `aprovado`, `resumo_motivo`, `pontos_fortes`, `pontos_atencao`).
 
 ### `python_app/telegram_bot.py`
@@ -40,7 +40,7 @@ O servidor Express integrado fornece rotas para teste e gerenciamento visual no 
 - **`POST /api/seen_jobs`**
   - Permite limpar o histórico (`{ action: "clear" }`) ou substituir a lista de vagas vistas.
 - **`POST /api/evaluate_job`**
-  - Avalia uma vaga avulsa enviada pelo sandbox da interface utilizando o Gemini 2.5 Flash.
+  - Avalia uma vaga avulsa enviada pelo sandbox da interface utilizando o Gemini 3.1 Flash Lite.
   - Parâmetros aceitos no body: `job`, `disqualifyKeywords` (lista opcional), `minScore` (padrão: 75), `candidateProfile` (perfil técnico opcional).
 - **`POST /api/simulate_pipeline`**
   - Executa uma rodada simulada completa do pipeline (Scraping, Deduplicação, Pré-filtro, IA e Telegram) retornando logs detalhados e estatísticas.
@@ -48,7 +48,7 @@ O servidor Express integrado fornece rotas para teste e gerenciamento visual no 
     - `disqualifyKeywords`: array de palavras indesejadas para descarte rápido (ex: `['presencial', 'híbrido', 'estágio', 'júnior']`).
     - `minScore`: nota de corte mínima de 0 a 100 para aprovação e disparo de notificação no Telegram (padrão: 75).
     - `searchTerms`: array de cargos para raspagem (ex: `['Full Stack', 'AI Engineer', 'Python']`).
-    - `candidateProfile`: string detalhando a stack do candidato para avaliação pelo Gemini 2.5 Flash.
+    - `candidateProfile`: string detalhando a stack do candidato para avaliação pelo Gemini 3.1 Flash Lite.
     - `maxJobsToEval`: número máximo de vagas avaliadas na rodada.
     - `telegramBotToken` e `telegramChatId`: credenciais de destino do alerta.
 - **`POST /api/test_telegram`**

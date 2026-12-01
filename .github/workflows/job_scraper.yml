@@ -19,9 +19,14 @@ on:
 permissions:
   contents: write  # Permite gravar de volta o seen_jobs.json no repositório
 
+concurrency:
+  group: job-scraper-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   scrape-and-notify:
     name: Scrape Jobs, Evaluate with Gemini & Notify Telegram
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: automation_nova
     timeout-minutes: 25

@@ -1,6 +1,6 @@
 """
 Módulo de Avaliação de Vagas com Gemini API (google-genai SDK).
-Utiliza o modelo gemini-2.5-flash com resposta estruturada em JSON Schema.
+Utiliza o modelo gemini-3.1-flash-lite com resposta estruturada em JSON Schema.
 """
 
 import os
@@ -83,7 +83,7 @@ def evaluate_job_with_gemini(
 ) -> Dict[str, Any]:
     """
     Envia a descrição da vaga para o modelo Gemini via SDK google-genai.
-    Suporta gemini-2.5-flash (padrão com cota gratuita generosa) ou outros modelos.
+    Usa gemini-3.1-flash-lite por padrão para máxima economia de cota gratuita.
     Retorna o dicionário com a avaliação validada pelo schema:
     {
       "score": int,
@@ -93,7 +93,12 @@ def evaluate_job_with_gemini(
       "pontos_atencao": list[str]
     }
     """
-    selected_model = model_name or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    raw_model = (model_name or os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")).strip()
+    if raw_model in ("gemini-2.5-flash", "gemini-2.5-pro", "gemini-flash-latest", "gemini-1.5-flash", "gemini-2.0-flash"):
+        selected_model = "gemini-3.1-flash-lite"
+    else:
+        selected_model = raw_model or "gemini-3.1-flash-lite"
+
     gemini_key = (
         api_key
         or os.getenv("GEMINI_API_KEY")
@@ -147,8 +152,7 @@ DESCRIÇÃO DA VAGA:
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_INSTRUCTION,
                 response_mime_type="application/json",
-                response_schema=JobEvaluation,
-                temperature=0.2
+                response_schema=JobEvaluation
             )
         )
 

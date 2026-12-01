@@ -473,7 +473,10 @@ export async function evaluateJobUnified(
   const client = getGeminiClient();
   if (client) {
     try {
-      const targetModel = modelName || process.env.GEMINI_MODEL || 'gemini-flash-latest';
+      const rawModel = (modelName || process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite').trim();
+      const targetModel = ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-flash-latest', 'gemini-1.5-flash', 'gemini-2.0-flash'].includes(rawModel)
+        ? 'gemini-3.1-flash-lite'
+        : rawModel;
       const userPrompt = `
 Analise a seguinte vaga:
 TÍTULO: ${job.titulo}
@@ -549,7 +552,7 @@ app.get('/api/status', (req, res) => {
   res.json({
     success: true,
     geminiKeyActive: Boolean(key),
-    model: process.env.GEMINI_MODEL || 'gemini-flash-latest',
+    model: process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite',
     telegramBot: '@minhasvagastechbot',
     telegramChatId: '939664615',
     seenJobsCount: seenJobs.length,

@@ -159,9 +159,11 @@ export default function App() {
   const [selectedAiModel, setSelectedAiModel] = useState<string>(() => {
     try {
       const saved = localStorage.getItem('ai_job_model');
-      if (saved) return saved;
+      if (saved && !saved.startsWith('gemini-2.5') && !saved.startsWith('gemini-1.5') && !saved.startsWith('gemini-2.0')) {
+        return saved;
+      }
     } catch {}
-    return 'gemini-2.5-flash';
+    return 'gemini-3.1-flash-lite';
   });
   const [filtersSavedToast, setFiltersSavedToast] = useState<boolean>(false);
 
@@ -688,7 +690,7 @@ Requisitos:
     history: 'Vagas & Histórico',
     metrics: 'Auditoria & Funil',
     filters: 'Filtros & Parâmetros',
-    sandbox: 'Sandbox Gemini 2.5 Flash',
+    sandbox: 'Sandbox Gemini 3.1 Flash Lite',
     telegram: 'Telegram Bot (@minhasvagastechbot)',
     code: 'Código Python & CI/CD'
   };
@@ -811,7 +813,7 @@ Requisitos:
             }}
           >
             <div className="text-2xl mb-1">🤖</div>
-            <span className="leading-tight">Gemini 2.5</span>
+            <span className="leading-tight">Gemini 3.1</span>
           </div>
 
           <div
@@ -1563,7 +1565,7 @@ Requisitos:
               {isSimulating && (
                 <div className="p-2 bg-[#c0c0c0] border-b border-[#808080]">
                   <div className="text-[11px] font-bold text-black mb-1 flex items-center justify-between">
-                    <span>Varrendo LinkedIn &amp; Indeed... Analisando com Gemini 2.5 Flash</span>
+                    <span>Varrendo LinkedIn, Indeed &amp; Nerdin... Analisando com Gemini 3.1 Flash Lite</span>
                     <span className="font-mono">Processando</span>
                   </div>
                   <div className="win95-sunken h-5 p-0.5 flex gap-1 bg-white overflow-hidden">
@@ -1761,7 +1763,7 @@ Requisitos:
                         <Cpu className="w-3.5 h-3.5 text-blue-400" />
                         <span className="font-bold text-white">IA Engine:</span>
                         <span className="text-blue-300 font-mono">
-                          {systemStatus?.geminiKeyActive ? 'Gemini 2.5 Flash (Online)' : 'Avaliador Heurístico Avançado'}
+                          {systemStatus?.geminiKeyActive ? 'Gemini 3.1 Flash Lite (Online)' : 'Avaliador Heurístico Avançado'}
                         </span>
                       </div>
                       <span className="text-slate-600 hidden sm:inline" aria-hidden="true">|</span>
@@ -2034,7 +2036,7 @@ Requisitos:
                             Vagas da Última Execução
                           </h3>
                           <p className={`text-xs ${isWin95 ? 'text-slate-600' : 'text-slate-400'}`}>
-                            Resultado da análise estruturada do Gemini 2.5 Flash
+                            Resultado da análise estruturada do Gemini 3.1 Flash Lite
                           </p>
                         </div>
 
@@ -2780,7 +2782,7 @@ Requisitos:
                               <div className="flex items-center justify-between text-xs font-semibold">
                                 <div className="flex items-center gap-2">
                                   <span className="w-5 h-5 rounded-full bg-purple-600/30 text-purple-400 border border-purple-500/50 flex items-center justify-center font-mono text-[10px]">4</span>
-                                  <span>4. Avaliação com Gemini 2.5 Flash (Cota Controlada de IA)</span>
+                                  <span>4. Avaliação com Gemini 3.1 Flash Lite (Cota Controlada de IA)</span>
                                 </div>
                                 <div className="flex items-center gap-2 font-mono">
                                   <span className="font-bold text-white">{m.ai_evaluated} vagas submetidas</span>
@@ -3107,7 +3109,7 @@ Requisitos:
                             <span>Pilar 3: Validação de Empresa</span>
                           </div>
                           <p className="text-xs text-slate-300">
-                            Avaliação preliminar estrita de 100% remoto, clareza do modelo de negócio da empresa, estabilidade, regime PJ/CLT e transparência salarial com Gemini 2.5 Flash.
+                            Avaliação preliminar estrita de 100% remoto, clareza do modelo de negócio da empresa, estabilidade, regime PJ/CLT e transparência salarial com Gemini 3.1 Flash Lite.
                           </p>
                           <span className="inline-block text-[10px] font-bold text-emerald-400 font-mono">Status: Concluído na v2.0</span>
                         </div>
@@ -3354,7 +3356,7 @@ Requisitos:
                     <div className="space-y-2 pt-4 border-t border-slate-300 dark:border-slate-800">
                       <div className="flex items-center justify-between">
                         <label className="text-xs font-bold uppercase tracking-wider">
-                          4. Perfil Alvo Avaliado pelo Gemini 2.5 Flash
+                          4. Perfil Alvo Avaliado pelo Gemini 3.1 Flash Lite
                         </label>
                         <button
                           onClick={() => setCandidateProfile(DEFAULT_CANDIDATE_PROFILE)}
@@ -3395,11 +3397,11 @@ Requisitos:
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
                         <div
                           onClick={() => {
-                            setSelectedAiModel('gemini-2.5-flash');
+                            setSelectedAiModel('gemini-3.1-flash-lite');
                             playWin95Audio('click');
                           }}
                           className={`p-3 rounded-lg border-2 cursor-pointer transition-all ${
-                            selectedAiModel === 'gemini-2.5-flash'
+                            selectedAiModel === 'gemini-3.1-flash-lite'
                               ? isWin95
                                 ? 'win95-box-sunken bg-white text-black'
                                 : 'border-blue-500 bg-blue-950/40 text-white'
@@ -3409,24 +3411,24 @@ Requisitos:
                           }`}
                         >
                           <div className="flex items-center justify-between mb-1">
-                            <span className="font-bold text-xs">Gemini 2.5 Flash</span>
+                            <span className="font-bold text-xs">Gemini 3.1 Flash Lite</span>
                             <span className="text-[10px] font-mono font-bold text-emerald-400">Recomendado</span>
                           </div>
                           <p className="text-[11px] leading-relaxed opacity-80 mb-2">
-                            Raciocínio semântico profundo, validação rígida de requisitos e JSON Schema perfeito.
+                            Alta eficiência e menor consumo de cota gratuita com validação estrita via JSON Schema.
                           </p>
                           <div className="text-[10px] font-mono text-blue-400 font-bold">
-                            Free: 1.500 req/dia · 15 RPM
+                            Free Tier · Economia Máxima
                           </div>
                         </div>
 
                         <div
                           onClick={() => {
-                            setSelectedAiModel('gemini-2.5-pro');
+                            setSelectedAiModel('gemini-4-hydrogen');
                             playWin95Audio('click');
                           }}
                           className={`p-3 rounded-lg border-2 cursor-pointer transition-all ${
-                            selectedAiModel === 'gemini-2.5-pro'
+                            selectedAiModel === 'gemini-4-hydrogen'
                               ? isWin95
                                 ? 'win95-box-sunken bg-white text-black'
                                 : 'border-blue-500 bg-blue-950/40 text-white'
@@ -3436,11 +3438,11 @@ Requisitos:
                           }`}
                         >
                           <div className="flex items-center justify-between mb-1">
-                            <span className="font-bold text-xs">Gemini 2.5 Pro</span>
-                            <span className="text-[10px] font-mono font-bold text-purple-400">Raciocínio Profundo</span>
+                            <span className="font-bold text-xs">Gemini 4 Hydrogen</span>
+                            <span className="text-[10px] font-mono font-bold text-purple-400">Raciocínio Padrão</span>
                           </div>
                           <p className="text-[11px] leading-relaxed opacity-80 mb-2">
-                            Máxima capacidade analítica para comparar nuances complexas de arquitetura e requisitos.
+                            Geração mais recente para análise semântica profunda e aderência arquitetural.
                           </p>
                           <div className="text-[10px] font-mono text-purple-400 font-bold">
                             Free Tier no AI Studio
@@ -3522,7 +3524,7 @@ Requisitos:
                           Testar Avaliação Avulsa de Vaga
                         </h2>
                         <p className={`text-xs mt-0.5 ${isWin95 ? 'text-slate-600' : 'text-slate-400'}`}>
-                          Submeta qualquer vaga real para verificar a nota e justificativa com o Gemini 2.5 Flash.
+                          Submeta qualquer vaga real para verificar a nota e justificativa com o Gemini 3.1 Flash Lite.
                         </p>
                       </div>
                       <div className="flex items-center gap-2">
@@ -3539,8 +3541,8 @@ Requisitos:
                               : 'bg-blue-950/90 text-blue-300 border-2 border-blue-700'
                           }`}
                         >
-                          <option value="gemini-2.5-flash">gemini-2.5-flash (Padrão · 1.500 req/dia Free)</option>
-                          <option value="gemini-2.5-pro">gemini-2.5-pro (Raciocínio Profundo · Free Tier)</option>
+                          <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Padrão · Economia de Cota)</option>
+                          <option value="gemini-4-hydrogen">gemini-4-hydrogen (Raciocínio Padrão · Free Tier)</option>
                         </select>
                       </div>
                     </div>
@@ -3689,7 +3691,7 @@ Modelo: 100% Remoto no Brasil (contratação PJ / CLT).`,
                       {evaluatingSandbox ? (
                         <>
                           <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                          <span>Consultando Gemini 2.5 Flash...</span>
+                          <span>Consultando Gemini 3.1 Flash Lite...</span>
                         </>
                       ) : (
                         <>
@@ -4296,7 +4298,7 @@ Modelo: 100% Remoto no Brasil (contratação PJ / CLT).`,
                 <div>
                   <h4 className="font-bold text-sm">Microsoft Windows 95</h4>
                   <div className="text-[11px] text-slate-700 mt-0.5">
-                    AI Job Hunter Pro Edition (Build 950 - Gemini 2.5 Flash)
+                    AI Job Hunter Pro Edition (Build 950 - Gemini 3.1 Flash Lite)
                   </div>
                   <div className="text-[11px] text-slate-600 mt-1">
                     Copyright © 1995-2026 AI Automation Corporation
@@ -4308,7 +4310,7 @@ Modelo: 100% Remoto no Brasil (contratação PJ / CLT).`,
                 <div><b>Candidato:</b> Felipe Teixeira</div>
                 <div><b>Telegram:</b> @minhasvagastechbot</div>
                 <div><b>Chat ID:</b> {telegramChatId}</div>
-                <div><b>Model:</b> Google Gemini 2.5 Flash API</div>
+                <div><b>Model:</b> Google Gemini 3.1 Flash Lite API</div>
                 <div><b>Memória Convencional:</b> 640 KB Livre</div>
               </div>
 

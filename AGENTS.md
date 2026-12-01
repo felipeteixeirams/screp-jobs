@@ -14,7 +14,7 @@ Welcome, AI Agent, to the **AI Job Hunter & Automation System** repository. This
 ---
 
 ## 1. Project Overview & Scope
-- **Purpose**: Modular Python automation system for scraping remote/Brazil job listings (LinkedIn, Indeed & Nerdin), deduplicating via local state (`seen_jobs.json`), filtering unwanted roles in Python, evaluating candidate fit using Google Gemini 2.5 Flash (`google-genai` SDK with JSON Schema), and notifying via Telegram.
+- **Purpose**: Modular Python automation system for scraping remote/Brazil job listings (LinkedIn, Indeed & Nerdin), deduplicating via local state (`seen_jobs.json`), filtering unwanted roles in Python, evaluating candidate fit using Google Gemini 3.1 Flash Lite (`google-genai` SDK with JSON Schema), and notifying via Telegram.
 - **Companion UI**: Full-stack React + Tailwind dashboard running on Express (`server.ts`) to manage search parameters, test evaluation prompts, preview mock/real feeds, audit history, and inspect code.
 - **CI/CD**: Scheduled cron workflow via GitHub Actions (`.github/workflows/job_scraper.yml`).
 
@@ -33,7 +33,7 @@ Welcome, AI Agent, to the **AI Job Hunter & Automation System** repository. This
 ├── python_app/
 │   ├── scraper.py             # LinkedIn & Indeed scraping engine (JobSpy)
 │   ├── filters.py             # Fast Python opt-out pre-filter
-│   ├── ai_evaluator.py        # Gemini 2.5 Flash structured JSON evaluation
+│   ├── ai_evaluator.py        # Gemini 3.1 Flash Lite structured JSON evaluation
 │   ├── telegram_bot.py        # Telegram Bot API HTML notifications
 │   └── main.py                # Main orchestrator pipeline
 ├── src/
@@ -53,7 +53,7 @@ Welcome, AI Agent, to the **AI Job Hunter & Automation System** repository. This
 
 1. **Gemini API SDK Standards (`@google/genai` & `google-genai`)**:
    - Always use the modern `@google/genai` TypeScript SDK on the server (`server.ts`) and `google-genai` in Python (`python_app/ai_evaluator.py`).
-   - Use `gemini-2.5-flash` for structured evaluation tasks with `responseSchema`.
+   - Use `gemini-3.1-flash-lite` (or `gemini-4-hydrogen`) for structured evaluation tasks with `responseSchema`.
    - Never expose API keys to the browser.
 
 2. **Python Modular Architecture**:

@@ -42,7 +42,7 @@ O sistema é dividido em módulos independentes e coesos, garantindo manutenibil
                             ▼
                     ┌───────────────────────────┐
                     │ Avaliação AI (ai_evaluater│
-                    │ - Gemini 2.5 Flash        │
+                    │ - Gemini 3.1 Flash Lite   │
                     │ - JSON Schema estrito     │
                     └───────┬───────────────────┘
                             │ Score >= 75 (aprovado = True)
@@ -80,7 +80,7 @@ O sistema é dividido em módulos independentes e coesos, garantindo manutenibil
 - **Parametrização**: A lista de termos pode ser customizada dinamicamente na aba "Parâmetros & Filtros" do dashboard web ou passada via parâmetro de função em Python (`disqualify_keywords`).
 
 ### D. Módulo de Avaliação com Gemini API (`python_app/ai_evaluator.py`)
-- **Modelo Utilizado**: `gemini-2.5-flash` via SDK moderna `@google/genai` (`google-genai` em Python).
+- **Modelo Utilizado**: `gemini-3.1-flash-lite` via SDK moderna `@google/genai` (`google-genai` em Python).
 - **Perfil Alvo Padrão**: Desenvolvedor Full Stack & Engenheiro de IA (Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker, 100% Remoto), editável pela UI.
 - **Score de Corte Configurável**: Padrão $\ge 75$, ajustável de 50 a 95 no painel web para definir a régua de aprovação no Telegram.
 - **Structured Output**: Utiliza `responseSchema` com schema Pydantic garantindo tipagem estrita para `score` (0 a 100), `aprovado` (boolean), `resumo_motivo`, `pontos_fortes` e `pontos_atencao`.
