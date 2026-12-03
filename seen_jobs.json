@@ -2261,5 +2261,338 @@
       "Impossível validar modelo de trabalho e localização"
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "af368a767f0ff22e",
+    "link": "https://br.indeed.com/viewjob?jk=af368a767f0ff22e",
+    "titulo": "Associate, AI Engineer - Internal Technology",
+    "empresa": "Metis Strategy",
+    "data_processado": "2026-12-03T06:44:14.679744",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "4495457453",
+    "link": "https://www.linkedin.com/jobs/view/4495457453/",
+    "titulo": "Junior Python Developer",
+    "empresa": "HeartCentrix Solutions",
+    "data_processado": "2026-12-03T06:44:14.713304",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "nerdin_9452538",
+    "link": "https://www.nerdin.com.br/vagas-area-dados.php",
+    "titulo": "Cientista de Dados JúniorNova",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-03T06:44:14.741778",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "8c28494ab6aad200",
+    "link": "https://br.indeed.com/viewjob?jk=8c28494ab6aad200",
+    "titulo": "Full Stack Developer",
+    "empresa": "teleion",
+    "data_processado": "2026-12-03T06:44:16.847912",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é reprovada principalmente por exigir elegibilidade para trabalhar nos Estados Unidos sem necessidade de patrocínio, o que exclui candidatos brasileiros que não possuam visto americano, além de não alinhar com o stack técnico de IA/Backend (Node.js/NestJS/LlamaIndex) solicitado no perfil.",
+    "pontos_fortes": [
+      "Empresa com boas avaliações (Washington's 100 Best Place to Work)",
+      "Senioridade compatível (5 anos de experiência solicitados)",
+      "Foco em desenvolvimento Full Stack"
+    ],
+    "pontos_atencao": [
+      "Exige elegibilidade de trabalho nos EUA (imeditamente reprovatório para candidatos baseados no Brasil sem visto)",
+      "Stack focado em CMS (Optimizely/Sitecore) e marketing digital, divergindo significativamente das tecnologias de IA e backend moderno (NestJS/LlamaIndex) desejadas",
+      "Ausência de menção a tecnologias de backend modernas como Node.js ou Python, focando estritamente em CMS e front-end tradicional"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "71ed10e4b7bba599",
+    "link": "https://br.indeed.com/viewjob?jk=71ed10e4b7bba599",
+    "titulo": "Full Stack Developer",
+    "empresa": "Mercola",
+    "data_processado": "2026-12-03T06:44:22.204794",
+    "score": 85,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga é 100% remota e alinhada ao nível Sênior/Pleno, com forte foco em autonomia e infraestrutura. Embora não cite tecnologias específicas como C# ou NestJS, a stack exigida (JavaScript, Docker, CI/CD, Nuvem) é tecnicamente compatível com o perfil solicitado.",
+    "pontos_fortes": [
+      "Modelo 100% remoto",
+      "Foco em ownership e cultura de engenharia moderna",
+      "Ambiente 'AI-first' com uso de ferramentas de automação",
+      "Stack técnica robusta (Docker, CI/CD, infraestrutura em nuvem)"
+    ],
+    "pontos_atencao": [
+      "A descrição não especifica o uso de C#, Python ou NestJS, focando genericamente em JavaScript/Node.js.",
+      "Não há menção explícita ao nível de proficiência linguística necessário, porém por ser uma empresa internacional, pressupõe-se comunicação em inglês.",
+      "A contratação internacional pode exigir que o candidato possua estrutura legal para recebimento de valores em dólar (PJ)."
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "68d0dea4145883ee",
+    "link": "https://br.indeed.com/viewjob?jk=68d0dea4145883ee",
+    "titulo": "Full Stack Java Developer",
+    "empresa": "VS Techsystems",
+    "data_processado": "2026-12-03T06:44:23.638249",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é focada predominantemente no stack Java, enquanto o perfil alvo exige especialização em Python/TypeScript/NestJS. Embora mencione C# e Python como diferenciais, não há foco em IA, RAG ou LlamaIndex, resultando em baixa aderência técnica para a especialidade de Engenheiro de IA.",
+    "pontos_fortes": [
+      "Modelo de trabalho 100% remoto",
+      "Remuneração atrativa em dólar",
+      "Benefício de visto (Visa sponsorship) pode indicar suporte para profissionais internacionais"
+    ],
+    "pontos_atencao": [
+      "Foco primário em Java, fugindo do stack tecnológico alvo",
+      "Ausência de requisitos ligados a IA, LLMs ou bibliotecas específicas como LlamaIndex",
+      "A empresa não parece ser focada em soluções de inteligência artificial conforme a descrição"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "d5aa70023abd9c4a",
+    "link": "https://br.indeed.com/viewjob?jk=d5aa70023abd9c4a",
+    "titulo": "Full Stack Engineer / Consulting Level",
+    "empresa": "CereCore International",
+    "data_processado": "2026-12-03T06:44:25.808410",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é classificada como 'Contract-to-hire' sediada nos Estados Unidos, sem menção explícita de aceitação de candidatos baseados no Brasil. Embora a experiência técnica seja compatível com o perfil solicitado, o modelo de contratação internacional e a falta de clareza sobre suporte a vistos ou trabalho remoto global tornam a aplicação inviável para o escopo definido.",
+    "pontos_fortes": [
+      "Forte foco em Python e tecnologias de IA",
+      "Stack compatível (Cloud, SQL/Postgres, Full Stack)",
+      "Senioridade alinhada (10+ anos)"
+    ],
+    "pontos_atencao": [
+      "Vaga baseada nos EUA (Nashville/Remoto EUA) sem diretrizes para contratação internacional no Brasil",
+      "Modelo 'Contract-to-hire' pode implicar complexidade jurídica para candidatos fora dos EUA",
+      "Não especifica se o nível de inglês exigido é apenas técnico ou fluente para reuniões"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "676ef863bcd87645",
+    "link": "https://br.indeed.com/viewjob?jk=676ef863bcd87645",
+    "titulo": "Senior Software Engineer, Full Stack Java (Modernization)",
+    "empresa": "Ad Hoc",
+    "data_processado": "2026-12-03T06:44:27.876522",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Embora a vaga seja remota e de nível sênior, há uma incompatibilidade técnica significativa. O foco principal é no ecossistema Java/Spring, enquanto o perfil alvo é especializado em Python, NestJS e C#, não havendo menção a tecnologias de IA ou RAG, que são centrais para o candidato.",
+    "pontos_fortes": [
+      "Posição 100% remota",
+      "Nível de senioridade compatível",
+      "Experiência em cloud (AWS) e conteinerização (Kubernetes)"
+    ],
+    "pontos_atencao": [
+      "Stack técnica centrada em Java, Spring Boot e React, divergente do perfil Python/NestJS/C#",
+      "Ausência total de tecnologias de IA, LlamaIndex e RAG na descrição da vaga",
+      "Foco em modernização de sistemas legados, o que pode não atrair um Engenheiro de IA focado em desenvolvimento de produtos de IA generativa"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4497112477",
+    "link": "https://www.linkedin.com/jobs/view/4497112477/",
+    "titulo": "Full Stack Developer (TypeScript & Nodejs)",
+    "empresa": "ExecutivePlacements.com",
+    "data_processado": "2026-12-03T06:44:30.333387",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada ou informações sobre localização, senioridade e tecnologias exigidas, impossibilitando qualquer avaliação de aderência ao perfil solicitado.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "A descrição da vaga está vazia ou inacessível, impedindo a validação de requisitos técnicos.",
+      "Ausência de dados sobre modelo de trabalho (remoto/presencial).",
+      "Falta de informações sobre nível de senioridade e stack tecnológica."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4494187321",
+    "link": "https://www.linkedin.com/jobs/view/4494187321/",
+    "titulo": "Senior Full Stack Python Software Developer",
+    "empresa": "Eduvos",
+    "data_processado": "2026-12-03T06:44:31.572934",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga fornecida está vazia ('nan'), impossibilitando a validação de requisitos técnicos, modelo de trabalho, senioridade ou qualquer critério necessário para uma análise sênior. Sem dados contextuais, a vaga é considerada de alto risco e inavaliável.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga indisponível ou vazia",
+      "Impossibilidade de verificar stack tecnológica",
+      "Impossibilidade de verificar modelo de trabalho (remoto vs presencial)",
+      "Risco de fraude ou erro na plataforma de origem"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4497276447",
+    "link": "https://www.linkedin.com/jobs/view/4497276447/",
+    "titulo": "Software Engineer I, Fullstack (Disputes Platform)",
+    "empresa": "Affirm",
+    "data_processado": "2026-12-03T06:44:32.833423",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica disponível, o que impede a análise de senioridade, stack tecnológica e modelo de trabalho. O título 'Software Engineer I' geralmente denota uma posição de nível de entrada ou Júnior, o que conflita diretamente com o critério de foco em Pleno/Sênior.",
+    "pontos_fortes": [
+      "Empresa de tecnologia de grande porte (Affirm) com boa reputação no setor financeiro"
+    ],
+    "pontos_atencao": [
+      "Ausência total de descrição de requisitos técnicos",
+      "Nomenclatura 'Software Engineer I' indica potencial nível Júnior",
+      "Impossível validar o modelo de trabalho (remoto vs presencial)"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4462897324",
+    "link": "https://www.linkedin.com/jobs/view/4462897324/",
+    "titulo": "Full Stack Software Engineer - Agentic AI",
+    "empresa": "NinjaTech AI",
+    "data_processado": "2026-12-03T06:44:35.071642",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica (conteúdo nulo), o que impossibilita qualquer validação de senioridade, tecnologias ou requisitos. Como a informação essencial está ausente, a vaga é considerada inválida para análise.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou inacessível no link fornecido",
+      "Impossibilidade de avaliar aderência técnica, senioridade ou modelo de trabalho"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4487040153",
+    "link": "https://www.linkedin.com/jobs/view/4487040153/",
+    "titulo": "Fullstack-udvikler til IDA",
+    "empresa": "EUROPEAN SEARCH COMPANY",
+    "data_processado": "2026-12-03T06:44:36.654055",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica (conteúdo nulo), impossibilitando a avaliação de senioridade, stack tecnológica e modelo de trabalho. Devido à ausência total de informações, a vaga é considerada inválida para análise.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou inacessível no portal.",
+      "Impossibilidade de validar requisitos técnicos como Python, NestJS ou RAG.",
+      "Impossibilidade de confirmar modelo de trabalho remoto ou localização."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4496398165",
+    "link": "https://www.linkedin.com/jobs/view/4496398165/",
+    "titulo": "Senior Software Engineer (Full stack)",
+    "empresa": "Field Nation",
+    "data_processado": "2026-12-03T06:44:38.008365",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga está com o conteúdo da descrição vazio, impossibilitando a análise dos requisitos técnicos, senioridade, modelo de trabalho e alinhamento com as tecnologias solicitadas (Python, NestJS, IA, etc). Devido à falta total de informações, a vaga é considerada inválida para o perfil.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está em branco ou indisponível",
+      "Impossível validar competências técnicas",
+      "Impossível validar modelo de trabalho (Remoto vs Presencial)"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "6267d47944cc09b3",
+    "link": "https://br.indeed.com/viewjob?jk=6267d47944cc09b3",
+    "titulo": "Full-Stack .Net Developer (Angular)",
+    "empresa": "Qualysoft",
+    "data_processado": "2026-12-03T06:44:41.361940",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga exige Angular no frontend e é voltada para um contexto de operações na Europa (Romênia), sem menção clara ao suporte para contratação no Brasil. Embora apresente senioridade e stack C# condizentes, a falta de foco em IA/RAG e a incerteza quanto à elegibilidade geográfica pesam negativamente.",
+    "pontos_fortes": [
+      "Forte aderência ao stack C# e ASP.NET Core",
+      "Experiência consolidada em arquitetura de microsserviços e DDD",
+      "Empresa multinacional estabelecida com foco em engenharia de qualidade"
+    ],
+    "pontos_atencao": [
+      "Foco em Angular (diferente do requisito TypeScript/Node.js)",
+      "Ausência de tecnologias de IA/RAG na descrição da vaga",
+      "Incerteza sobre a contratação de residentes no Brasil devido à sede operacional ser na Romênia"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "5a914a4dcde99c5b",
+    "link": "https://br.indeed.com/viewjob?jk=5a914a4dcde99c5b",
+    "titulo": "Desenvolvedor/ Desenvolvedora Fullstack",
+    "empresa": "Capgemini",
+    "data_processado": "2026-12-03T06:44:43.138400",
+    "score": 65,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é fortemente voltada para o ecossistema Java/Spring, que não é o foco principal do perfil (Python/C#/NestJS). Além disso, o modelo de trabalho é híbrido em Barueri/SP, não atendendo aos critérios de 100% remoto ou localização em Campo Grande/MS.",
+    "pontos_fortes": [
+      "Empresa de grande porte com estrutura consolidada e diversos benefícios",
+      "Foco em metodologias ágeis e boas práticas como SOLID, TDD e BDD",
+      "Possibilidade de trabalhar com tecnologias modernas como Angular 17 e arquitetura hexagonal"
+    ],
+    "pontos_atencao": [
+      "Tech stack principal incompatível (Java/Spring Boot vs Python/Node.js/C#)",
+      "Modelo de trabalho presencial/híbrido em Barueri/SP fora do escopo geográfico definido",
+      "Ausência de menção explícita a tecnologias chave como LlamaIndex, RAG ou Docker na descrição principal"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "553d5b5a7618f1d2",
+    "link": "https://br.indeed.com/viewjob?jk=553d5b5a7618f1d2",
+    "titulo": "Full stack engineer",
+    "empresa": "pasito",
+    "data_processado": "2026-12-03T06:44:55.616077",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é classificada como 'Remote-first', porém restrita a candidatos localizados nos EUA (conforme descrito em 'Work from anywhere in the U.S.'). Embora a tecnologia seja compatível, a exigência de residência nos EUA inviabiliza a candidatura para profissionais baseados no Brasil.",
+    "pontos_fortes": [
+      "Forte alinhamento com TypeScript e Next.js",
+      "Foco em desenvolvimento Full Stack com integração de LLMs e IA",
+      "Cultura de engenharia em startup em estágio inicial com suporte de investidores de peso (Y Combinator)"
+    ],
+    "pontos_atencao": [
+      "Restrição geográfica: A vaga é exclusiva para residentes nos EUA",
+      "Ausência de menção específica a Python, C# ou Docker no stack técnico principal",
+      "O modelo 'Remote-first' é limitado ao território norte-americano, não atendendo ao critério de trabalho remoto no Brasil"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "32b480a6cbf012c4",
+    "link": "https://br.indeed.com/viewjob?jk=32b480a6cbf012c4",
+    "titulo": "Desenvolvedor(a) Full Stack Pleno [.NET e Angular]",
+    "empresa": "ED SOLUCOES EM TECNOLOGIA DA INFORMACAO LTDA",
+    "data_processado": "2026-12-03T06:44:55.694039",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 4.330144582s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '4s'}]}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
   }
 ]
