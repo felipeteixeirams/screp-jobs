@@ -2925,5 +2925,344 @@
       "Localização e modelo de trabalho (remoto/presencial) não informados"
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "aa6dbd2c700c47f1",
+    "link": "https://br.indeed.com/viewjob?jk=aa6dbd2c700c47f1",
+    "titulo": "Desenvolvedor Full Stack Júnior",
+    "empresa": "Infinix Assessoria e Tecnologia LTDA",
+    "data_processado": "2026-12-04T20:33:43.510389",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'estágio'"
+  },
+  {
+    "id": "4496140243",
+    "link": "https://www.linkedin.com/jobs/view/4496140243/",
+    "titulo": "JR and SR AI Developer",
+    "empresa": "Protective Life",
+    "data_processado": "2026-12-04T20:33:43.544652",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'jr'"
+  },
+  {
+    "id": "7171a3a95ea80f01",
+    "link": "https://br.indeed.com/viewjob?jk=7171a3a95ea80f01",
+    "titulo": "FX106 - Estágio para estudantes de Ciência da Computação, Engenharia de Software ou ADS.",
+    "empresa": "Polo UniDomBosco - Vagas",
+    "data_processado": "2026-12-04T20:33:43.548523",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'estágio'"
+  },
+  {
+    "id": "15270337d560aa1d",
+    "link": "https://br.indeed.com/viewjob?jk=15270337d560aa1d",
+    "titulo": "Staff Software Engineer, Full Stack (App Experience)",
+    "empresa": "Affirm",
+    "data_processado": "2026-12-04T20:33:46.353236",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é para o mercado dos EUA, possuindo restrições de contratação atreladas ao país de residência/trabalho legalizado. Embora o nível técnico seja compatível com a senioridade desejada, a falta de indicação de contratação internacional para o Brasil inviabiliza a candidatura conforme os critérios estabelecidos.",
+    "pontos_fortes": [
+      "Uso de Python e tecnologias escaláveis",
+      "Cultura de engenharia robusta com foco em qualidade e mentoria",
+      "Modelo de trabalho remoto consolidado"
+    ],
+    "pontos_atencao": [
+      "A vaga exige residência e autorização de trabalho nos Estados Unidos",
+      "Stack principal difere um pouco do perfil focado em C#/NestJS",
+      "Não há menção à possibilidade de contratação como contractor internacional"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "0c20957a39978c47",
+    "link": "https://br.indeed.com/viewjob?jk=0c20957a39978c47",
+    "titulo": "Full-Stack Engineer",
+    "empresa": "Optum",
+    "data_processado": "2026-12-04T20:33:48.742562",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é restrita a candidatos localizados no Canadá, conforme explícito na descrição, o que inviabiliza a candidatura para o perfil baseado no Brasil. Além disso, embora o perfil técnico de IA seja compatível, a restrição geográfica é um fator eliminatório segundo os critérios estabelecidos.",
+    "pontos_fortes": [
+      "Forte foco em desenvolvimento de agentes de IA, automações e workflows inteligentes",
+      "Empresa de grande porte com benefícios estruturados",
+      "Experiência com frameworks modernos de desenvolvimento e CI/CD"
+    ],
+    "pontos_atencao": [
+      "Restrição geográfica: Vaga limitada a candidatos no Canadá (exceto Saskatchewan)",
+      "Necessidade de passar em teste de drogas (política da empresa)",
+      "Não especifica tecnologias do stack como NestJS, C# ou RAG explicitamente, embora o perfil de IA seja pertinente"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "8931add239cdaf66",
+    "link": "https://br.indeed.com/viewjob?jk=8931add239cdaf66",
+    "titulo": "Java Full Stack Developer",
+    "empresa": "Red Cedar Consultancy",
+    "data_processado": "2026-12-04T20:33:50.157390",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga exige cidadania americana e autorização de segurança governamental (Public Trust), o que inviabiliza a contratação de profissionais baseados no Brasil. Além disso, o stack tecnológico central é Java, divergindo da especialidade solicitada em Python, C# e NestJS.",
+    "pontos_fortes": [
+      "Experiência com ambiente Docker e CI/CD",
+      "Modelo de trabalho remoto"
+    ],
+    "pontos_atencao": [
+      "Requisito mandatório de cidadania americana (U.S. Citizen)",
+      "Exigência de Public Trust Clearance",
+      "Stack principal em Java Spring Boot, incompatível com o perfil desejado",
+      "Falta de menção a tecnologias de IA ou RAG"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "35851c979a42e2e6",
+    "link": "https://br.indeed.com/viewjob?jk=35851c979a42e2e6",
+    "titulo": "AI Engineer (Full Stack)",
+    "empresa": "Yviba",
+    "data_processado": "2026-12-04T20:33:54.562428",
+    "score": 92,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga é 100% remota e possui excelente alinhamento técnico com o perfil solicitado, exigindo experiência prática em LLMs, TypeScript e arquitetura de sistemas. A senioridade está bem definida com a exigência de 3 anos de experiência. O nível de inglês solicitado é operacional para comunicação clara, não havendo indicação de exigência de fluência linguística complexa.",
+    "pontos_fortes": [
+      "Modelo 100% remoto",
+      "Foco real em desenvolvimento de features de IA e LLMs em produção",
+      "Stack técnica moderna (TypeScript, Next.js, Postgres)",
+      "Processo seletivo transparente com teste pago"
+    ],
+    "pontos_atencao": [
+      "Requisito específico de experiência com funcionalidades de voz ou telefonia em tempo real",
+      "Exigência de graduação (Bachelor's degree)",
+      "Necessidade de dedicação exclusiva (modelo long-term full-time)",
+      "O valor em dólar (USD 2.500–3.500) deve ser avaliado conforme a expectativa de mercado para o nível do candidato"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "d72741e6f6bc4a05",
+    "link": "https://br.indeed.com/viewjob?jk=d72741e6f6bc4a05",
+    "titulo": "Tech Lead Fullstack (Java + Angular)",
+    "empresa": "Banco Bradesco",
+    "data_processado": "2026-12-04T20:33:56.849866",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Embora a vaga seja de nível Sênior e em uma empresa sólida, o stack tecnológico (Java e Angular) é incompatível com o perfil solicitado (Python, TypeScript, NestJS, C#). Além disso, o modelo de trabalho híbrido exige presença física em unidades que não incluem Campo Grande (MS).",
+    "pontos_fortes": [
+      "Experiência em arquitetura de software e microsserviços",
+      "Ambiente corporativo de grande porte",
+      "Uso de Docker e práticas DevOps/CI/CD"
+    ],
+    "pontos_atencao": [
+      "Stack tecnológico principal divergente (Java/Angular vs Python/Node/NestJS)",
+      "Modelo de trabalho presencial/híbrido não atende a localidade solicitada",
+      "Foco em sistemas legados e Mainframe, o que difere do foco em IA e RAG do perfil"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "19a0abce1e59de16",
+    "link": "https://br.indeed.com/viewjob?jk=19a0abce1e59de16",
+    "titulo": "Desenvolvedor Full Stack - APP / API",
+    "empresa": "X8 TECNOLOGA DA INFORMACAO LTDA",
+    "data_processado": "2026-12-04T20:33:59.180384",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta baixa maturidade na descrição técnica e falta de clareza sobre as tecnologias stack, tornando impossível validar a aderência com Python/Node.js/C#/IA. Além disso, a localização híbrida em Barueri (SP) viola o requisito geográfico para candidatos fora da região ou em Campo Grande (MS), e o modelo de remuneração por 'tempo dependente da tarefa' sugere falta de estabilidade e senioridade esperada.",
+    "pontos_fortes": [
+      "Modelo remoto híbrido (embora geograficamente desalinhado com a preferência de Campo Grande)"
+    ],
+    "pontos_atencao": [
+      "Descrição da vaga excessivamente genérica sem especificação da stack técnica",
+      "Modelo de remuneração atrelado a tarefas, indicando instabilidade contratual",
+      "Localização geográfica (Barueri, SP) incompatível com o requisito de Campo Grande (MS) ou foco remoto pleno",
+      "Ausência de requisitos de senioridade claros"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "c781d15fe1a6be8d",
+    "link": "https://br.indeed.com/viewjob?jk=c781d15fe1a6be8d",
+    "titulo": "Python Developer - Remote in Brazil",
+    "empresa": "Anyone AI",
+    "data_processado": "2026-12-04T20:34:03.353147",
+    "score": 85,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga apresenta alta aderência técnica, focando em Python, TypeScript e C#, e atende perfeitamente ao perfil de engenheiro experiente com modelo 100% remoto. Embora seja um modelo de consultoria por projetos (part-time), a flexibilidade e o foco técnico são pontos muito atrativos para um sênior ou pleno.",
+    "pontos_fortes": [
+      "Forte alinhamento técnico com Python, TypeScript e C#",
+      "Modelo 100% remoto com autonomia total de agenda",
+      "Foco em desafios de engenharia de software complexos e em larga escala",
+      "Inglês exigido apenas para proficiência escrita, condizente com o perfil solicitado"
+    ],
+    "pontos_atencao": [
+      "A vaga é de natureza consultiva (freelance/projeto) e não um contrato CLT tradicional",
+      "A remuneração é atrelada à entrega de projetos específicos (per-project basis)",
+      "Não há menção explícita a ferramentas de IA como LlamaIndex ou RAG, focando mais em engenharia de software pura"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "4426415617",
+    "link": "https://www.linkedin.com/jobs/view/4426415617/",
+    "titulo": "Senior Software Engineer- Full Stack",
+    "empresa": "Crexi",
+    "data_processado": "2026-12-04T20:34:39.612242",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica, conteúdo ou requisitos listados, tornando impossível avaliar a aderência técnica, senioridade ou modelo de trabalho. O conteúdo fornecido está vazio (nan), o que inviabiliza qualquer análise profissional.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga ausente",
+      "Impossibilidade de verificar requisitos tecnológicos",
+      "Impossibilidade de verificar modelo de trabalho ou localização"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4482185570",
+    "link": "https://www.linkedin.com/jobs/view/4482185570/",
+    "titulo": "Full Stack Senior Software Engineer (Remote)",
+    "empresa": "First American",
+    "data_processado": "2026-12-04T20:34:41.187085",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica ou requisitos detalhados no corpo da mensagem, impossibilitando a validação de stack, senioridade e modelo de trabalho. Devido à ausência total de informações, a avaliação não pode ser concluída favoravelmente.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga vazia ou indisponível",
+      "Impossibilidade de avaliar aderência técnica",
+      "Falta de transparência sobre requisitos e modelo de contratação"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4473542491",
+    "link": "https://www.linkedin.com/jobs/view/4473542491/",
+    "titulo": "Senior Full Stack Software Engineer",
+    "empresa": "BEL USA LLC",
+    "data_processado": "2026-12-04T20:34:43.770765",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição, impossibilitando a avaliação técnica, de senioridade e de modelo de trabalho. Sem informações sobre a stack, localização ou requisitos, não é possível validar o alinhamento com o perfil solicitado.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Ausência total de descrição da vaga",
+      "Impossibilidade de verificar stack tecnológica",
+      "Impossibilidade de verificar modelo de trabalho (remoto/presencial)",
+      "Risco de vaga fantasma ou erro de publicação"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4497237931",
+    "link": "https://www.linkedin.com/jobs/view/4497237931/",
+    "titulo": "Sr. Software Engineer - Investor/Owner",
+    "empresa": "AppFolio",
+    "data_processado": "2026-12-04T20:34:48.690885",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição ou requisitos técnicos detalhados, tornando impossível realizar uma análise de aderência técnica ou de senioridade. A falta de informações impossibilita a validação de requisitos como stack tecnológica, modelo de trabalho e expectativas do cargo.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou inacessível.",
+      "Impossibilidade de avaliar o alinhamento com a stack de IA, Backend ou o nível de senioridade exigido.",
+      "Ausência de dados sobre o modelo de trabalho (remoto/presencial)."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4481505715",
+    "link": "https://www.linkedin.com/jobs/view/4481505715/",
+    "titulo": "AVP, Senior Full Stack Software Engineer (AI & Cloud Platforms)",
+    "empresa": "LPL Financial",
+    "data_processado": "2026-12-04T20:34:57.451215",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga fornecida está vazia (nan), impossibilitando a análise técnica, de senioridade e de conformidade com os requisitos de localização e idioma. Sem conteúdo descritivo, não é possível validar se a vaga atende ao perfil de Engenheiro de IA e Full Stack.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Conteúdo da vaga não fornecido ou indisponível.",
+      "Impossibilidade de avaliar tecnologias e senioridade.",
+      "Impossibilidade de verificar modelo de trabalho (remoto vs presencial)."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4497240966",
+    "link": "https://www.linkedin.com/jobs/view/4497240966/",
+    "titulo": "Sr. Software Engineer - Investor/Owner",
+    "empresa": "AppFolio",
+    "data_processado": "2026-12-04T20:34:59.007037",
+    "score": 20,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica (anulada), impossibilitando a validação de requisitos de stack, senioridade e modelo de trabalho. O link fornecido não contém informações contratuais ou técnicas mínimas para análise.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou inacessível.",
+      "Impossibilidade de avaliar aderência técnica, senioridade ou exigência de idiomas.",
+      "Risco de a vaga estar desativada ou com acesso restrito no portal."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "cc71da20f19f2444",
+    "link": "https://br.indeed.com/viewjob?jk=cc71da20f19f2444",
+    "titulo": "AI Systems Engineer (Remote)",
+    "empresa": "CrowdStrike",
+    "data_processado": "2026-12-04T20:35:02.555953",
+    "score": 95,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "Vaga excelente, altamente aderente ao perfil solicitado. A CrowdStrike oferece posição remota, exige senioridade compatível (4+ anos), forte domínio de Python/TypeScript e experiência prática com RAG, LLMs e orquestração de sistemas, alinhando-se perfeitamente com a especialidade de Engenharia de IA.",
+    "pontos_fortes": [
+      "Modelo 100% remoto",
+      "Foco intenso em IA generativa (RAG, Agentes, LLMs)",
+      "Stack técnica robusta (Docker, Kubernetes, Python, TypeScript)",
+      "Empresa líder global em cibersegurança com cultura voltada a inovação"
+    ],
+    "pontos_atencao": [
+      "A vaga menciona rotina de on-call",
+      "Exige experiência em cibersegurança (Red/Blue team ou emulação de adversários) além das competências puras de engenharia de software"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "44fe764d863920c3",
+    "link": "https://br.indeed.com/viewjob?jk=44fe764d863920c3",
+    "titulo": "React Native Engineer (AI-native)",
+    "empresa": "Honeyfund.com, Inc",
+    "data_processado": "2026-12-04T20:35:04.417073",
+    "score": 65,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é focada predominantemente em desenvolvimento mobile (React Native), divergindo do perfil Full Stack/AI Engineer solicitado. Embora a empresa mencione Python e Docker como diferenciais, o core da posição não utiliza o stack de backend desejado (NestJS/C#), tornando a aderência técnica moderada.",
+    "pontos_fortes": [
+      "Modelo de trabalho 100% remoto",
+      "Menção a Docker e Python como tecnologias adicionais",
+      "Ambiente de desenvolvimento orientado a IA"
+    ],
+    "pontos_atencao": [
+      "Foco excessivo em React Native e mobile, enquanto o perfil é Full Stack web",
+      "Ausência de menção a NestJS e tecnologias de RAG/LlamaIndex no escopo principal",
+      "Remuneração dolarizada mas fora do padrão de mercado para sênior Full Stack/AI"
+    ],
+    "status": "Reprovada na IA"
   }
 ]

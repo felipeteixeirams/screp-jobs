@@ -1,17 +1,62 @@
 {
   "summary": {
-    "total_runs": 36,
-    "last_run_timestamp": "2026-12-04T07:39:08.538724",
-    "total_raw_scraped": 4465,
-    "total_unseen_detected": 3082,
-    "total_pre_filtered_out": 233,
-    "total_ai_evaluated": 482,
-    "total_ai_approved": 11,
-    "total_telegram_alerts": 11,
-    "avg_execution_time_seconds": 14.5,
-    "overall_approval_rate_percent": 2.3
+    "total_runs": 37,
+    "last_run_timestamp": "2026-12-04T20:33:38.196177",
+    "total_raw_scraped": 4584,
+    "total_unseen_detected": 3181,
+    "total_pre_filtered_out": 236,
+    "total_ai_evaluated": 497,
+    "total_ai_approved": 14,
+    "total_telegram_alerts": 14,
+    "avg_execution_time_seconds": 16.5,
+    "overall_approval_rate_percent": 2.8
   },
   "runs": [
+    {
+      "run_id": "run_20261204_203338",
+      "timestamp": "2026-12-04T20:33:38.196177",
+      "trigger": "github_actions",
+      "status": "success",
+      "execution_time_seconds": 86.22,
+      "metrics": {
+        "raw_scraped": 119,
+        "seen_before": 20,
+        "unseen": 99,
+        "pre_filtered_out": 3,
+        "surviving_pre_filter": 96,
+        "ai_evaluated": 15,
+        "ai_approved": 3,
+        "ai_rejected": 12,
+        "telegram_alerts_sent": 3
+      },
+      "funnel_rates": {
+        "novelty_rate": 83.2,
+        "pre_filter_pass_rate": 97.0,
+        "ai_approval_rate": 20.0,
+        "end_to_end_conversion": 2.5
+      },
+      "by_portal": {
+        "indeed": 64,
+        "linkedin": 48,
+        "nerdin": 40
+      },
+      "by_query": {
+        "Full Stack - Remote": 10,
+        "Full Stack - Brasil": 20,
+        "AI Engineer - Remote": 9,
+        "AI Engineer - Brasil": 20,
+        "Desenvolvedor Python - Remote": 10,
+        "Desenvolvedor Python - Brasil": 8,
+        "Software Analyst - Remote": 20,
+        "Software Analyst - Brasil": 15
+      },
+      "top_filter_reasons": {
+        "júnior / estágio": 3
+      },
+      "health_notes": [
+        "Portal Nerdin raspado com sucesso (40 vagas)."
+      ]
+    },
     {
       "run_id": "run_20261204_073908",
       "timestamp": "2026-12-04T07:39:08.538724",
