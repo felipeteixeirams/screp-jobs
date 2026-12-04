@@ -2594,5 +2594,336 @@
       "Erro no processamento da IA"
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "169e348c961ac730",
+    "link": "https://br.indeed.com/viewjob?jk=169e348c961ac730",
+    "titulo": "Full Stack Developer III",
+    "empresa": "FedEx Freight",
+    "data_processado": "2026-12-04T07:39:13.395506",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "3c07c76eedb1c68e",
+    "link": "https://br.indeed.com/viewjob?jk=3c07c76eedb1c68e",
+    "titulo": "Desenvolvedor Python / Analista de dados",
+    "empresa": "FCamara",
+    "data_processado": "2026-12-04T07:39:13.428419",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Vaga presencial fora de Campo Grande (MS)."
+  },
+  {
+    "id": "4498254204",
+    "link": "https://www.linkedin.com/jobs/view/4498254204/",
+    "titulo": "Junior Python Developer",
+    "empresa": "Leidos",
+    "data_processado": "2026-12-04T07:39:13.436888",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "4498252424",
+    "link": "https://www.linkedin.com/jobs/view/4498252424/",
+    "titulo": "Junior Python Developer",
+    "empresa": "Leidos",
+    "data_processado": "2026-12-04T07:39:13.436916",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "7a0ec2729b95cc67",
+    "link": "https://br.indeed.com/viewjob?jk=7a0ec2729b95cc67",
+    "titulo": "Senior Full-Stack Engineer",
+    "empresa": "FanFixApp, LLC",
+    "data_processado": "2026-12-04T07:39:15.505169",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é excelente tecnicamente e alinhada à senioridade, porém é exclusiva para candidatos baseados nos EUA (Fully Remote US), o que exclui o público-alvo baseado no Brasil. Não há flexibilidade contratual mencionada para contratação internacional ou atuação remota fora do território americano.",
+    "pontos_fortes": [
+      "Stack tecnológica altamente compatível (NestJS, TypeScript, Next.js, Postgres)",
+      "Foco forte em IA com uso prático de ferramentas",
+      "Modelo de trabalho autônomo (end-to-end ownership)",
+      "Remuneração competitiva e benefícios robustos"
+    ],
+    "pontos_atencao": [
+      "Restrição geográfica estrita aos EUA (Fully Remote US)",
+      "Necessidade de autorização legal para trabalhar nos EUA",
+      "A vaga não menciona suporte a vistos ou contratação via EOR (Employer of Record) para o Brasil"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "c35bf75a697d12a3",
+    "link": "https://br.indeed.com/viewjob?jk=c35bf75a697d12a3",
+    "titulo": "Full Stack Developer I",
+    "empresa": "FedEx Freight",
+    "data_processado": "2026-12-04T07:39:49.004650",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga exige residência nos EUA dentro de 50 milhas de uma unidade da empresa, eliminando candidatos baseados no Brasil. Além disso, o stack tecnológico é divergente (Java/Go vs Python/C#) e o cargo 'Full Stack Developer I' sugere um nível de entrada incompatível com o perfil sênior desejado.",
+    "pontos_fortes": [
+      "Empresa de grande porte e reputação consolidada",
+      "Transparência salarial clara e robusta"
+    ],
+    "pontos_atencao": [
+      "Restrição geográfica estrita para residentes nos EUA",
+      "Stack tecnológico desalinhado com Python/NestJS/C#",
+      "Nível da vaga (I) indica potencial senioridade Júnior",
+      "Ausência de menção a tecnologias de IA/RAG"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "278a36d9d096eed7",
+    "link": "https://br.indeed.com/viewjob?jk=278a36d9d096eed7",
+    "titulo": "Microsoft centric - Full-Stack Developer",
+    "empresa": "ASSYST, Inc.",
+    "data_processado": "2026-12-04T07:39:50.393811",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga exige cidadania americana (U.S. citizenship) e elegibilidade para security clearance governamental, o que exclui candidatos brasileiros residentes no Brasil. Embora o stack técnico (C#, Node.js, Docker) seja altamente aderente, a restrição legal de nacionalidade impossibilita a contratação.",
+    "pontos_fortes": [
+      "Stack técnico robusto em C#/.NET e Node.js",
+      "Experiência com Docker e Kubernetes (AKS)",
+      "Foco em modernização de aplicações e arquitetura cloud-native"
+    ],
+    "pontos_atencao": [
+      "Exigência estrita de cidadania dos Estados Unidos",
+      "Necessidade de obtenção de security clearance do governo americano",
+      "Vaga sujeita à adjudicação de contrato governamental (risco de instabilidade na contratação)"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "badff6eb77b2f3e0",
+    "link": "https://br.indeed.com/viewjob?jk=badff6eb77b2f3e0",
+    "titulo": "Senior Full Stack Developer - Java",
+    "empresa": "4Sphere Software Solutions",
+    "data_processado": "2026-12-04T07:39:51.339987",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4498280170",
+    "link": "https://www.linkedin.com/jobs/view/4498280170/",
+    "titulo": "Offre d’emploi : Développeur web Full Stack &#8211; Maroc",
+    "empresa": "YULCOM Technologies",
+    "data_processado": "2026-12-04T07:39:52.323267",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada (está listada como 'nan'), impossibilitando a validação de requisitos como stack tecnológica, senioridade e modelo de trabalho. Além disso, a vaga está localizada no Marrocos, o que não atende aos critérios geográficos ou de trabalho remoto definidos para o perfil.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga ausente",
+      "Localização incompatível (Marrocos)",
+      "Impossibilidade de verificar requisitos de stack, nível de senioridade ou idioma"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4495729995",
+    "link": "https://www.linkedin.com/jobs/view/4495729995/",
+    "titulo": "Full Stack Software Engineer (React / .NET)",
+    "empresa": "Compass Education",
+    "data_processado": "2026-12-04T07:40:13.538367",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada ou requisitos explícitos no link fornecido, impossibilitando a validação de senioridade, stack tecnológica, modelo de trabalho ou localização. Sem dados suficientes para análise, a vaga foi considerada inapta para o perfil.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou inacessível (nan).",
+      "Ausência de informações sobre stack técnica, modelo de trabalho e senioridade.",
+      "Impossibilidade de verificar aderência aos requisitos de IA e back-end."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4498137775",
+    "link": "https://www.linkedin.com/jobs/view/4498137775/",
+    "titulo": "Fullstack-udvikler til Værdistrømmen Vækst @IDA",
+    "empresa": "EUROPEAN SEARCH COMPANY",
+    "data_processado": "2026-12-04T07:40:37.126108",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica ou de requisitos, tornando impossível validar a senioridade, stack tecnológica, modelo de trabalho ou localização. Devido à ausência total de informações, a vaga foi reprovada por falta de dados para avaliação profissional.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia (nan).",
+      "Impossível validar compatibilidade técnica com Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG ou Docker.",
+      "Localização e modelo de trabalho (Remoto/Híbrido/Presencial) não especificados.",
+      "Nível de senioridade não definido."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "b4d0f7cecadfdf02",
+    "link": "https://br.indeed.com/viewjob?jk=b4d0f7cecadfdf02",
+    "titulo": "Desenvolvedor Full Stack Pleno — AI-First",
+    "empresa": "Brainly",
+    "data_processado": "2026-12-04T07:40:41.036016",
+    "score": 85,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga é ideal para o perfil Pleno solicitado, apresentando uma forte aderência à cultura 'AI-First'. Embora exija Java, a flexibilidade para Python/Node.js e o foco em ferramentas modernas de IA alinham-se perfeitamente com as competências técnicas do candidato.",
+    "pontos_fortes": [
+      "Foco em desenvolvimento assistido por IA e uso de agentes",
+      "Stack compatível com Node.js e TypeScript",
+      "Valorização de Docker e práticas de DevOps",
+      "Requisito de inglês básico condizente com a descrição da vaga"
+    ],
+    "pontos_atencao": [
+      "Exigência central em Java/Spring Boot que pode exigir adaptação",
+      "Falta de menção explícita a LlamaIndex/RAG, embora o foco seja IA aplicada",
+      "Modelo de trabalho não especificado na descrição (precisa de validação adicional quanto ao presencial/remoto)"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "ca031f10742bdfdb",
+    "link": "https://br.indeed.com/viewjob?jk=ca031f10742bdfdb",
+    "titulo": "Pessoa Full Stack Developer PL",
+    "empresa": "Zallpy Digital",
+    "data_processado": "2026-12-04T07:40:47.666537",
+    "score": 78,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga é 100% remota e atende ao nível Pleno conforme solicitado. Embora a stack principal da Zallpy foque em Java/Spring Boot, o uso de Python/FastAPI apresenta uma boa intersecção técnica, sendo uma oportunidade viável para um desenvolvedor Full Stack.",
+    "pontos_fortes": [
+      "Modelo 100% remoto",
+      "Uso consolidado de Python e FastAPI",
+      "Uso de Docker e ambiente de microsserviços AWS",
+      "Cultura organizacional com suporte humanizado e comunidades técnicas internas"
+    ],
+    "pontos_atencao": [
+      "Stack primária foca em Java/Spring Boot e Angular, diferindo levemente do foco em NestJS e TypeScript do candidato",
+      "A maioria dos benefícios (saúde, odontológico, seguro) é exclusiva para CLT, restando menos garantias para as modalidades Cooperado/PJ listadas",
+      "Não há menção explícita a requisitos de IA ou RAG na descrição da vaga"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "1b00c9e1a1f4281f",
+    "link": "https://br.indeed.com/viewjob?jk=1b00c9e1a1f4281f",
+    "titulo": "Pessoa Fullstack Developer PL",
+    "empresa": "Zallpy Digital",
+    "data_processado": "2026-12-04T07:40:55.703326",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "ab968c3fe0e86c79",
+    "link": "https://br.indeed.com/viewjob?jk=ab968c3fe0e86c79",
+    "titulo": "Pessoa Fullstack Microserviços/Kubernetes SR",
+    "empresa": "Zallpy Digital",
+    "data_processado": "2026-12-04T07:41:07.357359",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "d8e3cdfa0f74337a",
+    "link": "https://br.indeed.com/viewjob?jk=d8e3cdfa0f74337a",
+    "titulo": "Pessoa Full Stack Developer SR",
+    "empresa": "Zallpy Digital",
+    "data_processado": "2026-12-04T07:41:08.464705",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "2e19ea9aed641977",
+    "link": "https://br.indeed.com/viewjob?jk=2e19ea9aed641977",
+    "titulo": "Fullstack Engineer - UI",
+    "empresa": "pasito",
+    "data_processado": "2026-12-04T07:41:13.600050",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é reprovada principalmente por ser estritamente voltada para candidatos localizados nos EUA (Remote-first nos EUA). Embora a stack tecnológica (TypeScript, Node.js, Next.js, IA) esteja alinhada, o critério de localização viola o requisito de trabalho remoto para o Brasil.",
+    "pontos_fortes": [
+      "Stack tecnológica robusta (TypeScript, Node.js, Next.js)",
+      "Foco em IA aplicada e produtos de alta complexidade (RAG/LLM)",
+      "Ambiente de startup de alto crescimento (Backed by Y Combinator)",
+      "Experiência com ferramentas avançadas de UI (ProseMirror, Yjs)"
+    ],
+    "pontos_atencao": [
+      "A vaga exige que o candidato resida nos EUA (Remote-first nos EUA), tornando-a indisponível para residentes no Brasil",
+      "Foco excessivo em UI/Frontend (o cargo é de um 'UI-heavy Fullstack Engineer'), o que pode limitar a profundidade do trabalho de backend e infraestrutura de IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4498135497",
+    "link": "https://www.linkedin.com/jobs/view/4498135497/",
+    "titulo": "Full Stack Software Engineer",
+    "empresa": "SpaceX",
+    "data_processado": "2026-12-04T07:41:14.788017",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição, impossibilitando a avaliação da senioridade, tecnologias, modelo de trabalho ou localização. Sem dados, é impossível validar qualquer critério de aderência ao perfil solicitado.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia (nan).",
+      "Impossibilidade de verificar o modelo de trabalho (remoto vs presencial).",
+      "Ausência de requisitos técnicos para comparação com o stack do perfil."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4498151086",
+    "link": "https://www.linkedin.com/jobs/view/4498151086/",
+    "titulo": "Full Stack Engineer, Flight Software",
+    "empresa": "SpaceX",
+    "data_processado": "2026-12-04T07:42:13.862031",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada (conteúdo vazio), impossibilitando a validação de requisitos de senioridade, stack tecnológica, modelo de trabalho e localização. Sem informações suficientes, a oportunidade é considerada inelegível para o perfil alvo.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga indisponível no link fornecido",
+      "Impossibilidade de avaliar o nível de senioridade",
+      "Impossibilidade de verificar o stack tecnológico",
+      "Localização e modelo de trabalho (remoto/presencial) não informados"
+    ],
+    "status": "Reprovada na IA"
   }
 ]

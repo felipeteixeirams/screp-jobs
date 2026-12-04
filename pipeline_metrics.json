@@ -1,17 +1,63 @@
 {
   "summary": {
-    "total_runs": 35,
-    "last_run_timestamp": "2026-12-03T06:44:09.567146",
-    "total_raw_scraped": 4341,
-    "total_unseen_detected": 2983,
-    "total_pre_filtered_out": 229,
-    "total_ai_evaluated": 467,
-    "total_ai_approved": 9,
-    "total_telegram_alerts": 9,
-    "avg_execution_time_seconds": 9.6,
-    "overall_approval_rate_percent": 1.9
+    "total_runs": 36,
+    "last_run_timestamp": "2026-12-04T07:39:08.538724",
+    "total_raw_scraped": 4465,
+    "total_unseen_detected": 3082,
+    "total_pre_filtered_out": 233,
+    "total_ai_evaluated": 482,
+    "total_ai_approved": 11,
+    "total_telegram_alerts": 11,
+    "avg_execution_time_seconds": 14.5,
+    "overall_approval_rate_percent": 2.3
   },
   "runs": [
+    {
+      "run_id": "run_20261204_073908",
+      "timestamp": "2026-12-04T07:39:08.538724",
+      "trigger": "github_actions",
+      "status": "success",
+      "execution_time_seconds": 185.33,
+      "metrics": {
+        "raw_scraped": 124,
+        "seen_before": 25,
+        "unseen": 99,
+        "pre_filtered_out": 4,
+        "surviving_pre_filter": 95,
+        "ai_evaluated": 15,
+        "ai_approved": 2,
+        "ai_rejected": 13,
+        "telegram_alerts_sent": 2
+      },
+      "funnel_rates": {
+        "novelty_rate": 79.8,
+        "pre_filter_pass_rate": 96.0,
+        "ai_approval_rate": 13.3,
+        "end_to_end_conversion": 1.6
+      },
+      "by_portal": {
+        "indeed": 61,
+        "linkedin": 55,
+        "nerdin": 40
+      },
+      "by_query": {
+        "Full Stack - Remote": 20,
+        "Full Stack - Brasil": 18,
+        "AI Engineer - Remote": 10,
+        "AI Engineer - Brasil": 20,
+        "Desenvolvedor Python - Remote": 0,
+        "Desenvolvedor Python - Brasil": 18,
+        "Software Analyst - Remote": 20,
+        "Software Analyst - Brasil": 10
+      },
+      "top_filter_reasons": {
+        "júnior / estágio": 3,
+        "presencial / híbrido": 1
+      },
+      "health_notes": [
+        "Portal Nerdin raspado com sucesso (40 vagas)."
+      ]
+    },
     {
       "run_id": "run_20261203_064409",
       "timestamp": "2026-12-03T06:44:09.567146",
