@@ -353,8 +353,37 @@ def run_pipeline(dry_run: bool = False, max_jobs_to_eval: int = 15) -> Dict[str,
     surviving_count = len(surviving_jobs)
     logger.info(f"Etapa 3: Pré-filtro descartou {discarded_count} vagas indesejadas. Restantes para IA: {surviving_count}")
 
-    # Limita o número de avaliações por execução para respeitar cotas da API
-    jobs_to_evaluate = surviving_jobs[:max_jobs_to_eval]
+    # Ranqueamento Pré-IA determinístico por afinidade de stack e empresa
+    def pre_rank_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        config_path = Path(__file__).resolve().parent.parent / "job_config.json"
+        preferred_stack = ["python", "typescript", "node.js", "nestjs", "c#", ".net", "llamaindex", "rag", "docker", "ai", "llm"]
+        featured_companies = []
+        if config_path.exists():
+            try:
+                with open(config_path, "r", encoding="utf-8") as f:
+                    cfg = json.load(f)
+                    preferred_stack = list(cfg.get("preferred_stack", {}).keys())
+                    featured_companies = [c.lower() for c in cfg.get("featured_product_companies", [])]
+            except Exception:
+                pass
+
+        scored = []
+        for job in jobs:
+            text = f"{job.get('titulo', '')} {job.get('descricao', '')}".lower()
+            company = str(job.get('empresa', '')).lower()
+            score = 0
+            for tech in preferred_stack:
+                if tech in text:
+                    score += 10
+            if any(fc in company for fc in featured_companies):
+                score += 20
+            scored.append((score, job))
+        
+        scored.sort(key=lambda x: x[0], reverse=True)
+        return [item[1] for item in scored]
+
+    ranked_surviving = pre_rank_jobs(surviving_jobs)
+    jobs_to_evaluate = ranked_surviving[:max_jobs_to_eval]
     approved_count = 0
     rejected_count = 0
     notifications_sent = 0

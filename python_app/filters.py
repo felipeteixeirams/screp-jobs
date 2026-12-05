@@ -11,19 +11,34 @@ from typing import Dict, Any, Tuple, List
 
 logger = logging.getLogger(__name__)
 
-# Palavras-chave que desqualificam imediatamente a vaga (Estágio, Júnior, Trainee)
-DEFAULT_DISQUALIFY_KEYWORDS = [
-    "estágio",
-    "estagio",
-    "internship",
-    "intern",
-    "júnior",
-    "junior",
-    "jr",
-    "trainee",
-    "banco de talentos",
-    "banco de currículos"
-]
+import json
+from pathlib import Path
+
+CONFIG_PATH = Path(__file__).resolve().parent.parent / "job_config.json"
+def load_job_config():
+    if CONFIG_PATH.exists():
+        try:
+            with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {
+        "disqualify_keywords": [
+            "estágio", "estagio", "internship", "intern",
+            "júnior", "junior", "jr", "trainee",
+            "banco de talentos", "banco de currículos"
+        ],
+        "blocked_aggregators": ["jobbol", "banco de vagas", "jobrapido", "sine", "trabalha brasil"]
+    }
+
+_cfg = load_job_config()
+DEFAULT_DISQUALIFY_KEYWORDS = _cfg.get("disqualify_keywords", [
+    "estágio", "estagio", "internship", "intern",
+    "júnior", "junior", "jr", "trainee",
+    "banco de talentos", "banco de currículos"
+])
+BLOCKED_AGGREGATORS = [a.lower() for a in _cfg.get("blocked_aggregators", [])]
+
 
 
 def strip_accents(text: str) -> str:
@@ -46,8 +61,16 @@ def check_fast_opt_out(
     """
     keywords = disqualify_keywords or DEFAULT_DISQUALIFY_KEYWORDS
     titulo = str(job.get("titulo") or "")
+    empresa = str(job.get("empresa") or "")
     descricao = str(job.get("descricao") or "")
     local = str(job.get("local") or "")
+
+    # Checagem de agregadores bloqueados
+    company_lower = empresa.lower()
+    for agg in BLOCKED_AGGREGATORS:
+        if agg in company_lower:
+            reason = f"Empresa agregadora / republicadora bloqueada: '{empresa}'"
+            return True, reason
 
     # Normaliza o texto removendo acentos e convertendo para minúsculas
     raw_text = f"{titulo} \n {descricao} \n {local}"

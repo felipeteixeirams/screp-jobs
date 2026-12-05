@@ -1,0 +1,65 @@
+{
+  "search_terms": [
+    "Full Stack",
+    "AI Engineer",
+    "Desenvolvedor Python",
+    "Backend TypeScript",
+    "Desenvolvedor C# .NET"
+  ],
+  "target_locations": [
+    "Remoto",
+    "Brasil",
+    "Campo Grande, MS"
+  ],
+  "preferred_stack": {
+    "python": 15,
+    "typescript": 12,
+    "node.js": 10,
+    "nestjs": 10,
+    "c#": 8,
+    ".net": 8,
+    "llamaindex": 15,
+    "rag": 15,
+    "docker": 10,
+    "ai": 12,
+    "llm": 12
+  },
+  "disqualify_keywords": [
+    "estágio",
+    "estagio",
+    "internship",
+    "intern",
+    "júnior",
+    "junior",
+    "jr",
+    "trainee",
+    "banco de talentos",
+    "banco de currículos"
+  ],
+  "blocked_aggregators": [
+    "jobbol",
+    "banco de vagas",
+    "jobrapido",
+    "sine",
+    "trabalha brasil",
+    "mitula",
+    "jooble"
+  ],
+  "featured_product_companies": [
+    "Mercado Livre",
+    "Nubank",
+    "Stone",
+    "Totvs",
+    "Wildlife Studios",
+    "ClickBus",
+    "Gympass",
+    "Hotmart",
+    "VTEX",
+    "Creditas",
+    "Loft",
+    "MadeiraMadeira",
+    "NeuralFlow Labs",
+    "Vortex Data Solutions",
+    "Cognitive Cloud Inc"
+  ]
+}

@@ -12,14 +12,29 @@ from datetime import datetime
 
 logger = logging.getLogger(__name__)
 
-# Termos de busca e localidades padrão
-DEFAULT_SEARCH_TERMS = [
-    "Full Stack",
-    "AI Engineer",
-    "Desenvolvedor Python",
-    "Software Analyst"
-]
-DEFAULT_LOCATIONS = ["Remote", "Brasil"]
+import json
+from pathlib import Path
+
+# Carregar configuração central de job_config.json se existir
+CONFIG_PATH = Path(__file__).resolve().parent.parent / "job_config.json"
+def load_job_config():
+    if CONFIG_PATH.exists():
+        try:
+            with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {
+        "search_terms": ["Full Stack", "AI Engineer", "Desenvolvedor Python", "Backend TypeScript", "Desenvolvedor C# .NET"],
+        "target_locations": ["Remoto", "Brasil"],
+        "blocked_aggregators": ["jobbol", "banco de vagas", "jobrapido", "sine", "trabalha brasil"]
+    }
+
+_cfg = load_job_config()
+DEFAULT_SEARCH_TERMS = _cfg.get("search_terms", ["Full Stack", "AI Engineer", "Desenvolvedor Python"])
+DEFAULT_LOCATIONS = _cfg.get("target_locations", ["Remoto", "Brasil"])
+BLOCKED_AGGREGATORS = [a.lower() for a in _cfg.get("blocked_aggregators", [])]
+
 
 
 def normalize_job_link(portal: str, raw_link: str, raw_id: str = "") -> Tuple[str, str]:
@@ -143,8 +158,8 @@ def scrape_jobs_feed(
                             location=loc,
                             results_wanted=results_per_term,
                             hours_old=72,  # Vagas recentes dos últimos 3 dias
-                            country_indeed="brazil" if "brasil" in loc.lower() or "brazil" in loc.lower() else "usa",
-                            is_remote=True if "remote" in loc.lower() or "remoto" in loc.lower() else False
+                            country_indeed="brazil",
+                            is_remote=True
                         )
                         success = True
                         break
@@ -176,6 +191,11 @@ def scrape_jobs_feed(
                             portal_key = portal.lower()
                             raw_id = str(row.get("id") or "")
                             raw_link = str(row.get("job_url") or "")
+                            company_name = str(row.get("company") or "").strip()
+
+                            # Bloqueio de agregadores conhecidos (Jobbol, etc.)
+                            if any(agg in company_name.lower() for agg in BLOCKED_AGGREGATORS):
+                                continue
 
                             # Normaliza ID e Link para o formato canônico real (ex: https://www.linkedin.com/jobs/view/4482541880/)
                             job_id, job_link = normalize_job_link(portal, raw_link, raw_id)

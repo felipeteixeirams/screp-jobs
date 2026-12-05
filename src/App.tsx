@@ -181,8 +181,26 @@ export default function App() {
   const [pipelineMetrics, setPipelineMetrics] = useState<any>(null);
   const [loadingMetrics, setLoadingMetrics] = useState<boolean>(false);
   const [evolutionSpec, setEvolutionSpec] = useState<string>('');
-  const [specSubTab, setSpecSubTab] = useState<'funnel' | 'runs_history' | 'spec_doc'>('funnel');
+  const [specSubTab, setSpecSubTab] = useState<'funnel' | 'runs_history' | 'spec_doc' | 'filter_audit'>('funnel');
   const [specCopied, setSpecCopied] = useState<boolean>(false);
+  const [filterAuditData, setFilterAuditData] = useState<any>(null);
+  const [loadingFilterAudit, setLoadingFilterAudit] = useState<boolean>(false);
+
+  const fetchFilterAudit = async () => {
+    setLoadingFilterAudit(true);
+    try {
+      const res = await fetch('/api/filter_audit');
+      const data = await res.json();
+      if (data.success && data.audit) {
+        setFilterAuditData(data.audit);
+      }
+    } catch (err) {
+      console.error('Failed to fetch filter audit', err);
+    } finally {
+      setLoadingFilterAudit(false);
+    }
+  };
+
 
   // Live preview & Telegram status
   const [systemStatus, setSystemStatus] = useState<{
@@ -359,6 +377,7 @@ Requisitos:
     fetchPipelineMetrics();
     fetchEvolutionSpec();
     fetchSystemStatus();
+    fetchFilterAudit();
 
     try {
       const savedKeywords = localStorage.getItem('ai_job_disqualify_keywords');
@@ -2561,6 +2580,26 @@ Requisitos:
                       <FileText className="w-3.5 h-3.5" />
                       <span>3. Especificação de Evolução v2.0</span>
                     </button>
+
+                    <button
+                      onClick={() => {
+                        setSpecSubTab('filter_audit');
+                        fetchFilterAudit();
+                        playWin95Audio('click');
+                      }}
+                      className={`px-3.5 py-1.5 text-xs font-bold rounded-lg flex items-center gap-2 transition-all cursor-pointer ${
+                        specSubTab === 'filter_audit'
+                          ? isWin95
+                            ? 'win95-btn-active bg-[#dfdfdf] text-black'
+                            : 'bg-blue-600 text-white'
+                          : isWin95
+                          ? 'win95-btn'
+                          : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                      }`}
+                    >
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <span>4. Auditoria de Regras &amp; Falsos Negativos</span>
+                    </button>
                   </div>
 
                   {/* SUB-TAB 1: FUNIL DE CONVERSÃO & SAÚDE */}
@@ -3130,6 +3169,93 @@ Requisitos:
                         <pre className="whitespace-pre-wrap font-mono text-xs">
                           {evolutionSpec || 'Carregando especificação técnica...'}
                         </pre>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* SUB-TAB 4: AUDITORIA DE FILTROS & FALSOS NEGATIVOS */}
+                  {specSubTab === 'filter_audit' && (
+                    <div className="space-y-6">
+                      <div
+                        className={`p-5 rounded-xl border space-y-4 ${
+                          isWin95
+                            ? 'win95-box-raised font-sans text-black'
+                            : themeMode === 'light'
+                            ? 'bg-white border-2 border-slate-300 shadow-sm'
+                            : 'bg-[#0b1220] border-2 border-slate-800 shadow-sm'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between pb-3 border-b border-slate-300 dark:border-slate-800">
+                          <div>
+                            <h3 className="font-bold text-sm tracking-tight flex items-center gap-2">
+                              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                              <span>Relatório de Auditoria de Filtros &amp; Detecção de Falsos Negativos</span>
+                            </h3>
+                            <p className="text-xs text-slate-400 mt-0.5">
+                              Análise contínua do histórico <code className="font-mono text-blue-400">seen_jobs.json</code> em busca de colisões de regras e oportunidades de melhoria.
+                            </p>
+                          </div>
+                          <button
+                            onClick={fetchFilterAudit}
+                            disabled={loadingFilterAudit}
+                            className="px-3 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-lg flex items-center gap-1.5 cursor-pointer"
+                          >
+                            <RefreshCw className={`w-3.5 h-3.5 ${loadingFilterAudit ? 'animate-spin' : ''}`} />
+                            <span>Executar Auditoria</span>
+                          </button>
+                        </div>
+
+                        {!filterAuditData ? (
+                          <div className="py-12 text-center text-slate-400 text-xs">
+                            Carregando dados de auditoria...
+                          </div>
+                        ) : (
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div className="p-4 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+                              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Vagas Inspecionadas</div>
+                              <div className="text-2xl font-black font-mono text-white tabular-nums">{filterAuditData.totalSeenChecked}</div>
+                              <p className="text-[11px] text-slate-400">Total no histórico de persistência</p>
+                            </div>
+
+                            <div className="p-4 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+                              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Possíveis Falsos Negativos</div>
+                              <div className="text-2xl font-black font-mono text-amber-400 tabular-nums">{filterAuditData.potentialFalseNegativesCount}</div>
+                              <p className="text-[11px] text-slate-400">Descartadas com termos de Python/TS</p>
+                            </div>
+
+                            <div className="p-4 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+                              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Conflitos de Regras</div>
+                              <div className="text-2xl font-black font-mono text-emerald-400 tabular-nums">
+                                {(filterAuditData.duplicateKeywords || []).length}
+                              </div>
+                              <p className="text-[11px] text-slate-400">Termos duplicados detectados</p>
+                            </div>
+                          </div>
+                        )}
+
+                        {filterAuditData?.potentialFalseNegatives?.length > 0 && (
+                          <div className="space-y-3 pt-2">
+                            <h4 className="font-bold text-xs uppercase tracking-wider text-amber-400">
+                              ⚠️ Vagas Descartadas com Requisitos de Core Tech (Possíveis Falsos Negativos):
+                            </h4>
+                            <div className="space-y-2">
+                              {filterAuditData.potentialFalseNegatives.map((job: any, idx: number) => (
+                                <div key={idx} className="p-3 rounded-lg bg-slate-900/80 border border-slate-800 text-xs flex items-center justify-between gap-3">
+                                  <div>
+                                    <div className="font-bold text-white">{job.titulo}</div>
+                                    <div className="text-[11px] text-slate-400">{job.empresa} · Status: <span className="text-amber-400">{job.status}</span></div>
+                                  </div>
+                                  {job.link && (
+                                    <a href={job.link} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline font-mono text-[11px] shrink-0 flex items-center gap-1">
+                                      <span>Ver Link</span>
+                                      <ArrowUpRight className="w-3 h-3" />
+                                    </a>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
                   )}

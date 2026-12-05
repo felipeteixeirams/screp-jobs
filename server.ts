@@ -136,6 +136,34 @@ function writePipelineMetrics(data: any): boolean {
   }
 }
 
+const CONFIG_PATH = path.resolve(process.cwd(), 'job_config.json');
+
+function readJobConfig() {
+  try {
+    if (fs.existsSync(CONFIG_PATH)) {
+      return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf-8'));
+    }
+  } catch (e) {}
+  return {
+    search_terms: ["Full Stack", "AI Engineer", "Desenvolvedor Python", "Backend TypeScript", "Desenvolvedor C# .NET"],
+    target_locations: ["Remoto", "Brasil", "Campo Grande, MS"],
+    preferred_stack: { "python": 15, "typescript": 12, "node.js": 10, "nestjs": 10, "c#": 8, ".net": 8, "llamaindex": 15, "rag": 15, "docker": 10 },
+    disqualify_keywords: ["estágio", "estagio", "internship", "intern", "júnior", "junior", "jr", "trainee", "banco de talentos", "banco de currículos"],
+    blocked_aggregators: ["jobbol", "banco de vagas", "jobrapido", "sine", "trabalha brasil"],
+    featured_product_companies: ["Mercado Livre", "Nubank", "Stone", "Totvs", "Wildlife Studios", "ClickBus", "Hotmart", "VTEX"]
+  };
+}
+
+function writeJobConfig(cfg: any) {
+  try {
+    fs.writeFileSync(CONFIG_PATH, JSON.stringify(cfg, null, 2), 'utf-8');
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+
 // Pre-filter keywords (Opt-out rápido para Pleno/Sênior e exclusão de estágio/júnior)
 const DISQUALIFY_KEYWORDS = [
   'estágio',
@@ -557,6 +585,48 @@ app.get('/api/status', (req, res) => {
     telegramChatId: '939664615',
     seenJobsCount: seenJobs.length,
     dryRunCount,
+  });
+});
+
+// API: Get or update central job config
+app.get('/api/config', (req, res) => {
+  res.json({ success: true, config: readJobConfig() });
+});
+
+app.post('/api/config', (req, res) => {
+  const { config } = req.body;
+  if (config && typeof config === 'object') {
+    writeJobConfig(config);
+    return res.json({ success: true, config });
+  }
+  res.status(400).json({ error: 'Configuração inválida' });
+});
+
+// API: Filter audit endpoint
+app.get('/api/filter_audit', (req, res) => {
+  const cfg = readJobConfig();
+  const seen = readSeenJobs();
+  
+  const potentialFalseNegatives = seen.filter(j => {
+    const text = `${j.titulo || ''} ${j.descricao || ''}`.toLowerCase();
+    const isDiscarded = !j.aprovado && (j.status || '').toLowerCase().includes('descartada');
+    const hasCoreTech = text.includes('python') || text.includes('typescript') || text.includes('llamaindex');
+    return isDiscarded && hasCoreTech;
+  });
+
+  const keywords = cfg.disqualify_keywords || [];
+  const duplicates = keywords.filter((item: string, index: number) => keywords.indexOf(item) !== index);
+
+  res.json({
+    success: true,
+    audit: {
+      totalSeenChecked: seen.length,
+      potentialFalseNegativesCount: potentialFalseNegatives.length,
+      potentialFalseNegatives: potentialFalseNegatives.slice(0, 10),
+      duplicateKeywords: duplicates,
+      blockedAggregatorsCount: (cfg.blocked_aggregators || []).length,
+      featuredCompaniesCount: (cfg.featured_product_companies || []).length,
+    }
   });
 });
 
