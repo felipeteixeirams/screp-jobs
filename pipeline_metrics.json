@@ -1,17 +1,64 @@
 {
   "summary": {
-    "total_runs": 37,
-    "last_run_timestamp": "2026-12-04T20:33:38.196177",
-    "total_raw_scraped": 4584,
-    "total_unseen_detected": 3181,
-    "total_pre_filtered_out": 236,
-    "total_ai_evaluated": 497,
-    "total_ai_approved": 14,
-    "total_telegram_alerts": 14,
-    "avg_execution_time_seconds": 16.5,
-    "overall_approval_rate_percent": 2.8
+    "total_runs": 38,
+    "last_run_timestamp": "2026-12-05T06:57:29.885429",
+    "total_raw_scraped": 4707,
+    "total_unseen_detected": 3280,
+    "total_pre_filtered_out": 242,
+    "total_ai_evaluated": 512,
+    "total_ai_approved": 17,
+    "total_telegram_alerts": 17,
+    "avg_execution_time_seconds": 17.2,
+    "overall_approval_rate_percent": 3.3
   },
   "runs": [
+    {
+      "run_id": "run_20261205_065729",
+      "timestamp": "2026-12-05T06:57:29.885429",
+      "trigger": "github_actions",
+      "status": "success",
+      "execution_time_seconds": 45.39,
+      "metrics": {
+        "raw_scraped": 123,
+        "seen_before": 24,
+        "unseen": 99,
+        "pre_filtered_out": 6,
+        "surviving_pre_filter": 93,
+        "ai_evaluated": 15,
+        "ai_approved": 3,
+        "ai_rejected": 12,
+        "telegram_alerts_sent": 3
+      },
+      "funnel_rates": {
+        "novelty_rate": 80.5,
+        "pre_filter_pass_rate": 93.9,
+        "ai_approval_rate": 20.0,
+        "end_to_end_conversion": 2.4
+      },
+      "by_portal": {
+        "indeed": 67,
+        "linkedin": 49,
+        "nerdin": 40
+      },
+      "by_query": {
+        "Full Stack - Remote": 20,
+        "Full Stack - Brasil": 10,
+        "AI Engineer - Remote": 19,
+        "AI Engineer - Brasil": 19,
+        "Desenvolvedor Python - Remote": 10,
+        "Desenvolvedor Python - Brasil": 8,
+        "Software Analyst - Remote": 20,
+        "Software Analyst - Brasil": 10
+      },
+      "top_filter_reasons": {
+        "júnior / estágio": 4,
+        "Contém palavra-chave indesejada ou nível incompatível: 'internship'": 1,
+        "presencial / híbrido": 1
+      },
+      "health_notes": [
+        "Portal Nerdin raspado com sucesso (40 vagas)."
+      ]
+    },
     {
       "run_id": "run_20261204_203338",
       "timestamp": "2026-12-04T20:33:38.196177",
