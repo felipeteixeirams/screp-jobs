@@ -3652,5 +3652,371 @@
       "Processo seletivo altamente competitivo e presencial"
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "0e6750d6fac1d1e1",
+    "link": "https://br.indeed.com/viewjob?jk=0e6750d6fac1d1e1",
+    "titulo": "Specialist BT Non SAP",
+    "empresa": "Bunge",
+    "data_processado": "2026-12-05T20:09:40.186103",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "984db1e84df34497",
+    "link": "https://br.indeed.com/viewjob?jk=984db1e84df34497",
+    "titulo": "Desenvolvedor(a) Backend .NET - Pleno",
+    "empresa": "FCamara",
+    "data_processado": "2026-12-05T20:09:40.190004",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Vaga presencial fora de Campo Grande (MS)."
+  },
+  {
+    "id": "nerdin_357286507",
+    "link": "https://www.nerdin.com.br/?Cargo=analista",
+    "titulo": "Analista de Operações Jr. - LogísticaNova",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-05T20:09:40.191593",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "7fdb81f0666395f2",
+    "link": "https://br.indeed.com/viewjob?jk=7fdb81f0666395f2",
+    "titulo": "[Tech] Analista Sênior de Desenvolvimento Software | TOTVS Logística (Remoto)",
+    "empresa": "TOTVS",
+    "data_processado": "2026-12-05T20:09:42.023093",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga exige Java (Spring Boot) como foco principal, que não consta nas tecnologias principais do perfil (Python, Node.js, C#, NestJS). Além disso, a descrição menciona 'desenvolver com supervisão', o que contradiz o nível Sênior esperado, e a ausência de tecnologias de IA/RAG reduz a aderência técnica.",
+    "pontos_fortes": [
+      "Modelo 100% Remoto",
+      "Empresa consolidada no mercado brasileiro (TOTVS)",
+      "Contratação CLT com pacote robusto de benefícios e PLR"
+    ],
+    "pontos_atencao": [
+      "Foco técnico em Java/Spring Boot em vez de Python/Node.js/C#",
+      "Ausência de menção a tecnologias de Inteligência Artificial ou LlamaIndex",
+      "Ambiguidade no nível de autonomia da vaga (cita 'supervisão de profissionais mais experientes', incomum para Sênior)",
+      "Não especifica requisitos de idioma, não sendo possível validar o inglês técnico"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "131c2d448307922b",
+    "link": "https://br.indeed.com/viewjob?jk=131c2d448307922b",
+    "titulo": "Software Development Engineer - Java/ELR Team",
+    "empresa": "Avalara",
+    "data_processado": "2026-12-05T20:09:45.422393",
+    "score": 85,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga é altamente alinhada ao perfil, sendo 100% remota e com forte foco em cultura AI-first. Embora o requisito primário seja Java, a vaga aceita explicitamente profissionais com background em Node.js e TypeScript com rápida adaptabilidade, o que cobre a senioridade exigida e a maturidade técnica necessária para microserviços e sistemas distribuídos.",
+    "pontos_fortes": [
+      "Modelo 100% remoto no Brasil",
+      "Cultura 'AI-First' que valoriza a automação com LLMs e Copilot",
+      "Forte foco em arquitetura de microserviços e sistemas distribuídos",
+      "Empresa de grande porte (billion-dollar business) com benefícios estruturados"
+    ],
+    "pontos_atencao": [
+      "A stack principal pedida no anúncio é Java, sendo necessária a demonstração de rápida adaptabilidade conforme descrito no requisito",
+      "A vaga exige inglês avançado (escrita e fala) para colaboração diária com times globais em fusos horários distintos",
+      "Necessidade de envio do CV exclusivamente em inglês"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "1494317337d70894",
+    "link": "https://br.indeed.com/viewjob?jk=1494317337d70894",
+    "titulo": "Cientista de Dados Sênior",
+    "empresa": "Montreal | Tecnologia e Inovação",
+    "data_processado": "2026-12-05T20:09:48.175365",
+    "score": 70,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta forte alinhamento técnico com IA Generativa, RAG e Python, mas a restrição geográfica para a Região Metropolitana de BH conflita com a preferência por Campo Grande ou atuação remota irrestrita. O cargo é de nível Sênior, mas a ambiguidade na descrição entre 'Cientista de Dados' no título e 'AI Engineer' nas responsabilidades cria ruído na expectativa de entrega.",
+    "pontos_fortes": [
+      "Foco em IA Generativa e RAG",
+      "Uso de ferramentas modernas como Azure AI Foundry e LangChain",
+      "Senioridade compatível",
+      "Stack Python"
+    ],
+    "pontos_atencao": [
+      "Restrição geográfica específica para Belo Horizonte (BH)",
+      "Divergência entre o título da vaga e as responsabilidades de engenharia de IA",
+      "Ausência de informações claras sobre regime de contratação (PJ/CLT)",
+      "Não menciona explicitamente o nível de inglês necessário"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "388d714314a7a1f6",
+    "link": "https://br.indeed.com/viewjob?jk=388d714314a7a1f6",
+    "titulo": "Staff AI Engineer – Forward Deployed (FDE)",
+    "empresa": "NSTECH",
+    "data_processado": "2026-12-05T20:09:51.948638",
+    "score": 90,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga é altamente alinhada ao perfil de Engenheiro de IA, focando em RAG, LLMs e construção de agentes, com Python como tecnologia central. Embora o nível seja 'Staff' (superior a Sênior), a senioridade exigida é plenamente compatível com o perfil alvo, e a empresa demonstra solidez no setor de logística.",
+    "pontos_fortes": [
+      "Foco profundo em RAG, agentes, tool calling e orquestração de LLMs",
+      "Stack principal baseada em Python e engenharia de software sólida",
+      "Atuação direta com impacto de negócio e métricas de produção",
+      "Empresa líder no setor de logística com área de IA estruturada"
+    ],
+    "pontos_atencao": [
+      "A vaga não especifica explicitamente o modelo de trabalho (Remoto/Híbrido), exigindo confirmação na triagem",
+      "Nível 'Staff' exige maturidade técnica e de comunicação superior a um nível Sênior padrão",
+      "Ausência de menção explícita a NestJS ou C# no stack principal da vaga"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "f235c0ea2bdf8760",
+    "link": "https://br.indeed.com/viewjob?jk=f235c0ea2bdf8760",
+    "titulo": "DevOps Engineer ID97640",
+    "empresa": "AgileEngine",
+    "data_processado": "2026-12-05T20:09:53.439352",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é focada exclusivamente em DevOps e Site Reliability Engineering (SRE), divergindo do foco solicitado de Desenvolvedor Full Stack com IA. Embora utilize Python e Docker, o core das responsabilidades (migrações cloud, infraestrutura, Kubernetes) não contempla o desenvolvimento de software e a aplicação de IA em nível de produto esperados no perfil.",
+    "pontos_fortes": [
+      "Modelo 100% remoto",
+      "Uso extensivo de Python e Docker",
+      "Ambiente moderno com uso de ferramentas de IA para infraestrutura"
+    ],
+    "pontos_atencao": [
+      "Foco técnico 100% em infraestrutura (DevOps/SRE) em vez de desenvolvimento de produto Full Stack",
+      "Exige experiência específica em migração AWS para GCP",
+      "Exige inglês 'upper-intermediate', o que implica capacidade de conversação para colaboração em time global (EST/CST overlap)"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "dce43a52573ea8bd",
+    "link": "https://br.indeed.com/viewjob?jk=dce43a52573ea8bd",
+    "titulo": "Software Engineer (DevOps / Infra)",
+    "empresa": "Looqbox",
+    "data_processado": "2026-12-05T20:09:57.942359",
+    "score": 85,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga apresenta alta aderência técnica ao perfil focado em Python e Docker, dentro de um contexto de IA. O modelo 100% remoto atende aos requisitos, e a senioridade é compatível com o nível de responsabilidade exigido (DevOps/Infra).",
+    "pontos_fortes": [
+      "Modelo 100% Home Office (PJ)",
+      "Uso intensivo de Python e Docker",
+      "Foco em ecossistema de IA e Cloud (GCP)",
+      "Stack robusta com Kubernetes e CI/CD"
+    ],
+    "pontos_atencao": [
+      "A vaga é centrada em DevOps/Infraestrutura, exigindo conhecimento em Kotlin, o que desvia parcialmente do foco em desenvolvimento Full Stack puro.",
+      "O requisito de 'Inglês avançado' está listado como diferencial, portanto não deve ser interpretado como obrigatório para a contratação imediata, embora seja incentivado.",
+      "Contratação via PJ exige análise cuidadosa da estabilidade jurídica e benefícios."
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "6e0f3c27ce8be7ce",
+    "link": "https://br.indeed.com/viewjob?jk=6e0f3c27ce8be7ce",
+    "titulo": "Tecnologia - Analista de Qualidade - QA",
+    "empresa": "finx",
+    "data_processado": "2026-12-05T20:09:59.470036",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é estritamente voltada para QA/SDET (Quality Assurance), enquanto o perfil do candidato é de Desenvolvedor Full Stack e Engenheiro de IA. Embora a empresa possua um viés tecnológico interessante, a especialidade técnica exigida (Flutter/QA) não possui aderência com o stack solicitado no perfil do candidato (NestJS, C#, RAG).",
+    "pontos_fortes": [
+      "Uso de IA no fluxo de desenvolvimento",
+      "Ambiente moderno com CI/CD e automação",
+      "Modelo de trabalho flexível"
+    ],
+    "pontos_atencao": [
+      "Foco excessivo em QA/Testes, divergindo do cargo de Desenvolvedor Full Stack/Engenheiro de IA",
+      "Stack principal exigida pela vaga (Flutter/Dart) não é foco do candidato",
+      "Contratação PJ, sem menção explícita ao regime remoto para todas as regiões ou benefícios"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "b479c3c29255f7f9",
+    "link": "https://br.indeed.com/viewjob?jk=b479c3c29255f7f9",
+    "titulo": "Forward Deployed Engineer",
+    "empresa": "Databricks",
+    "data_processado": "2026-12-05T20:10:02.665041",
+    "score": 85,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga é de alto nível para Engenheiros de Software, com forte sinergia com o perfil solicitado de Full Stack e IA. Embora demande viagens e interação direta com clientes, o nível técnico é excelente e alinhado à senioridade buscada.",
+    "pontos_fortes": [
+      "Forte aderência técnica em Python, TypeScript e sistemas de IA/ML",
+      "Empresa de classe mundial em dados e IA",
+      "Foco em arquitetura e desenvolvimento end-to-end",
+      "Alinhamento com as tecnologias de ponta em AI agents e data pipelines"
+    ],
+    "pontos_atencao": [
+      "Exige disponibilidade para viagens de até 50% para sites de clientes",
+      "O nível de inglês necessário é elevado para comunicação com stakeholders e executivos",
+      "A vaga não especifica o modelo de trabalho remoto, sugerindo forte componente de presença física em clientes"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "f8c35aef83b0dd31",
+    "link": "https://br.indeed.com/viewjob?jk=f8c35aef83b0dd31",
+    "titulo": "Desenvolvedor(a) .NET Pleno",
+    "empresa": "Bemobi",
+    "data_processado": "2026-12-05T20:10:06.062989",
+    "score": 85,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga apresenta forte alinhamento com a stack C#/.NET e Docker. Embora não mencione explicitamente Python ou LlamaIndex, o perfil de engenharia de integrações e microsserviços é compatível com o nível Pleno exigido, apresentando boa aderência cultural e estrutural.",
+    "pontos_fortes": [
+      "Uso de C# e .NET",
+      "Docker",
+      "Arquitetura de microsserviços",
+      "Ambiente que oferece auxílio Home Office",
+      "Foco em integração de sistemas e APIs"
+    ],
+    "pontos_atencao": [
+      "Não menciona explicitamente Python ou tecnologias de IA (LlamaIndex/RAG)",
+      "Necessário validar se o modelo de contratação (CLT/PJ) se alinha às expectativas do candidato",
+      "Não há menção explícita ao nível de proficiência em idiomas"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "c2400185b7d5fbf2",
+    "link": "https://br.indeed.com/viewjob?jk=c2400185b7d5fbf2",
+    "titulo": "Associate Forward Deployed Engineer (FDE)",
+    "empresa": "Databricks",
+    "data_processado": "2026-12-05T20:10:07.929855",
+    "score": 65,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é classificada como 'Associate', focada em perfis early-career (nível Júnior/Pleno inicial), o que conflita com o critério de foco em Pleno/Sênior estabelecido. Embora a stack técnica (Python/TypeScript) seja aderente, o modelo de trabalho não especifica claramente a disponibilidade remota para o Brasil e exige uma forte carga de atendimento ao cliente, fugindo do perfil de engenharia core solicitado.",
+    "pontos_fortes": [
+      "Uso intensivo de Python e TypeScript",
+      "Foco em Data & AI e produção de soluções escaláveis",
+      "Empresa de alta reputação no mercado global (Databricks)",
+      "Foco em arquitetura e delivery de ponta a ponta"
+    ],
+    "pontos_atencao": [
+      "Nível da vaga ('Associate') focado em início de carreira",
+      "Ausência de especificação sobre trabalho remoto para o Brasil",
+      "Alta demanda por interface com cliente (customer-facing)",
+      "O requisito de experiência é mínimo (2+ anos), abaixo do patamar sênior desejado"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "0fb9dcf5ce700d51",
+    "link": "https://br.indeed.com/viewjob?jk=0fb9dcf5ce700d51",
+    "titulo": "Software Engineer- CDN Platform, Early Career",
+    "empresa": "Viasat",
+    "data_processado": "2026-12-05T20:10:09.421550",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é classificada explicitamente como 'Early Career' com foco em candidatos com 0 a 3 anos de experiência, o que colide frontalmente com o requisito de nível Pleno/Sênior. Embora a Stack técnica e o modelo remoto sejam adequados, a senioridade exigida torna a vaga incompatível com o perfil solicitado.",
+    "pontos_fortes": [
+      "Modelo de trabalho remoto/home-based",
+      "Foco em infraestrutura de rede, CDN e Inteligência Artificial",
+      "Stack técnica relevante incluindo Python"
+    ],
+    "pontos_atencao": [
+      "Vaga de nível Júnior (Early Career)",
+      "Foco em Go, Rust, Java ou C/C++ como principais, embora Python seja mencionado como secundário",
+      "Não há menção específica a NestJS ou bibliotecas de RAG/LlamaIndex no escopo da função"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "1876fdede77794a7",
+    "link": "https://br.indeed.com/viewjob?jk=1876fdede77794a7",
+    "titulo": "Harness Engineer (Brazil - Remote)",
+    "empresa": "Segura",
+    "data_processado": "2026-12-05T20:10:12.802038",
+    "score": 95,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga apresenta altíssima aderência ao perfil, exigindo senioridade, experiência prática com agentes de IA (RAG/MCP) e stacks compatíveis (Python/TypeScript). O modelo de trabalho é 100% remoto no Brasil, alinhado com a expectativa, e a empresa demonstra clareza técnica e cultural na descrição.",
+    "pontos_fortes": [
+      "Foco explícito em Engenharia de IA e agentes de codificação",
+      "Stack técnica compatível (Python, TypeScript, CI/CD, Kubernetes)",
+      "Modelo 100% remoto para o Brasil",
+      "Transparência sobre o modelo de contratação (PJ) e benefícios",
+      "Exigência de inglês para conversação técnica (sem necessidade de fluência nativa)"
+    ],
+    "pontos_atencao": [
+      "Exige experiência robusta em GitLab CI/CD e infraestrutura (Terraform/Kubernetes), indo além do desenvolvimento puro",
+      "A natureza do trabalho envolve forte componente de 'Release Engineering' e governança de agentes, o que demanda uma mentalidade de produto voltada para ferramentas internas"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "664cf9677bc8b525",
+    "link": "https://br.indeed.com/viewjob?jk=664cf9677bc8b525",
+    "titulo": "Desenvolvedor Python Sênior | Remoto",
+    "empresa": "PremierSoft",
+    "data_processado": "2026-12-05T20:10:15.860824",
+    "score": 85,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga é remota e foca em um perfil Sênior com forte stack em Python e AWS, alinhando-se bem ao perfil do candidato. Embora tecnologias como NestJS e RAG não sejam mencionadas, a robustez da vaga em sistemas distribuídos e microsserviços compensa, sendo uma excelente oportunidade.",
+    "pontos_fortes": [
+      "Modelo 100% remoto",
+      "Foco em senioridade",
+      "Stack principal sólida (Python, AWS, Microsserviços)",
+      "Ambiente voltado para excelência técnica e PDI"
+    ],
+    "pontos_atencao": [
+      "Ausência de menção direta a TypeScript, NestJS ou tecnologias específicas de IA como LlamaIndex",
+      "O requisito de inglês é oferecido como benefício (aulas gratuitas), indicando que não é uma necessidade imediata para a função"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "df5cf3ac1f97fc2d",
+    "link": "https://br.indeed.com/viewjob?jk=df5cf3ac1f97fc2d",
+    "titulo": "Pessoa Fullstack Developer PL",
+    "empresa": "Zallpy Digital",
+    "data_processado": "2026-12-05T20:10:15.963976",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 44.050842817s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '44s'}]}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "ccd2429e2b9910dc",
+    "link": "https://br.indeed.com/viewjob?jk=ccd2429e2b9910dc",
+    "titulo": "Software Engineer Sênior – GF Core",
+    "empresa": "Cobli",
+    "data_processado": "2026-12-05T20:10:19.449659",
+    "score": 75,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "Vaga Sênior totalmente remota com excelente cultura técnica e foco em escalabilidade. A aderência é alta em processos de engenharia e uso de IA, embora a stack principal (Kotlin/Java/Go) difira das tecnologias do perfil (C#/Node.js), o que é compensado pela senioridade e flexibilidade técnica.",
+    "pontos_fortes": [
+      "Modelo 100% remoto no Brasil",
+      "Foco em sistemas distribuídos e alta escala",
+      "Uso intensivo de IA no ciclo de desenvolvimento",
+      "Cultura DevOps e boas práticas de engenharia bem definidas"
+    ],
+    "pontos_atencao": [
+      "A stack principal de backend (Kotlin/Java/Go) é diferente da especificada no perfil (C#/Node.js), exigindo adaptação",
+      "Não menciona explicitamente RAG ou LlamaIndex, focando mais em telemetria e IoT"
+    ],
+    "status": "Aprovada e notificada"
   }
 ]
