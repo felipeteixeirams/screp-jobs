@@ -49,6 +49,58 @@ def strip_accents(text: str) -> str:
     return "".join([c for c in nfkd_form if not unicodedata.combining(c)])
 
 
+BUSINESS_TRAVEL_PATTERNS = [
+    r"\bdisponibilidade\s+(?:para|de|a)\s+(?:viag(?:em|ens)|viajar)\b",
+    r"\b(?:para\s+)?viajar\s+(?:a\s+negocios|a\s+trabalho|corporativamente|frequentemente|eventualmente|periodicamente)\b",
+    r"\bviag(?:em|ens)\s+(?:a\s+negocios|a\s+trabalho|corporativas?|frequentes?|eventuais?|esporadicas?|nacionais|internacionais)\b",
+    r"\b(?:realizar|fazer|efetuar)\s+viag(?:em|ens)\b",
+    r"\b(?:business\s+travel|travel\s+required|willing(?:ness)?\s+to\s+travel|ability\s+to\s+travel|open\s+to\s+travel|available\s+for\s+travel|frequent\s+travel)\b",
+    r"\b(?:up\s+to\s+)?[1-9]\d?\s*%\s*(?:of\s+)?travel\b",
+]
+
+NEGATIVE_TRAVEL_PREFIX = re.compile(
+    r"(?:sem\s+(?:necessidade\s+de\s+)?|nao\s+(?:exige|requer|ha)\s+|dispensa\s+|no\s+|without\s+|0%\s*)$"
+)
+
+CONVERSATIONAL_ENGLISH_PATTERNS = [
+    r"\b(?:ingles|english)\s+(?:em\s+)?(?:nivel\s+|level\s+)?(?:cefr\s+)?(?:[bc][12]|b\s*/\s*c|b\s+ou\s+c|c\s+ou\s+b)\b",
+    r"\b(?:ingles|english)\s+(?:nivel|level)\s+[bc]\b",
+    r"\b(?:nivel|level)\s+[bc][12]?\s+(?:de\s+|em\s+|in\s+)?(?:ingles|english)\b",
+    r"\b(?:nivel|level)\s+(?:de\s+)?(?:ingles|english)\s*[:\-]?\s*(?:[bc][12]|[bc])\b",
+    r"\b(?:nivel|level|cefr)\s+[bc][12]\b(?=[^.\n]{0,40}\b(?:ingles|english|conversacao|speaking)\b)",
+    r"\b(?:ingles|english)\b(?=[^.\n]{0,40}\b(?:b1|b2|c1|c2)\b)",
+    r"\b(?:ingles|english)\s+(?:fluente|avancado|conversacional|para\s+conversacao|falado|oral)\b",
+    r"\b(?:fluencia|fluent|conversational|advanced|proficient)\s+(?:em\s+|in\s+)?(?:ingles|english)\b",
+    r"\b(?:conversacao\s+em\s+ingles|ingles\s+com\s+conversacao|falar\s+ingles|speak\s+english|spoken\s+english|english\s+speaking|daily\s+(?:meetings?\s+)?(?:em|in)\s+ingles|reunioes\s+em\s+ingles)\b",
+    r"\b(?:ingles|english)\s+(?:intermediario|intermediate)\s+(?:para|for)\s+(?:conversacao|reunioes|meetings|speaking|calls)\b",
+]
+
+NEGATIVE_ENGLISH_PREFIX = re.compile(
+    r"(?:nao\s+(?:exige|requer|necessita(?:\s+de)?|e\s+necessario)\s+|sem\s+(?:exigencia\s+de\s+|necessidade\s+de\s+)?|dispensa\s+|not\s+require[sd]?\s+|no\s+)$"
+)
+
+JAVA_ECOSYSTEM_PATTERNS = [
+    r"\bjava(?:\s*(?:ee|se|me|fx|\d{1,2}))?\b",
+    r"\bj2ee\b",
+    r"\bjakarta\s+ee\b",
+    r"\bspring\s*(?:boot|framework|mvc|cloud|security|data|batch|webflux|integration)\b",
+    r"\b(?:hibernate|jpa|quarkus|micronaut|dropwizard|vert\.?x|javaserver\s+faces|jsf|jsp|servlets?|struts|primefaces|richfaces|jboss|wildfly|weblogic|glassfish|payara|mybatis|lombok|junit|mockito|maven)\b",
+]
+
+NEGATIVE_JAVA_PREFIX = re.compile(
+    r"(?:nao\s+(?:exige|requer|utiliza|usa)\s+|sem\s+(?:exigencia\s+de\s+|necessidade\s+de\s+)?|diferente\s+de\s+|not\s+require[sd]?\s+|no\s+)$"
+)
+
+
+def _has_positive_match(patterns: List[str], neg_prefix_re: re.Pattern, text: str) -> bool:
+    for pat in patterns:
+        for match in re.finditer(pat, text):
+            prefix = text[max(0, match.start() - 45):match.start()]
+            if not neg_prefix_re.search(prefix):
+                return True
+    return False
+
+
 def check_fast_opt_out(
     job: Dict[str, Any],
     disqualify_keywords: List[str] = None
@@ -84,6 +136,24 @@ def check_fast_opt_out(
             reason = f"Contém palavra-chave indesejada ou nível incompatível: '{kw}'"
             logger.debug(f"Vaga '{job.get('titulo')}' descartada: {reason}")
             return True, reason
+
+    # Regra de stack incompatível: Java e frameworks/libs do ecossistema Java (não afeta JavaScript)
+    if _has_positive_match(JAVA_ECOSYSTEM_PATTERNS, NEGATIVE_JAVA_PREFIX, text_to_check):
+        reason = "Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+        logger.debug(f"Vaga '{job.get('titulo')}' descartada por Java: {reason}")
+        return True, reason
+
+    # Regra de viagens a negócios (não confunde com mudança de endereço / relocação)
+    if _has_positive_match(BUSINESS_TRAVEL_PATTERNS, NEGATIVE_TRAVEL_PREFIX, text_to_check):
+        reason = "Exige disponibilidade para viagens a negócios/trabalho (não confundir com mudança de endereço)."
+        logger.debug(f"Vaga '{job.get('titulo')}' descartada por viagens: {reason}")
+        return True, reason
+
+    # Regra de inglês conversacional / nível CEFR B ou C
+    if _has_positive_match(CONVERSATIONAL_ENGLISH_PATTERNS, NEGATIVE_ENGLISH_PREFIX, text_to_check):
+        reason = "Exige nível de inglês B/C ou conversação em inglês."
+        logger.debug(f"Vaga '{job.get('titulo')}' descartada por inglês conversacional: {reason}")
+        return True, reason
 
     # Regra de localização presencial estrita: se for presencial puro, exige Campo Grande (MS)
     is_presencial = any(w in text_to_check for w in ["presencial", "on-site", "escritorio"])

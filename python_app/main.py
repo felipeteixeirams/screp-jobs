@@ -321,7 +321,13 @@ def run_pipeline(dry_run: bool = False, max_jobs_to_eval: int = 15) -> Dict[str,
             # Normaliza agrupamento de motivo para métricas
             reason_lower = reason.lower()
             category = "outros"
-            if "híbrido" in reason_lower or "hibrido" in reason_lower or "presencial" in reason_lower or "on-site" in reason_lower:
+            if "java" in reason_lower:
+                category = "stack incompatível (Java)"
+            elif "viag" in reason_lower or "travel" in reason_lower:
+                category = "disponibilidade para viagens"
+            elif "ingles" in reason_lower or "inglês" in reason_lower or "conversac" in reason_lower:
+                category = "inglês conversacional (B/C)"
+            elif "híbrido" in reason_lower or "hibrido" in reason_lower or "presencial" in reason_lower or "on-site" in reason_lower:
                 category = "presencial / híbrido"
             elif "júnior" in reason_lower or "junior" in reason_lower or "jr" in reason_lower or "estágio" in reason_lower or "estagio" in reason_lower or "trainee" in reason_lower:
                 category = "júnior / estágio"

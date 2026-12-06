@@ -43,9 +43,11 @@ const CANDIDATE_PROFILE = `
 PERFIL DO CANDIDATO ALVO:
 - Especialidade: Desenvolvedor Full Stack e Engenheiro de IA
 - Tecnologias Principais: Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker
-- Modelo de Trabalho: 100% Remoto (Brasil), Híbrido, ou Presencial restrito a Campo Grande (MS) (ou aceitando candidatos de outras regiões).
+- Stack Excluída: NÃO aceita vagas de Java ou frameworks/bibliotecas do ecossistema Java (Java EE, J2EE, Jakarta EE, Spring Boot, Spring Framework, Hibernate, JPA, Quarkus, Micronaut, JSF, JSP, Maven, etc.). JavaScript/TypeScript são aceitos normalmente.
+- Modelo de Trabalho: 100% Remoto (Brasil), Híbrido, ou Presencial restrito a Campo Grande (MS) (ou aceitando candidatos de outras regiões/mudança de endereço).
+- Viagens a Negócios: NÃO aceita vagas que exijam disponibilidade para viajar a negócios ou a trabalho (distinto de avaliar mudança de endereço/relocação).
 - Regime de Contratação: PJ ou CLT aceitos indistintamente.
-- Idioma: Inglês instrumental/técnico para leitura e escrita (documentação, código e comunicação assíncrona).
+- Idioma: Inglês instrumental/técnico apenas para leitura e escrita (documentação, código e comunicação assíncrona). NÃO aceita vagas que exijam nível de inglês B (B1/B2), C (C1/C2), avançado/fluente ou conversação falada.
 - Nível de Experiência: Pleno e Sênior (vagas júnior, estágio e trainee são desqualificadas).
 `;
 
@@ -56,14 +58,18 @@ Sua missão é realizar uma análise preliminar rigorosa da vaga de emprego para
 ${CANDIDATE_PROFILE}
 
 CRITÉRIOS DE AVALIAÇÃO E PONTUAÇÃO (0 a 100):
-1. MODELO DE TRABALHO E LOCALIZAÇÃO: 
+1. MODELO DE TRABALHO, LOCALIZAÇÃO E VIAGENS: 
    - Vagas 100% Remotas ou Híbridas são aprovadas.
-   - Vagas Presenciais só são aprovadas se forem em Campo Grande (MS) ou aceitarem relocalização/outras regiões. Vagas presenciais em outras localidades devem ser reprovadas imediatamente (Score < 85, aprovado = False).
+   - Vagas Presenciais só são aprovadas se forem em Campo Grande (MS) ou aceitarem relocalização/mudança de endereço. Vagas presenciais em outras localidades devem ser reprovadas imediatamente (Score < 85, aprovado = False).
+   - VIAGENS A NEGÓCIOS: Vagas que exigem disponibilidade para viagens a negócios/trabalho ("disponibilidade para viajar", "viagens eventuais/frequentes", "business travel") devem ser reprovadas imediatamente (Score < 85, aprovado = False). Não confundir viagem a trabalho com mudança de endereço/relocação.
 2. SENIORIDADE: Foco exclusivo em Pleno, Sênior e Especialista/Lead. Reprovar se a vaga for para Júnior ou Estágio.
 3. REGIME: PJ e CLT aceitos com equivalência.
-4. ADERÊNCIA TÉCNICA: Sinergia forte com Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG ou Docker.
+4. ADERÊNCIA TÉCNICA E EXCLUSÃO DE JAVA:
+   - Sinergia forte com Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG ou Docker.
+   - JAVA E ECOSSISTEMA JAVA: Se a vaga exigir Java ou frameworks/bibliotecas Java (Java EE, J2EE, Jakarta EE, Spring Boot, Spring Framework, Hibernate, JPA, Quarkus, Micronaut, JSF, JSP, Struts, etc.), reprovar imediatamente (Score < 85, aprovado = False). Não confundir Java com JavaScript.
 5. VALIDAÇÃO DA EMPRESA E CULTURA: Analise informações disponíveis sobre a empresa na descrição (porte, reputação, modelo de contratação PJ/CLT e transparência). Destaque em 'pontos_atencao' eventuais bandeiras vermelhas ou ambiguidades sobre a cultura e estabilidade.
-6. FIDELIDADE ESTRITA AOS FATOS E IDIOMA (ANTI-ALUCINAÇÃO):
+6. IDIOMA (INGLÊS B/C OU CONVERSAÇÃO) E ANTI-ALUCINAÇÃO:
+   - Se a vaga exigir EXPLICITAMENTE nível de inglês B (B1/B2), C (C1/C2), avançado/fluente ou conversação falada em inglês (reuniões/dailies em inglês), reprovar imediatamente (Score < 85, aprovado = False).
    - NUNCA deduza ou invente que a vaga exige "inglês fluente para daily meetings / reuniões diárias" se isso não estiver EXPLICITAMENTE escrito na descrição da vaga.
    - Se a vaga requerer inglês apenas para leitura, escrita ou documentação técnica, registre com precisão em 'pontos_fortes' ou 'pontos_atencao' como "Inglês técnico para leitura/escrita de documentação", SEM tratar como exigência de conversação falada ou reuniões.
 
@@ -178,27 +184,112 @@ const DISQUALIFY_KEYWORDS = [
   'banco de currículos',
 ];
 
+function normalizeText(input: string): string {
+  return (input || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+const BUSINESS_TRAVEL_PATTERNS: RegExp[] = [
+  /\bdisponibilidade\s+(?:para|de|a)\s+(?:viag(?:em|ens)|viajar)\b/g,
+  /\b(?:para\s+)?viajar\s+(?:a\s+negocios|a\s+trabalho|corporativamente|frequentemente|eventualmente|periodicamente)\b/g,
+  /\bviag(?:em|ens)\s+(?:a\s+negocios|a\s+trabalho|corporativas?|frequentes?|eventuais?|esporadicas?|nacionais|internacionais)\b/g,
+  /\b(?:realizar|fazer|efetuar)\s+viag(?:em|ens)\b/g,
+  /\b(?:business\s+travel|travel\s+required|willing(?:ness)?\s+to\s+travel|ability\s+to\s+travel|open\s+to\s+travel|available\s+for\s+travel|frequent\s+travel)\b/g,
+  /\b(?:up\s+to\s+)?[1-9]\d?\s*%\s*(?:of\s+)?travel\b/g,
+];
+
+const NEGATIVE_TRAVEL_PREFIX =
+  /(?:sem\s+(?:necessidade\s+de\s+)?|nao\s+(?:exige|requer|ha)\s+|dispensa\s+|no\s+|without\s+|0%\s*)$/;
+
+const CONVERSATIONAL_ENGLISH_PATTERNS: RegExp[] = [
+  /\b(?:ingles|english)\s+(?:em\s+)?(?:nivel\s+|level\s+)?(?:cefr\s+)?(?:[bc][12]|b\s*\/\s*c|b\s+ou\s+c|c\s+ou\s+b)\b/g,
+  /\b(?:ingles|english)\s+(?:nivel|level)\s+[bc]\b/g,
+  /\b(?:nivel|level)\s+[bc][12]?\s+(?:de\s+|em\s+|in\s+)?(?:ingles|english)\b/g,
+  /\b(?:nivel|level)\s+(?:de\s+)?(?:ingles|english)\s*[:-]?\s*(?:[bc][12]|[bc])\b/g,
+  /\b(?:nivel|level|cefr)\s+[bc][12]\b(?=[^.\n]{0,40}\b(?:ingles|english|conversacao|speaking)\b)/g,
+  /\b(?:ingles|english)\b(?=[^.\n]{0,40}\b(?:b1|b2|c1|c2)\b)/g,
+  /\b(?:ingles|english)\s+(?:fluente|avancado|conversacional|para\s+conversacao|falado|oral)\b/g,
+  /\b(?:fluencia|fluent|conversational|advanced|proficient)\s+(?:em\s+|in\s+)?(?:ingles|english)\b/g,
+  /\b(?:conversacao\s+em\s+ingles|ingles\s+com\s+conversacao|falar\s+ingles|speak\s+english|spoken\s+english|english\s+speaking|daily\s+(?:meetings?\s+)?(?:em|in)\s+ingles|reunioes\s+em\s+ingles)\b/g,
+  /\b(?:ingles|english)\s+(?:intermediario|intermediate)\s+(?:para|for)\s+(?:conversacao|reunioes|meetings|speaking|calls)\b/g,
+];
+
+const NEGATIVE_ENGLISH_PREFIX =
+  /(?:nao\s+(?:exige|requer|necessita(?:\s+de)?|e\s+necessario)\s+|sem\s+(?:exigencia\s+de\s+|necessidade\s+de\s+)?|dispensa\s+|not\s+require[sd]?\s+|no\s+)$/;
+
+const JAVA_ECOSYSTEM_PATTERNS: RegExp[] = [
+  /\bjava(?:\s*(?:ee|se|me|fx|\d{1,2}))?\b/g,
+  /\bj2ee\b/g,
+  /\bjakarta\s+ee\b/g,
+  /\bspring\s*(?:boot|framework|mvc|cloud|security|data|batch|webflux|integration)\b/g,
+  /\b(?:hibernate|jpa|quarkus|micronaut|dropwizard|vert\.?x|javaserver\s+faces|jsf|jsp|servlets?|struts|primefaces|richfaces|jboss|wildfly|weblogic|glassfish|payara|mybatis|lombok|junit|mockito|maven)\b/g,
+];
+
+const NEGATIVE_JAVA_PREFIX =
+  /(?:nao\s+(?:exige|requer|utiliza|usa)\s+|sem\s+(?:exigencia\s+de\s+|necessidade\s+de\s+)?|diferente\s+de\s+|not\s+require[sd]?\s+|no\s+)$/;
+
+function hasPositiveMatch(patterns: RegExp[], negPrefixRe: RegExp, text: string): boolean {
+  for (const pat of patterns) {
+    pat.lastIndex = 0;
+    let match: RegExpExecArray | null;
+    while ((match = pat.exec(text)) !== null) {
+      const prefix = text.slice(Math.max(0, match.index - 45), match.index);
+      if (!negPrefixRe.test(prefix)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 function checkOptOut(
   job: { titulo: string; descricao: string; local?: string },
   customKeywords?: string[]
 ): { shouldDiscard: boolean; reason: string } {
-  const text = `${job.titulo || ''} ${job.descricao || ''} ${job.local || ''}`.toLowerCase();
+  const raw = `${job.titulo || ''} ${job.descricao || ''} ${job.local || ''}`;
+  const text = normalizeText(raw);
   const list = Array.isArray(customKeywords) && customKeywords.length > 0 ? customKeywords : DISQUALIFY_KEYWORDS;
   for (const kw of list) {
-    const cleanKw = kw.trim().toLowerCase();
+    const cleanKw = normalizeText(kw.trim());
     if (!cleanKw) continue;
     const pattern = cleanKw.includes(' ')
       ? new RegExp(cleanKw, 'i')
       : new RegExp(`(?:^|[\\s,.;:!?/\\-])${cleanKw}(?=[\\s,.;:!?/\\-]|$)`, 'i');
     if (pattern.test(text)) {
-      return { shouldDiscard: true, reason: `Contém termo indesejado ou nível incompatível: '${cleanKw}'` };
+      return { shouldDiscard: true, reason: `Contém termo indesejado ou nível incompatível: '${kw}'` };
     }
   }
 
+  // Regra de stack incompatível: Java e frameworks/libs do ecossistema Java (não afeta JavaScript)
+  if (hasPositiveMatch(JAVA_ECOSYSTEM_PATTERNS, NEGATIVE_JAVA_PREFIX, text)) {
+    return {
+      shouldDiscard: true,
+      reason: 'Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate).',
+    };
+  }
+
+  // Regra de viagens a negócios (não confunde com mudança de endereço / relocação)
+  if (hasPositiveMatch(BUSINESS_TRAVEL_PATTERNS, NEGATIVE_TRAVEL_PREFIX, text)) {
+    return {
+      shouldDiscard: true,
+      reason: 'Exige disponibilidade para viagens a negócios/trabalho (não confundir com mudança de endereço).',
+    };
+  }
+
+  // Regra de inglês conversacional / nível CEFR B ou C
+  if (hasPositiveMatch(CONVERSATIONAL_ENGLISH_PATTERNS, NEGATIVE_ENGLISH_PREFIX, text)) {
+    return {
+      shouldDiscard: true,
+      reason: 'Exige nível de inglês B/C ou conversação em inglês.',
+    };
+  }
+
   // Regra canônica de presencial: somente Campo Grande (MS)
-  const isPresencial = /presencial|on-site|escrit[oó]rio/i.test(text);
+  const isPresencial = /presencial|on-site|escritorio/i.test(text);
   const isRemoto = /remoto|remote|home office|anywhere/i.test(text);
-  const isHibrido = /h[ií]brido|hybrid/i.test(text);
+  const isHibrido = /hibrido|hybrid/i.test(text);
 
   if (isPresencial && !isRemoto && !isHibrido) {
     const hasCampoGrande = /campo grande|\bms\b|m\.s\./i.test(text);
@@ -406,6 +497,41 @@ export function evaluateJobDeepHeuristic(
   const isCampoGrande = text.includes('campo grande') || /\bms\b/i.test(text) || text.includes('m.s.');
   const acceptsRelocation = text.includes('relocação') || text.includes('relocacao') || text.includes('outras regiões') || text.includes('outras regioes');
 
+  const normalizedText = normalizeText(`${job.titulo} ${job.descricao || ''}`);
+
+  // Reprovar se exigir Java ou ecossistema Java (não confunde com JavaScript)
+  if (hasPositiveMatch(JAVA_ECOSYSTEM_PATTERNS, NEGATIVE_JAVA_PREFIX, normalizedText)) {
+    return {
+      score: 20,
+      aprovado: false,
+      resumo_motivo: `Reprovada por exigir Java ou framework/biblioteca do ecossistema Java (Java EE, Spring Boot, etc.) na ${empresa}.`,
+      pontos_fortes: [],
+      pontos_atencao: ['Stack incompatível: exige Java / Java EE'],
+    };
+  }
+
+  // Reprovar se exigir viagens a negócios (distinto de mudança de endereço)
+  if (hasPositiveMatch(BUSINESS_TRAVEL_PATTERNS, NEGATIVE_TRAVEL_PREFIX, normalizedText)) {
+    return {
+      score: 25,
+      aprovado: false,
+      resumo_motivo: `Reprovada por exigência de viagens a negócios/trabalho na ${empresa} (critério distinto de mudança de endereço).`,
+      pontos_fortes: [],
+      pontos_atencao: ['Exige disponibilidade para viagens a negócios/trabalho'],
+    };
+  }
+
+  // Reprovar se exigir inglês nível B/C ou conversação falada
+  if (hasPositiveMatch(CONVERSATIONAL_ENGLISH_PATTERNS, NEGATIVE_ENGLISH_PREFIX, normalizedText)) {
+    return {
+      score: 30,
+      aprovado: false,
+      resumo_motivo: `Reprovada por exigir nível de inglês B/C ou conversação em inglês na ${empresa}.`,
+      pontos_fortes: [],
+      pontos_atencao: ['Exige nível de inglês B/C ou conversação falada'],
+    };
+  }
+
   // Presencial fora de Campo Grande (MS) sem flexibilidade é reprovado
   if (isPresencial && !isExplicitlyRemote && !isHibrido && !isCampoGrande && !acceptsRelocation) {
     return {
@@ -525,6 +651,9 @@ ${candidateProfile}
 DIRETRIZES DE PONTUAÇÃO (score de 0 a 100):
 - Score >= ${minScore}: Vaga aprovada (aprovado = True). Requer alta sinergia com o perfil e requisitos estipulados.
 - Score < ${minScore}: Vaga reprovada (aprovado = False).
+- JAVA E ECOSSISTEMA JAVA: Se a vaga exigir Java ou frameworks/libs Java (Java EE, Jakarta EE, Spring Boot, Hibernate, JPA, Quarkus, Micronaut, etc.), reprovar imediatamente (Score < ${minScore}). Não confundir com JavaScript.
+- VIAGENS A NEGÓCIOS: Se a vaga exigir disponibilidade para viagens a negócios/trabalho, reprovar imediatamente (Score < ${minScore}). Não confundir com mudança de endereço/relocação.
+- IDIOMA (INGLÊS B/C OU CONVERSAÇÃO): Se a vaga exigir EXPLICITAMENTE nível de inglês B (B1/B2), C (C1/C2), avançado/fluente ou conversação falada em inglês, reprovar imediatamente (Score < ${minScore}).
 - Resumo_motivo deve ser conciso (2-3 frases explicativas).
 - Pontos_fortes: liste tecnologias e requisitos compatíveis.
 - Pontos_atencao: liste apenas lacunas ou pontos de atenção REAIS comprovados na descrição. NUNCA deduza ou invente que a vaga exige "inglês fluente para daily meetings/reuniões" se isso não constar explicitamente na descrição; se o requisito for apenas leitura/escrita técnica de código e documentação, aponte estritamente como leitura técnica.
@@ -622,12 +751,16 @@ app.get('/api/filter_audit', (req, res) => {
       text.includes('nestjs');
     if (!hasCoreTech) return false;
 
-    // Exclude clearly valid disqualifications (junior/intern/trainee/talent pool or non-CG presencial)
+    // Exclude clearly valid disqualifications (junior/intern/trainee/talent pool, non-CG presencial, business travel, or B/C conversational English)
     const isValidSeniorityDiscard = /j[úu]nior|junior|\bjr\b|est[áa]gio|estagio|intern\b|internship|trainee|banco de talentos/i.test(
       `${j.titulo || ''} ${statusLower}`
     );
     const isValidLocationDiscard = statusLower.includes('presencial fora de campo grande');
-    if (isValidSeniorityDiscard || isValidLocationDiscard) return false;
+    const isValidTravelOrEnglishOrJavaDiscard =
+      statusLower.includes('viagens a negócios') ||
+      statusLower.includes('nível de inglês b/c') ||
+      statusLower.includes('ecossistema java');
+    if (isValidSeniorityDiscard || isValidLocationDiscard || isValidTravelOrEnglishOrJavaDiscard) return false;
 
     return true;
   });
@@ -1081,7 +1214,13 @@ ${atencaoHtml ? `<b>Pontos de Atenção:</b>\n${atencaoHtml}\n` : ''}
   const filterReasonsMap: Record<string, number> = {};
   filteredOutJobs.forEach((item) => {
     const r = (item.reason || '').toLowerCase();
-    const cat = r.includes('híbrido') || r.includes('hibrido') || r.includes('presencial') || r.includes('on-site')
+    const cat = r.includes('java')
+      ? 'stack incompatível (Java)'
+      : r.includes('viag') || r.includes('travel')
+      ? 'disponibilidade para viagens'
+      : r.includes('inglês') || r.includes('ingles') || r.includes('conversaç')
+      ? 'inglês conversacional (B/C)'
+      : r.includes('híbrido') || r.includes('hibrido') || r.includes('presencial') || r.includes('on-site')
       ? 'presencial / híbrido'
       : r.includes('júnior') || r.includes('junior') || r.includes('jr') || r.includes('estágio') || r.includes('estagio')
       ? 'júnior / estágio'

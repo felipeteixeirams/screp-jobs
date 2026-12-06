@@ -37,8 +37,10 @@ CANDIDATE_PROFILE = """
 PERFIL DO CANDIDATO ALVO:
 - Especialidade: Desenvolvedor Full Stack e Engenheiro de IA
 - Tecnologias Principais: Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker
-- Modelo de Trabalho: 100% Remoto (Brasil), Híbrido, ou Presencial restrito a Campo Grande (MS) (ou aceitando candidatos de outras regiões).
-- Idioma: Inglês técnico/instrumental para leitura e escrita (documentação, issues e código). Vagas que exigem apenas leitura/escrita NÃO devem ser tratadas como exigência de conversação em reuniões faladas.
+- Stack Excluída: NÃO aceita vagas de Java ou frameworks/bibliotecas do ecossistema Java (Java EE, J2EE, Jakarta EE, Spring Boot, Spring Framework, Hibernate, JPA, Quarkus, Micronaut, JSF, JSP, Maven, etc.). JavaScript/TypeScript são aceitos normalmente.
+- Modelo de Trabalho: 100% Remoto (Brasil), Híbrido, ou Presencial restrito a Campo Grande (MS) (ou aceitando candidatos de outras regiões/mudança de endereço).
+- Viagens a Negócios: NÃO aceita vagas que exijam disponibilidade para viajar a negócios ou a trabalho (distinto de avaliar mudança de endereço/relocação).
+- Idioma: Inglês técnico/instrumental apenas para leitura e escrita (documentação, issues e código). NÃO aceita vagas que exijam nível de inglês B (B1/B2), C (C1/C2), avançado/fluente ou conversação falada em inglês. Vagas que exigem apenas leitura/escrita NÃO devem ser tratadas como exigência de conversação.
 - Nível de Experiência: Pleno e Sênior (excluindo vagas exclusivamente Júnior ou Estágio).
 """
 
@@ -49,15 +51,19 @@ Sua missão é realizar uma análise preliminar rigorosa da vaga de emprego para
 {CANDIDATE_PROFILE}
 
 CRITÉRIOS DE AVALIAÇÃO E PONTUAÇÃO (0 a 100):
-1. MODELO DE TRABALHO E LOCALIZAÇÃO: 
+1. MODELO DE TRABALHO, LOCALIZAÇÃO E VIAGENS: 
    - Vagas 100% Remotas ou Híbridas são altamente aceitas.
-   - Vagas Presenciais só devem ser aprovadas se forem estritamente localizadas em Campo Grande (MS) ou aceitarem relocalização/candidatos de outras regiões. Caso contrário, reprovar (Score < {MIN_SCORE}).
+   - Vagas Presenciais só devem ser aprovadas se forem estritamente localizadas em Campo Grande (MS) ou aceitarem relocalização/mudança de endereço. Caso contrário, reprovar (Score < {MIN_SCORE}).
+   - VIAGENS A NEGÓCIOS: Se a vaga exigir disponibilidade para viagens a negócios/trabalho (ex: "disponibilidade para viajar", "viagens eventuais/frequentes", "business travel"), REPROVAR IMEDIATAMENTE (Score < {MIN_SCORE}, aprovado = False). Não confundir viagem a trabalho com mudança de endereço/relocação.
 2. SENIORIDADE: Foco em Pleno e Sênior. Reprovar vagas Júnior ou Estágio.
-3. ADERÊNCIA TÉCNICA: Sinergia forte com Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG ou Docker.
+3. ADERÊNCIA TÉCNICA E EXCLUSÃO DE JAVA:
+   - Sinergia forte com Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG ou Docker.
+   - JAVA E ECOSSISTEMA JAVA: Se a vaga for para Java ou exigir frameworks/libs Java (Java EE, Jakarta EE, Spring Boot, Hibernate, JPA, Quarkus, Micronaut, JSF, JSP, Struts, etc.), REPROVAR IMEDIATAMENTE (Score < {MIN_SCORE}, aprovado = False). Não confundir Java com JavaScript.
 4. VALIDAÇÃO DA EMPRESA E CULTURA: Analise informações disponíveis sobre a empresa na descrição (porte, reputação, modelo de contratação PJ/CLT e transparência). Destaque em 'pontos_atencao' eventuais bandeiras vermelhas ou ambiguidades sobre a cultura e estabilidade.
-5. FIDELIDADE ESTRITA AOS REQUISITOS DE IDIOMA (ANTI-ALUCINAÇÃO):
-   - NUNCA assuma ou invente que a vaga requer "inglês fluente para daily meetings / reuniões diárias" se isso não estiver EXPLICITAMENTE escrito na descrição da vaga.
-   - Se a vaga requerer inglês apenas para leitura, escrita ou documentação técnica, registre com precisão como "Inglês técnico para leitura/escrita de documentação".
+5. IDIOMA (INGLÊS B/C OU CONVERSAÇÃO) E ANTI-ALUCINAÇÃO:
+   - Se a vaga exigir EXPLICITAMENTE nível de inglês B (B1/B2), C (C1/C2), avançado/fluente ou conversação em inglês (ex: reuniões/dailies faladas em inglês), REPROVAR IMEDIATAMENTE (Score < {MIN_SCORE}, aprovado = False).
+   - NUNCA assuma ou invente que a vaga exige "inglês fluente para daily meetings / reuniões diárias" se isso não estiver EXPLICITAMENTE escrito na descrição da vaga.
+   - Se a vaga requerer inglês apenas para leitura, escrita ou documentação técnica, não penalizar e registrar com precisão como "Inglês técnico para leitura/escrita de documentação".
 
 - Score >= {MIN_SCORE}: Vaga aprovada (aprovado = True).
 - Score < {MIN_SCORE}: Vaga reprovada (aprovado = False).

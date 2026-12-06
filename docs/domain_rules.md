@@ -15,13 +15,16 @@
   - `banco de talentos`, `banco de currículos`
 - **Comportamento**: Vagas com esses termos no título ou na descrição são descartadas antes de qualquer requisição à API Gemini para poupar tokens e cota.
 
-### 1.2 Localização e Modelo de Trabalho
+### 1.2 Localização, Modelo de Trabalho e Viagens
 - **100% Remoto (Brasil)**: Aprovado com prioridade máxima.
 - **Híbrido**: Aprovado.
 - **Presencial (Regra Estrita)**:
   - Permitido **EXCLUSIVAMENTE** se o local da vaga for **Campo Grande (MS)**.
-  - Ou se a descrição da vaga mencionar explicitamente que aceita candidatos de outras regiões / pacote de relocação.
+  - Ou se a descrição da vaga mencionar explicitamente que aceita candidatos de outras regiões / pacote de relocação (mudança de endereço).
   - Vagas presenciais em outras cidades (ex: São Paulo, Curitiba, Belo Horizonte) que exijam comparecimento físico obrigatório são **descartadas imediatamente**.
+- **Disponibilidade para Viagens a Negócios (Descarte Imediato)**:
+  - Vagas que exijam **disponibilidade para viajar a negócios/trabalho**, viagens eventuais/frequentes ou `business travel` são **descartadas imediatamente** no pré-filtro e na avaliação da IA.
+  - **Importante**: Esta regra não se confunde com a avaliação de mudança de endereço/relocação, que continua sendo avaliada normalmente pelo critério presencial/localização.
 
 ### 1.3 Regime de Contratação
 - **PJ (Pessoa Jurídica)**: Aprovado.
@@ -52,10 +55,14 @@
 
 ### 1.7 Stack Técnica do Candidato
 - **Tecnologias Core**: Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker.
-- **Tecnologias Eliminatórias Prévias**: Mantidas flexíveis no pré-filtro por enquanto (avaliadas pelo fit de IA) para posterior detalhamento fino de lista negra.
+- **Stack Eliminatória (Descarte Imediato - Java e Ecossistema)**:
+  - Vagas que exigem **Java** ou frameworks/bibliotecas do ecossistema Java (**Java EE**, **J2EE**, **Jakarta EE**, **Spring Boot**, **Spring Framework**, **Spring MVC/Cloud/Data/Security/WebFlux**, **Hibernate**, **JPA**, **Quarkus**, **Micronaut**, **JSF**, **JSP**, **Servlets**, **Struts**, **PrimeFaces**, **JBoss**, **WildFly**, **Maven**, **JUnit**, **Mockito**, **Lombok**, **MyBatis**, etc.) são **descartadas imediatamente** no pré-filtro e reprovadas na IA.
+  - **Nota**: `JavaScript` e `TypeScript` NÃO são afetados por essa regra (limites estritos de palavra `\bjava\b`).
 
 ### 1.8 Idioma (Inglês) e Anti-Alucinação
-- **Nível Esperado**: Inglês técnico/instrumental para leitura e escrita (código, documentação e pull requests).
+- **Nível Esperado**: Inglês técnico/instrumental apenas para leitura e escrita (código, documentação e pull requests).
+- **Descarte Imediato (Nível B/C ou Conversação)**:
+  - Vagas que exigem **nível de inglês B ou C (B1, B2, C1, C2)**, **inglês fluente/avançado** ou **conversação falada em inglês** (reuniões, dailies, calls com time estrangeiro) são **descartadas imediatamente** no pré-filtro e reprovadas na IA.
 - **Anti-Alucinação Mandatória para o Gemini**:
   - O avaliador **NUNCA** deve assumir ou deduzir que a vaga exige conversação fluente em inglês para daily meetings se isso não estiver escrito **literalmente e explicitamente** na descrição.
   - Vagas que pedem leitura e escrita técnica não devem ser marcadas como risco de idioma falado.
