@@ -58,7 +58,7 @@ ${CANDIDATE_PROFILE}
 CRITÉRIOS DE AVALIAÇÃO E PONTUAÇÃO (0 a 100):
 1. MODELO DE TRABALHO E LOCALIZAÇÃO: 
    - Vagas 100% Remotas ou Híbridas são aprovadas.
-   - Vagas Presenciais só são aprovadas se forem em Campo Grande (MS) ou aceitarem relocalização/outras regiões. Vagas presenciais em outras localidades devem ser reprovadas imediatamente (Score < 75, aprovado = False).
+   - Vagas Presenciais só são aprovadas se forem em Campo Grande (MS) ou aceitarem relocalização/outras regiões. Vagas presenciais em outras localidades devem ser reprovadas imediatamente (Score < 85, aprovado = False).
 2. SENIORIDADE: Foco exclusivo em Pleno, Sênior e Especialista/Lead. Reprovar se a vaga for para Júnior ou Estágio.
 3. REGIME: PJ e CLT aceitos com equivalência.
 4. ADERÊNCIA TÉCNICA: Sinergia forte com Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG ou Docker.
@@ -67,8 +67,8 @@ CRITÉRIOS DE AVALIAÇÃO E PONTUAÇÃO (0 a 100):
    - NUNCA deduza ou invente que a vaga exige "inglês fluente para daily meetings / reuniões diárias" se isso não estiver EXPLICITAMENTE escrito na descrição da vaga.
    - Se a vaga requerer inglês apenas para leitura, escrita ou documentação técnica, registre com precisão em 'pontos_fortes' ou 'pontos_atencao' como "Inglês técnico para leitura/escrita de documentação", SEM tratar como exigência de conversação falada ou reuniões.
 
-- Score >= 75: Vaga aprovada (aprovado = True).
-- Score < 75: Vaga reprovada (aprovado = False).
+- Score >= 85: Vaga aprovada (aprovado = True).
+- Score < 85: Vaga reprovada (aprovado = False).
 - Resumo_motivo: Explicação concisa (2-3 frases) cobrindo a decisão, senioridade, aderência técnica, confirmação de modelo de trabalho e validação da empresa.
 - Pontos_fortes: Tecnologias compatíveis e diferenciais positivos da empresa.
 - Pontos_atencao: Lacunas técnicas, ambiguidades contratuais ou riscos na cultura/empresa (apenas o que estiver comprovado na descrição).
@@ -372,7 +372,7 @@ export function generateFreshBatch(searchTerms: string[] = ["Full Stack", "AI En
 // Deep heuristic analysis engine for realistic candidate fit when API key is pending attachment
 export function evaluateJobDeepHeuristic(
   job: { titulo: string; empresa?: string; descricao?: string; portal?: string },
-  minScore = 75,
+  minScore = 85,
   candidateProfile = CANDIDATE_PROFILE
 ): {
   score: number;
@@ -488,7 +488,7 @@ export function evaluateJobDeepHeuristic(
 export async function evaluateJobUnified(
   job: { titulo: string; empresa?: string; portal?: string; link?: string; descricao?: string },
   candidateProfile = CANDIDATE_PROFILE,
-  minScore = 75,
+  minScore = 85,
   modelName?: string
 ): Promise<{
   score: number;
@@ -606,16 +606,43 @@ app.post('/api/config', (req, res) => {
 app.get('/api/filter_audit', (req, res) => {
   const cfg = readJobConfig();
   const seen = readSeenJobs();
-  
-  const potentialFalseNegatives = seen.filter(j => {
+
+  const potentialFalseNegatives = seen.filter((j) => {
     const text = `${j.titulo || ''} ${j.descricao || ''}`.toLowerCase();
-    const isDiscarded = !j.aprovado && (j.status || '').toLowerCase().includes('descartada');
-    const hasCoreTech = text.includes('python') || text.includes('typescript') || text.includes('llamaindex');
-    return isDiscarded && hasCoreTech;
+    const statusLower = (j.status || '').toLowerCase();
+    const isDiscarded = !j.aprovado && statusLower.includes('descartada');
+    if (!isDiscarded) return false;
+
+    const hasCoreTech =
+      text.includes('python') ||
+      text.includes('typescript') ||
+      text.includes('llamaindex') ||
+      text.includes('c#') ||
+      text.includes('.net') ||
+      text.includes('nestjs');
+    if (!hasCoreTech) return false;
+
+    // Exclude clearly valid disqualifications (junior/intern/trainee/talent pool or non-CG presencial)
+    const isValidSeniorityDiscard = /j[úu]nior|junior|\bjr\b|est[áa]gio|estagio|intern\b|internship|trainee|banco de talentos/i.test(
+      `${j.titulo || ''} ${statusLower}`
+    );
+    const isValidLocationDiscard = statusLower.includes('presencial fora de campo grande');
+    if (isValidSeniorityDiscard || isValidLocationDiscard) return false;
+
+    return true;
   });
 
-  const keywords = cfg.disqualify_keywords || [];
-  const duplicates = keywords.filter((item: string, index: number) => keywords.indexOf(item) !== index);
+  const keywords: string[] = Array.isArray(cfg.disqualify_keywords) ? cfg.disqualify_keywords : [];
+  const seenKw = new Set<string>();
+  const duplicates: string[] = [];
+  for (const kw of keywords) {
+    const norm = String(kw).trim().toLowerCase();
+    if (seenKw.has(norm)) {
+      duplicates.push(kw);
+    } else {
+      seenKw.add(norm);
+    }
+  }
 
   res.json({
     success: true,
@@ -626,7 +653,7 @@ app.get('/api/filter_audit', (req, res) => {
       duplicateKeywords: duplicates,
       blockedAggregatorsCount: (cfg.blocked_aggregators || []).length,
       featuredCompaniesCount: (cfg.featured_product_companies || []).length,
-    }
+    },
   });
 });
 
@@ -792,9 +819,10 @@ app.post('/api/simulate_pipeline', async (req, res) => {
     if (j.link) seenKeys.add(String(j.link).trim().toLowerCase());
   });
 
+  const cfg = readJobConfig();
   const customKeywords = Array.isArray(req.body.disqualifyKeywords) && req.body.disqualifyKeywords.length > 0 ? req.body.disqualifyKeywords : undefined;
-  const minScore = typeof req.body.minScore === 'number' ? req.body.minScore : 75;
-  const searchTerms = Array.isArray(req.body.searchTerms) && req.body.searchTerms.length > 0 ? req.body.searchTerms : ["Full Stack", "AI Engineer", "Python"];
+  const minScore = typeof req.body.minScore === 'number' ? req.body.minScore : (typeof cfg.min_score === 'number' ? cfg.min_score : 85);
+  const searchTerms = Array.isArray(req.body.searchTerms) && req.body.searchTerms.length > 0 ? req.body.searchTerms : (cfg.search_terms || ["Full Stack", "AI Engineer", "Python"]);
   const candidateProfile = req.body.candidateProfile || CANDIDATE_PROFILE;
   const maxJobsToEval = typeof req.body.maxJobsToEval === 'number' ? req.body.maxJobsToEval : 15;
   const mode = req.body.mode || 'fresh_scrape';
@@ -1234,6 +1262,7 @@ app.get('/api/python_files', (req, res) => {
       'python_app/ai_evaluator.py',
       'python_app/telegram_bot.py',
       'requirements.txt',
+      'job_config.json',
       'seen_jobs.json',
       'pipeline_metrics.json',
       'docs/specs/evolution_spec.md',
@@ -1257,10 +1286,71 @@ app.get('/api/python_files', (req, res) => {
 // Dev or Prod setup with Vite
 async function startServer() {
   if (!isProduction) {
+    // Serve a zero-WebSocket Vite client shim in dev preview so HMR disabled mode never triggers WebSocket connection errors
+    app.get('/@vite/client', (_req, res) => {
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.send(`
+const sheetsMap = new Map();
+if (typeof document !== "undefined") {
+  document.querySelectorAll("style[data-vite-dev-id]").forEach((el) => {
+    sheetsMap.set(el.getAttribute("data-vite-dev-id"), el);
+  });
+}
+export function updateStyle(id, content) {
+  let style = sheetsMap.get(id);
+  if (!style) {
+    style = document.createElement("style");
+    style.setAttribute("type", "text/css");
+    style.setAttribute("data-vite-dev-id", id);
+    style.textContent = content;
+    document.head.appendChild(style);
+    sheetsMap.set(id, style);
+  } else if (style.textContent !== content) {
+    style.textContent = content;
+  }
+}
+export function removeStyle(id) {
+  const style = sheetsMap.get(id);
+  if (style) {
+    style.remove();
+    sheetsMap.delete(id);
+  }
+}
+export function createHotContext() {
+  return {
+    data: {},
+    accept() {},
+    acceptExports() {},
+    dispose() {},
+    prune() {},
+    decline() {},
+    invalidate() {},
+    on() {},
+    off() {},
+    send() {},
+  };
+}
+export function injectQuery(url, queryToInject) {
+  if (!url || (url[0] !== "." && url[0] !== "/")) return url;
+  const pathname = url.replace(/[?#].*$/, "");
+  const { search, hash } = new URL(url, "http://vite.dev");
+  return pathname + "?" + queryToInject + (search ? "&" + search.slice(1) : "") + (hash || "");
+}
+export class ErrorOverlay extends HTMLElement {
+  constructor() { super(); }
+  close() { this.remove(); }
+}
+if (typeof customElements !== "undefined" && !customElements.get("vite-error-overlay")) {
+  customElements.define("vite-error-overlay", ErrorOverlay);
+}
+`);
+    });
+
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
         hmr: false,
+        ws: false,
       },
       appType: 'spa',
     });

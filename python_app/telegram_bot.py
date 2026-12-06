@@ -1,6 +1,6 @@
 """
 Módulo de Notificação via Telegram Bot API.
-Envia alertas formatados em HTML para vagas aprovadas (score >= 75)
+Envia alertas formatados em HTML para vagas aprovadas (score >= 85)
 com controle de taxa (throttling / rate-limiting) para respeitar os limites do Telegram.
 """
 

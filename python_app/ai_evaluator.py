@@ -6,6 +6,7 @@ Utiliza o modelo gemini-3.1-flash-lite com resposta estruturada em JSON Schema.
 import os
 import json
 import logging
+from pathlib import Path
 from typing import Dict, Any, Optional
 try:
     from pydantic import BaseModel, Field
@@ -16,6 +17,20 @@ except ImportError:
         return None
 
 logger = logging.getLogger(__name__)
+
+def _load_min_score(default: int = 85) -> int:
+    cfg_path = Path(__file__).resolve().parent.parent / "job_config.json"
+    if cfg_path.exists():
+        try:
+            with open(cfg_path, "r", encoding="utf-8") as f:
+                val = json.load(f).get("min_score")
+                if isinstance(val, (int, float)):
+                    return int(val)
+        except Exception:
+            pass
+    return default
+
+MIN_SCORE = _load_min_score(85)
 
 # Perfil do Candidato fornecido pelo usuário
 CANDIDATE_PROFILE = """
@@ -36,7 +51,7 @@ Sua missão é realizar uma análise preliminar rigorosa da vaga de emprego para
 CRITÉRIOS DE AVALIAÇÃO E PONTUAÇÃO (0 a 100):
 1. MODELO DE TRABALHO E LOCALIZAÇÃO: 
    - Vagas 100% Remotas ou Híbridas são altamente aceitas.
-   - Vagas Presenciais só devem ser aprovadas se forem estritamente localizadas em Campo Grande (MS) ou aceitarem relocalização/candidatos de outras regiões. Caso contrário, reprovar (Score < 75).
+   - Vagas Presenciais só devem ser aprovadas se forem estritamente localizadas em Campo Grande (MS) ou aceitarem relocalização/candidatos de outras regiões. Caso contrário, reprovar (Score < {MIN_SCORE}).
 2. SENIORIDADE: Foco em Pleno e Sênior. Reprovar vagas Júnior ou Estágio.
 3. ADERÊNCIA TÉCNICA: Sinergia forte com Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG ou Docker.
 4. VALIDAÇÃO DA EMPRESA E CULTURA: Analise informações disponíveis sobre a empresa na descrição (porte, reputação, modelo de contratação PJ/CLT e transparência). Destaque em 'pontos_atencao' eventuais bandeiras vermelhas ou ambiguidades sobre a cultura e estabilidade.
@@ -44,8 +59,8 @@ CRITÉRIOS DE AVALIAÇÃO E PONTUAÇÃO (0 a 100):
    - NUNCA assuma ou invente que a vaga requer "inglês fluente para daily meetings / reuniões diárias" se isso não estiver EXPLICITAMENTE escrito na descrição da vaga.
    - Se a vaga requerer inglês apenas para leitura, escrita ou documentação técnica, registre com precisão como "Inglês técnico para leitura/escrita de documentação".
 
-- Score >= 85: Vaga aprovada (aprovado = True).
-- Score < 85: Vaga reprovada (aprovado = False).
+- Score >= {MIN_SCORE}: Vaga aprovada (aprovado = True).
+- Score < {MIN_SCORE}: Vaga reprovada (aprovado = False).
 - Resumo_motivo: Explicação concisa (2-3 frases) cobrindo a decisão, senioridade, aderência técnica, validação de local/remoto e empresa.
 - Pontos_fortes: Tecnologias compatíveis e diferenciais positivos da empresa.
 - Pontos_atencao: Lacunas técnicas, ambiguidades contratuais ou riscos na cultura/empresa (apenas o comprovado no texto).
@@ -60,7 +75,7 @@ class JobEvaluation(BaseModel):
     )
     aprovado: bool = Field(
         ...,
-        description="True se o score for maior ou igual a 75 e alinhado ao perfil"
+        description=f"True se o score for maior ou igual a {MIN_SCORE} e alinhado ao perfil"
     )
     resumo_motivo: str = Field(
         ...,
@@ -159,12 +174,12 @@ DESCRIÇÃO DA VAGA:
         response_text = response.text or "{}"
         parsed_data = json.loads(response_text)
 
-        # Garante a coerência do campo aprovado com a regra de score >= 85
+        # Garante a coerência do campo aprovado com a regra de score >= MIN_SCORE
         score = int(parsed_data.get("score", 0))
         aprovado = bool(parsed_data.get("aprovado", False))
-        if score >= 85 and not aprovado:
+        if score >= MIN_SCORE and not aprovado:
             aprovado = True
-        elif score < 85 and aprovado:
+        elif score < MIN_SCORE and aprovado:
             aprovado = False
 
         result = {

@@ -120,6 +120,7 @@ export default function App() {
   const [windowState, setWindowState] = useState<WindowState>('normal');
   const [aboutModalOpen, setAboutModalOpen] = useState<boolean>(false);
   const [recycleModalOpen, setRecycleModalOpen] = useState<boolean>(false);
+  const [resetMetricsModalOpen, setResetMetricsModalOpen] = useState<boolean>(false);
   const [selectedDesktopIcon, setSelectedDesktopIcon] = useState<string | null>(null);
 
   // Sound & CRT Retro Effects
@@ -235,6 +236,8 @@ Requisitos:
   });
   const [evaluatingSandbox, setEvaluatingSandbox] = useState<boolean>(false);
   const [sandboxEvaluation, setSandboxEvaluation] = useState<EvaluationResult | null>(null);
+  const [sandboxError, setSandboxError] = useState<string | null>(null);
+  const [historyError, setHistoryError] = useState<string | null>(null);
 
   // Code Hub state
   const [pythonFiles, setPythonFiles] = useState<Record<string, string>>({});
@@ -506,17 +509,23 @@ Requisitos:
     }
   };
 
-  const handleResetMetrics = async () => {
-    if (!window.confirm('Deseja recarregar as métricas com o registro de referência de 141 vagas?')) return;
+  const handleResetMetrics = () => {
+    playWin95Audio('click');
+    setResetMetricsModalOpen(true);
+  };
+
+  const executeResetMetrics = async () => {
     try {
       const res = await fetch('/api/metrics/reset', { method: 'POST' });
       const data = await res.json();
       if (data.success && data.metrics) {
         setPipelineMetrics(data.metrics);
+        setResetMetricsModalOpen(false);
         playWin95Audio('success');
       }
     } catch (err) {
       console.error('Failed to reset metrics', err);
+      setResetMetricsModalOpen(false);
     }
   };
 
@@ -631,6 +640,7 @@ Requisitos:
   const handleEvaluateSandbox = async () => {
     setEvaluatingSandbox(true);
     setSandboxEvaluation(null);
+    setSandboxError(null);
     playWin95Audio('click');
 
     try {
@@ -651,11 +661,11 @@ Requisitos:
         setSandboxEvaluation(data.evaluation);
         playWin95Audio('chord');
       } else {
-        alert(data.error || 'Falha ao avaliar vaga com Gemini');
+        setSandboxError(data.error || 'Falha ao avaliar vaga com Gemini');
         playWin95Audio('ding');
       }
     } catch (err: any) {
-      alert(`Erro na requisição: ${err.message}`);
+      setSandboxError(`Erro na requisição: ${err.message}`);
       playWin95Audio('ding');
     } finally {
       setEvaluatingSandbox(false);
@@ -664,6 +674,7 @@ Requisitos:
 
   const handleClearHistory = async () => {
     playWin95Audio('recycle');
+    setHistoryError(null);
     try {
       const res = await fetch('/api/seen_jobs', {
         method: 'POST',
@@ -679,10 +690,12 @@ Requisitos:
         ]);
         setRecycleModalOpen(false);
         playWin95Audio('recycle');
+      } else {
+        setHistoryError(data.error || 'Falha ao limpar histórico.');
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
-      alert('Erro ao limpar histórico.');
+      setHistoryError(err?.message || 'Erro ao limpar histórico.');
     }
   };
 
@@ -2709,7 +2722,7 @@ Requisitos:
                               <span className="text-xs text-slate-400 font-medium">de {m.ai_evaluated} analisadas</span>
                             </div>
                             <div className="mt-1 text-[11px] text-slate-400">
-                              Score de corte rigoroso ≥ 75/100
+                              Score de corte rigoroso ≥ {minScore}/100
                             </div>
                           </div>
 
@@ -3842,6 +3855,13 @@ Modelo: 100% Remoto no Brasil (contratação PJ / CLT).`,
                       Resultado da Análise
                     </h3>
 
+                    {sandboxError && (
+                      <div className="p-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-400 text-xs font-medium flex items-center gap-2">
+                        <AlertTriangle className="w-4 h-4 shrink-0" />
+                        <span>{sandboxError}</span>
+                      </div>
+                    )}
+
                     {!sandboxEvaluation ? (
                       <div className="py-12 text-center text-slate-400 text-xs font-medium">
                         Preencha os dados e clique em "Avaliar Vaga com Gemini" para inspecionar a resposta da IA.
@@ -4456,50 +4476,151 @@ Modelo: 100% Remoto no Brasil (contratação PJ / CLT).`,
         </div>
       )}
 
-      {/* CLASSIC CONFIRM RECYCLE MODAL */}
-      {isWin95 && recycleModalOpen && (
-        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-          <div className="win95-window w-full max-w-sm p-1 shadow-2xl">
-            <div className="win95-titlebar flex items-center justify-between text-xs select-none">
-              <span className="font-bold">Confirmar Exclusão de Histórico</span>
-              <button
-                onClick={() => setRecycleModalOpen(false)}
-                className="win95-titlebar-btn w-4 h-4 text-[10px]"
-              >
-                ✕
-              </button>
-            </div>
+      {/* CONFIRM RECYCLE / CLEAR HISTORY MODAL (All Themes) */}
+      {recycleModalOpen && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          {isWin95 ? (
+            <div className="win95-window w-full max-w-sm p-1 shadow-2xl">
+              <div className="win95-titlebar flex items-center justify-between text-xs select-none">
+                <span className="font-bold">Confirmar Exclusão de Histórico</span>
+                <button
+                  onClick={() => setRecycleModalOpen(false)}
+                  className="win95-titlebar-btn w-4 h-4 text-[10px]"
+                >
+                  ✕
+                </button>
+              </div>
 
-            <div className="p-4 space-y-4 text-xs font-sans text-black">
-              <div className="flex items-start gap-3">
-                <div className="text-3xl">🗑️</div>
-                <div>
-                  <p className="font-bold">
-                    Tem certeza de que deseja esvaziar o histórico de vagas vistas (seen_jobs.json)?
-                  </p>
-                  <p className="text-[11px] text-slate-600 mt-1">
-                    Todas as {seenJobs.length} vagas registradas serão apagadas e o robô voltará a reconhecê-las como inéditas.
-                  </p>
+              <div className="p-4 space-y-4 text-xs font-sans text-black">
+                <div className="flex items-start gap-3">
+                  <div className="text-3xl">🗑️</div>
+                  <div>
+                    <p className="font-bold">
+                      Tem certeza de que deseja esvaziar o histórico de vagas vistas (seen_jobs.json)?
+                    </p>
+                    <p className="text-[11px] text-slate-600 mt-1">
+                      Todas as {seenJobs.length} vagas registradas serão apagadas e o robô voltará a reconhecê-las como inéditas.
+                    </p>
+                  </div>
+                </div>
+
+                {historyError && (
+                  <div className="p-2 bg-rose-100 border border-rose-400 text-rose-800 text-[11px] font-medium">
+                    {historyError}
+                  </div>
+                )}
+
+                <div className="flex justify-end gap-2 pt-2">
+                  <button
+                    onClick={handleClearHistory}
+                    className="win95-btn px-4 py-1 font-bold text-xs"
+                  >
+                    Sim
+                  </button>
+                  <button
+                    onClick={() => {
+                      setRecycleModalOpen(false);
+                      playWin95Audio('click');
+                    }}
+                    className="win95-btn px-4 py-1 font-bold text-xs"
+                  >
+                    Não
+                  </button>
                 </div>
               </div>
-
-              <div className="flex justify-end gap-2 pt-2">
+            </div>
+          ) : (
+            <div
+              className={`w-full max-w-md rounded-xl border-2 p-5 shadow-2xl space-y-4 ${
+                themeMode === 'light'
+                  ? 'bg-white border-slate-300 text-slate-900'
+                  : 'bg-[#0b1220] border-slate-700 text-slate-100'
+              }`}
+            >
+              <div className="flex items-center justify-between border-b pb-3 border-slate-700/40">
+                <div className="flex items-center gap-2 text-sm font-bold text-rose-400">
+                  <Trash2 className="w-4 h-4" />
+                  <span>Confirmar Exclusão de Histórico</span>
+                </div>
                 <button
-                  onClick={handleClearHistory}
-                  className="win95-btn px-4 py-1 font-bold text-xs"
+                  onClick={() => setRecycleModalOpen(false)}
+                  className="p-1 rounded-lg hover:bg-slate-800/40 text-slate-400 cursor-pointer"
                 >
-                  Sim
-                </button>
-                <button
-                  onClick={() => {
-                    setRecycleModalOpen(false);
-                    playWin95Audio('click');
-                  }}
-                  className="win95-btn px-4 py-1 font-bold text-xs"
-                >
-                  Não
+                  <X className="w-4 h-4" />
                 </button>
               </div>
+              <div className="space-y-1.5 text-xs">
+                <p className="font-semibold">
+                  Tem certeza de que deseja esvaziar o histórico de vagas vistas (seen_jobs.json)?
+                </p>
+                <p className="text-slate-400">
+                  Todas as {seenJobs.length} vagas registradas serão apagadas e o robô voltará a reconhecê-las como inéditas.
+                </p>
+              </div>
+              {historyError && (
+                <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-400 text-xs">
+                  {historyError}
+                </div>
+              )}
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  onClick={() => setRecycleModalOpen(false)}
+                  className="px-4 py-1.5 text-xs font-bold rounded-lg border border-slate-600/50 hover:bg-slate-800/40 cursor-pointer"
+                >
+                  Cancelar
+                </button>
+                <button
+                  onClick={handleClearHistory}
+                  className="px-4 py-1.5 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-500 text-white cursor-pointer"
+                >
+                  Esvaziar Histórico
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* CONFIRM RESET METRICS MODAL (All Themes) */}
+      {resetMetricsModalOpen && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div
+            className={`w-full max-w-md p-5 space-y-4 shadow-2xl ${
+              isWin95
+                ? 'win95-window text-black font-sans'
+                : themeMode === 'light'
+                ? 'bg-white border-2 border-slate-300 rounded-xl text-slate-900'
+                : 'bg-[#0b1220] border-2 border-slate-700 rounded-xl text-slate-100'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-bold flex items-center gap-2">
+                <RotateCcw className="w-4 h-4 text-blue-400" />
+                Restaurar Métricas de Referência
+              </span>
+              <button
+                onClick={() => setResetMetricsModalOpen(false)}
+                className="p-1 text-slate-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-xs opacity-85">
+              Deseja recarregar as métricas com o registro de referência de 141 vagas?
+            </p>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                onClick={() => setResetMetricsModalOpen(false)}
+                className={isWin95 ? 'win95-btn px-4 py-1 text-xs font-bold' : 'px-4 py-1.5 text-xs font-bold rounded-lg border border-slate-600/50 hover:bg-slate-800/40 cursor-pointer'}
+              >
+                Cancelar
+              </button>
+              <button
+                onClick={executeResetMetrics}
+                className={isWin95 ? 'win95-btn px-4 py-1 text-xs font-bold' : 'px-4 py-1.5 text-xs font-bold rounded-lg bg-blue-600 hover:bg-blue-500 text-white cursor-pointer'}
+              >
+                Restaurar
+              </button>
             </div>
           </div>
         </div>

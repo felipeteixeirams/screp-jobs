@@ -38,12 +38,12 @@ if str(root_dir) not in sys.path:
 try:
     from python_app.scraper import scrape_jobs_feed, DEFAULT_SEARCH_TERMS, DEFAULT_LOCATIONS
     from python_app.filters import check_fast_opt_out
-    from python_app.ai_evaluator import evaluate_job_with_gemini
+    from python_app.ai_evaluator import evaluate_job_with_gemini, MIN_SCORE
     from python_app.telegram_bot import send_telegram_alert
 except ImportError:
     from scraper import scrape_jobs_feed, DEFAULT_SEARCH_TERMS, DEFAULT_LOCATIONS
     from filters import check_fast_opt_out
-    from ai_evaluator import evaluate_job_with_gemini
+    from ai_evaluator import evaluate_job_with_gemini, MIN_SCORE
     from telegram_bot import send_telegram_alert
 
 SEEN_JOBS_FILE = Path(__file__).resolve().parent.parent / "seen_jobs.json"
@@ -172,7 +172,7 @@ def write_github_step_summary(run_record: Dict[str, Any], approved_items: List[D
 | 🆕 **2. Vagas Inéditas (Deduplicadas)** | **{m.get('unseen', 0)}** | {fr.get('novelty_rate', 0):.1f}% | {m.get('seen_before', 0)} já estavam em `seen_jobs.json` |
 | ⚡ **3. Sobreviventes ao Pré-Filtro** | **{m.get('surviving_pre_filter', 0)}** | {fr.get('pre_filter_pass_rate', 0):.1f}% | {m.get('pre_filtered_out', 0)} descartadas por critérios rápidos |
 | 🤖 **4. Avaliadas com IA (Gemini 3.1 Flash Lite)** | **{m.get('ai_evaluated', 0)}** | - | Avaliação profunda com JSON Schema |
-| 🏆 **5. Aprovadas na IA (Score ≥ 75)** | **{m.get('ai_approved', 0)}** | {fr.get('ai_approval_rate', 0):.1f}% | 100% Remoto estrito + Stack Full Stack/IA |
+| 🏆 **5. Aprovadas na IA (Score ≥ {MIN_SCORE})** | **{m.get('ai_approved', 0)}** | {fr.get('ai_approval_rate', 0):.1f}% | 100% Remoto estrito + Stack Full Stack/IA |
 | 📲 **6. Notificações no Telegram** | **{m.get('telegram_alerts_sent', 0)}** | 100.0% | Alertas entregues em `@minhasvagastechbot` |
 
 ### 🌐 Saúde dos Scrapers por Plataforma
@@ -537,7 +537,7 @@ def run_pipeline(dry_run: bool = False, max_jobs_to_eval: int = 15) -> Dict[str,
     logger.info(f"2. Vagas Inéditas (Novas):      {unseen_count:>4} ({novelty_rate:>5.1f}%) [Já vistas: {seen_before_count}]")
     logger.info(f"3. Sobreviventes ao Pré-Filtro: {surviving_count:>4} ({pre_filter_pass_rate:>5.1f}%) [Descartadas: {discarded_count}]")
     logger.info(f"4. Avaliadas com Gemini Flash:  {len(jobs_to_evaluate):>4} (Cota máx: {max_jobs_to_eval})")
-    logger.info(f"5. Aprovadas na IA (≥ 75):      {approved_count:>4} ({ai_approval_rate:>5.1f}%)")
+    logger.info(f"5. Aprovadas na IA (≥ {MIN_SCORE}):      {approved_count:>4} ({ai_approval_rate:>5.1f}%)")
     logger.info(f"6. Notificações Telegram:       {notifications_sent:>4} (100.0% das aprovadas)")
     logger.info(f"Duração Total: {elapsed:.1f}s | Conversão Fim-a-Fim: {end_to_end_conversion:.1f}%")
     logger.info("=" * 65)
