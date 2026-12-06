@@ -1,17 +1,70 @@
 {
   "summary": {
-    "total_runs": 39,
-    "last_run_timestamp": "2026-12-05T20:09:33.843200",
-    "total_raw_scraped": 4807,
-    "total_unseen_detected": 3364,
-    "total_pre_filtered_out": 245,
-    "total_ai_evaluated": 527,
-    "total_ai_approved": 25,
-    "total_telegram_alerts": 25,
-    "avg_execution_time_seconds": 17.9,
-    "overall_approval_rate_percent": 4.7
+    "total_runs": 40,
+    "last_run_timestamp": "2026-12-06T06:47:53.276182",
+    "total_raw_scraped": 4894,
+    "total_unseen_detected": 3422,
+    "total_pre_filtered_out": 250,
+    "total_ai_evaluated": 542,
+    "total_ai_approved": 30,
+    "total_telegram_alerts": 30,
+    "avg_execution_time_seconds": 18.4,
+    "overall_approval_rate_percent": 5.5
   },
   "runs": [
+    {
+      "run_id": "run_20261206_064753",
+      "timestamp": "2026-12-06T06:47:53.276182",
+      "trigger": "github_actions",
+      "status": "success",
+      "execution_time_seconds": 37.17,
+      "metrics": {
+        "raw_scraped": 87,
+        "seen_before": 29,
+        "unseen": 58,
+        "pre_filtered_out": 5,
+        "surviving_pre_filter": 53,
+        "ai_evaluated": 15,
+        "ai_approved": 5,
+        "ai_rejected": 10,
+        "telegram_alerts_sent": 5
+      },
+      "funnel_rates": {
+        "novelty_rate": 66.7,
+        "pre_filter_pass_rate": 91.4,
+        "ai_approval_rate": 33.3,
+        "end_to_end_conversion": 5.7
+      },
+      "by_portal": {
+        "indeed": 36,
+        "linkedin": 42,
+        "nerdin": 50
+      },
+      "by_query": {
+        "Full Stack - Remoto": 9,
+        "Full Stack - Brasil": 13,
+        "Full Stack - Campo Grande, MS": 0,
+        "AI Engineer - Remoto": 16,
+        "AI Engineer - Brasil": 4,
+        "AI Engineer - Campo Grande, MS": 0,
+        "Desenvolvedor Python - Remoto": 8,
+        "Desenvolvedor Python - Brasil": 0,
+        "Desenvolvedor Python - Campo Grande, MS": 0,
+        "Backend TypeScript - Remoto": 13,
+        "Backend TypeScript - Brasil": 1,
+        "Backend TypeScript - Campo Grande, MS": 0,
+        "Desenvolvedor C# .NET - Remoto": 12,
+        "Desenvolvedor C# .NET - Brasil": 2,
+        "Desenvolvedor C# .NET - Campo Grande, MS": 0
+      },
+      "top_filter_reasons": {
+        "inglês conversacional (B/C)": 3,
+        "stack incompatível (Java)": 2
+      },
+      "health_notes": [
+        "Portal Nerdin raspado com sucesso (50 vagas)."
+      ]
+    },
     {
       "run_id": "run_20261205_200933",
       "timestamp": "2026-12-05T20:09:33.843200",
