@@ -323,6 +323,8 @@ def run_pipeline(dry_run: bool = False, max_jobs_to_eval: int = 15) -> Dict[str,
             category = "outros"
             if "java" in reason_lower:
                 category = "stack incompatível (Java)"
+            elif ".net" in reason_lower or "c#" in reason_lower:
+                category = "stack júnior (.NET / C#)"
             elif "viag" in reason_lower or "travel" in reason_lower:
                 category = "disponibilidade para viagens"
             elif "ingles" in reason_lower or "inglês" in reason_lower or "conversac" in reason_lower:
@@ -362,7 +364,7 @@ def run_pipeline(dry_run: bool = False, max_jobs_to_eval: int = 15) -> Dict[str,
     # Ranqueamento Pré-IA determinístico por afinidade de stack e empresa
     def pre_rank_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         config_path = Path(__file__).resolve().parent.parent / "job_config.json"
-        preferred_stack = ["python", "typescript", "node.js", "nestjs", "c#", ".net", "llamaindex", "rag", "docker", "ai", "llm"]
+        preferred_stack = ["python", "typescript", "javascript", "node.js", "nestjs", "react", "next.js", "llamaindex", "rag", "docker", "ai", "llm"]
         featured_companies = []
         if config_path.exists():
             try:

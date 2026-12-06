@@ -42,13 +42,14 @@ export function getGeminiClient(): GoogleGenAI | null {
 const CANDIDATE_PROFILE = `
 PERFIL DO CANDIDATO ALVO:
 - Especialidade: Desenvolvedor Full Stack e Engenheiro de IA
-- Tecnologias Principais: Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker
+- Tecnologias Dominantes (Pleno / Sênior): Python, JavaScript, TypeScript, Node.js, NestJS, React/Next.js, LlamaIndex, RAG, Docker
+- Tecnologias em Nível Júnior (< 1 ano): C# e .NET (ASP.NET, Entity Framework). O candidato trabalhou menos de 1 ano com .NET e não domina configuração de ambiente nem ritos dessa stack — vagas dedicadas a .NET/C# não são compatíveis com nível Pleno/Sênior mesmo com assistência de IA.
 - Stack Excluída: NÃO aceita vagas de Java ou frameworks/bibliotecas do ecossistema Java (Java EE, J2EE, Jakarta EE, Spring Boot, Spring Framework, Hibernate, JPA, Quarkus, Micronaut, JSF, JSP, Maven, etc.). JavaScript/TypeScript são aceitos normalmente.
 - Modelo de Trabalho: 100% Remoto (Brasil), Híbrido, ou Presencial restrito a Campo Grande (MS) (ou aceitando candidatos de outras regiões/mudança de endereço).
 - Viagens a Negócios: NÃO aceita vagas que exijam disponibilidade para viajar a negócios ou a trabalho (distinto de avaliar mudança de endereço/relocação).
 - Regime de Contratação: PJ ou CLT aceitos indistintamente.
-- Idioma: Inglês instrumental/técnico apenas para leitura e escrita (documentação, código e comunicação assíncrona). NÃO aceita vagas que exijam nível de inglês B (B1/B2), C (C1/C2), avançado/fluente ou conversação falada.
-- Nível de Experiência: Pleno e Sênior (vagas júnior, estágio e trainee são desqualificadas).
+- Idioma: Inglês nível A2 (básico — apenas leitura e escrita técnica de documentação, código e comunicação assíncrona). NÃO possui nível B1/B2/C1/C2 e NÃO aceita vagas que exijam qualquer conversação falada em inglês (mesmo "conversação técnica" ou "sem necessidade de fluência nativa").
+- Nível de Experiência: Pleno e Sênior em Python / JavaScript / TypeScript / Node.js / IA (vagas júnior, estágio, trainee e vagas dedicadas a .NET/C# são desqualificadas).
 `;
 
 const SYSTEM_INSTRUCTION = `
@@ -61,23 +62,26 @@ CRITÉRIOS DE AVALIAÇÃO E PONTUAÇÃO (0 a 100):
 1. MODELO DE TRABALHO, LOCALIZAÇÃO E VIAGENS: 
    - Vagas 100% Remotas ou Híbridas são aprovadas.
    - Vagas Presenciais só são aprovadas se forem em Campo Grande (MS) ou aceitarem relocalização/mudança de endereço. Vagas presenciais em outras localidades devem ser reprovadas imediatamente (Score < 85, aprovado = False).
-   - VIAGENS A NEGÓCIOS: Vagas que exigem disponibilidade para viagens a negócios/trabalho ("disponibilidade para viajar", "viagens eventuais/frequentes", "business travel") devem ser reprovadas imediatamente (Score < 85, aprovado = False). Não confundir viagem a trabalho com mudança de endereço/relocação.
-2. SENIORIDADE: Foco exclusivo em Pleno, Sênior e Especialista/Lead. Reprovar se a vaga for para Júnior ou Estágio.
+   - VIAGENS A NEGÓCIOS: Vagas que exigem disponibilidade para viagens a negócios/trabalho ("disponibilidade para viajar", "viagens de até 50%", "business travel") devem ser reprovadas imediatamente (Score <= 40, aprovado = False). Não confundir viagem a trabalho com mudança de endereço/relocação.
+2. SENIORIDADE REAL POR STACK (.NET / C# = JÚNIOR):
+   - Foco exclusivo em Pleno, Sênior e Especialista/Lead nas stacks dominantes (Python, JS/TS, Node.js, IA). Reprovar se a vaga for para Júnior ou Estágio.
+   - VAGAS DEDICADAS A .NET / C#: O candidato tem menos de 1 ano em C#/.NET (nível Júnior) e não domina configuração de ambiente/ritos .NET. Se a vaga for dedicada a .NET/C# (ex: "Desenvolvedor .NET Pleno/Sênior"), REPROVAR E BAIXAR O SCORE (Score <= 55, aprovado = False).
 3. REGIME: PJ e CLT aceitos com equivalência.
 4. ADERÊNCIA TÉCNICA E EXCLUSÃO DE JAVA:
-   - Sinergia forte com Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG ou Docker.
-   - JAVA E ECOSSISTEMA JAVA: Se a vaga exigir Java ou frameworks/bibliotecas Java (Java EE, J2EE, Jakarta EE, Spring Boot, Spring Framework, Hibernate, JPA, Quarkus, Micronaut, JSF, JSP, Struts, etc.), reprovar imediatamente (Score < 85, aprovado = False). Não confundir Java com JavaScript.
+   - Sinergia forte com Python, JavaScript, TypeScript, Node.js, NestJS, React/Next.js, LlamaIndex, RAG ou Docker.
+   - JAVA E ECOSSISTEMA JAVA: Se a vaga exigir Java ou frameworks/bibliotecas Java (Java EE, J2EE, Jakarta EE, Spring Boot, Spring Framework, Hibernate, JPA, Quarkus, Micronaut, JSF, JSP, Struts, etc.), reprovar imediatamente (Score <= 30, aprovado = False). Não confundir Java com JavaScript.
 5. VALIDAÇÃO DA EMPRESA E CULTURA: Analise informações disponíveis sobre a empresa na descrição (porte, reputação, modelo de contratação PJ/CLT e transparência). Destaque em 'pontos_atencao' eventuais bandeiras vermelhas ou ambiguidades sobre a cultura e estabilidade.
-6. IDIOMA (INGLÊS B/C OU CONVERSAÇÃO) E ANTI-ALUCINAÇÃO:
-   - Se a vaga exigir EXPLICITAMENTE nível de inglês B (B1/B2), C (C1/C2), avançado/fluente ou conversação falada em inglês (reuniões/dailies em inglês), reprovar imediatamente (Score < 85, aprovado = False).
+6. IDIOMA (CANDIDATO É NÍVEL A2 — PROIBIDO CONVERSAÇÃO) E ANTI-ALUCINAÇÃO:
+   - O candidato está no nível A2 (somente leitura/escrita técnica). Se a vaga exigir EXPLICITAMENTE qualquer conversação falada em inglês — inclusive "conversação técnica", "sem fluência nativa", "inglês intermediário" (não restrito a leitura), nível B1/B2/C1/C2, avançado/fluente ou reuniões/dailies/calls em inglês — reprovar imediatamente (Score <= 45, aprovado = False).
+   - NUNCA coloque exigência de conversação em inglês dentro de 'pontos_fortes'.
    - NUNCA deduza ou invente que a vaga exige "inglês fluente para daily meetings / reuniões diárias" se isso não estiver EXPLICITAMENTE escrito na descrição da vaga.
-   - Se a vaga requerer inglês apenas para leitura, escrita ou documentação técnica, registre com precisão em 'pontos_fortes' ou 'pontos_atencao' como "Inglês técnico para leitura/escrita de documentação", SEM tratar como exigência de conversação falada ou reuniões.
+   - Se a vaga requerer inglês apenas para leitura, escrita ou documentação técnica (ou oferecer aulas gratuitas como benefício), registre com precisão em 'pontos_fortes' ou 'pontos_atencao' como "Inglês técnico para leitura/escrita de documentação", SEM tratar como exigência de conversação.
 
 - Score >= 85: Vaga aprovada (aprovado = True).
 - Score < 85: Vaga reprovada (aprovado = False).
 - Resumo_motivo: Explicação concisa (2-3 frases) cobrindo a decisão, senioridade, aderência técnica, confirmação de modelo de trabalho e validação da empresa.
 - Pontos_fortes: Tecnologias compatíveis e diferenciais positivos da empresa.
-- Pontos_atencao: Lacunas técnicas, ambiguidades contratuais ou riscos na cultura/empresa (apenas o que estiver comprovado na descrição).
+- Pontos_atencao: Lacunas técnicas, incompatibilidade de idioma/stack ou riscos na cultura/empresa (apenas o que estiver comprovado na descrição).
 `;
 
 // Helper: Read seen_jobs.json
@@ -151,9 +155,9 @@ function readJobConfig() {
     }
   } catch (e) {}
   return {
-    search_terms: ["Full Stack", "AI Engineer", "Desenvolvedor Python", "Backend TypeScript", "Desenvolvedor C# .NET"],
+    search_terms: ["Full Stack", "AI Engineer", "Desenvolvedor Python", "Backend TypeScript", "Desenvolvedor Node.js"],
     target_locations: ["Remoto", "Brasil", "Campo Grande, MS"],
-    preferred_stack: { "python": 15, "typescript": 12, "node.js": 10, "nestjs": 10, "c#": 8, ".net": 8, "llamaindex": 15, "rag": 15, "docker": 10 },
+    preferred_stack: { "python": 15, "typescript": 14, "javascript": 12, "node.js": 12, "nestjs": 10, "react": 8, "next.js": 8, "llamaindex": 15, "rag": 15, "docker": 10 },
     disqualify_keywords: ["estágio", "estagio", "internship", "intern", "júnior", "junior", "jr", "trainee", "banco de talentos", "banco de currículos"],
     blocked_aggregators: ["jobbol", "banco de vagas", "jobrapido", "sine", "trabalha brasil"],
     featured_product_companies: ["Mercado Livre", "Nubank", "Stone", "Totvs", "Wildlife Studios", "ClickBus", "Hotmart", "VTEX"]
@@ -193,8 +197,10 @@ function normalizeText(input: string): string {
 
 const BUSINESS_TRAVEL_PATTERNS: RegExp[] = [
   /\bdisponibilidade\s+(?:para|de|a)\s+(?:viag(?:em|ens)|viajar)\b/g,
-  /\b(?:para\s+)?viajar\s+(?:a\s+negocios|a\s+trabalho|corporativamente|frequentemente|eventualmente|periodicamente)\b/g,
-  /\bviag(?:em|ens)\s+(?:a\s+negocios|a\s+trabalho|corporativas?|frequentes?|eventuais?|esporadicas?|nacionais|internacionais)\b/g,
+  /\b(?:para\s+)?viajar\s+(?:a\s+negocios|a\s+trabalho|corporativamente|frequentemente|eventualmente|periodicamente|para\s+clientes?)\b/g,
+  /\bviag(?:em|ens)\s+(?:a\s+negocios|a\s+trabalho|corporativas?|frequentes?|eventuais?|esporadicas?|nacionais|internacionais|para\s+clientes?|para\s+sites?)\b/g,
+  /\bviag(?:em|ens)\s+(?:de\s+)?(?:ate\s+)?[1-9]\d?\s*%/g,
+  /\btravel\s+(?:up\s+to\s+|around\s+)?[1-9]\d?\s*%/g,
   /\b(?:realizar|fazer|efetuar)\s+viag(?:em|ens)\b/g,
   /\b(?:business\s+travel|travel\s+required|willing(?:ness)?\s+to\s+travel|ability\s+to\s+travel|open\s+to\s+travel|available\s+for\s+travel|frequent\s+travel)\b/g,
   /\b(?:up\s+to\s+)?[1-9]\d?\s*%\s*(?:of\s+)?travel\b/g,
@@ -208,16 +214,18 @@ const CONVERSATIONAL_ENGLISH_PATTERNS: RegExp[] = [
   /\b(?:ingles|english)\s+(?:nivel|level)\s+[bc]\b/g,
   /\b(?:nivel|level)\s+[bc][12]?\s+(?:de\s+|em\s+|in\s+)?(?:ingles|english)\b/g,
   /\b(?:nivel|level)\s+(?:de\s+)?(?:ingles|english)\s*[:-]?\s*(?:[bc][12]|[bc])\b/g,
-  /\b(?:nivel|level|cefr)\s+[bc][12]\b(?=[^.\n]{0,40}\b(?:ingles|english|conversacao|speaking)\b)/g,
-  /\b(?:ingles|english)\b(?=[^.\n]{0,40}\b(?:b1|b2|c1|c2)\b)/g,
+  /\b(?:nivel|level|cefr)\s+[bc][12]\b(?=[^.\n]{0,45}\b(?:ingles|english|conversacao|speaking)\b)/g,
+  /\b(?:ingles|english)\b(?=[^.\n]{0,55}\b(?:b1|b2|c1|c2|conversac[a-z]*|falad[oa]|oral|verbal|reunioes|dailies|daily\s+meetings?|stakeholders|entrevista)\b)/g,
+  /\b(?:conversac[a-z]*\s+(?:tecnica\s+)?(?:em\s+)?(?:ingles|english)|ingles\s+(?:para|com)\s+conversac[a-z]*)\b/g,
   /\b(?:ingles|english)\s+(?:fluente|avancado|conversacional|para\s+conversacao|falado|oral)\b/g,
+  /\b(?:ingles|english)\s+(?:intermediario|intermediate)(?!\s+(?:para\s+|em\s+|de\s+)?(?:leitura|escrita|documentacao|reading|writing))\b/g,
   /\b(?:fluencia|fluent|conversational|advanced|proficient)\s+(?:em\s+|in\s+)?(?:ingles|english)\b/g,
-  /\b(?:conversacao\s+em\s+ingles|ingles\s+com\s+conversacao|falar\s+ingles|speak\s+english|spoken\s+english|english\s+speaking|daily\s+(?:meetings?\s+)?(?:em|in)\s+ingles|reunioes\s+em\s+ingles)\b/g,
-  /\b(?:ingles|english)\s+(?:intermediario|intermediate)\s+(?:para|for)\s+(?:conversacao|reunioes|meetings|speaking|calls)\b/g,
+  /\b(?:escrita\s+e\s+fala|fala\s+e\s+escrita|speaking\s+and\s+writing|spoken\s+and\s+written)\b(?=[^.\n]{0,35}\b(?:ingles|english)\b)/g,
+  /\b(?:falar\s+ingles|speak\s+english|spoken\s+english|english\s+speaking|daily\s+(?:meetings?\s+)?(?:em|in)\s+ingles|reunioes\s+em\s+ingles)\b/g,
 ];
 
 const NEGATIVE_ENGLISH_PREFIX =
-  /(?:nao\s+(?:exige|requer|necessita(?:\s+de)?|e\s+necessario)\s+|sem\s+(?:exigencia\s+de\s+|necessidade\s+de\s+)?|dispensa\s+|not\s+require[sd]?\s+|no\s+)$/;
+  /(?:nao\s+(?:exige|requer|necessita(?:\s+de)?|e\s+necessario)\s+|sem\s+(?:exigencia\s+de\s+|necessidade\s+de\s+|conversacao)?|dispensa\s+|not\s+require[sd]?\s+|no\s+)$/;
 
 const JAVA_ECOSYSTEM_PATTERNS: RegExp[] = [
   /\bjava(?:\s*(?:ee|se|me|fx|\d{1,2}))?\b/g,
@@ -229,6 +237,11 @@ const JAVA_ECOSYSTEM_PATTERNS: RegExp[] = [
 
 const NEGATIVE_JAVA_PREFIX =
   /(?:nao\s+(?:exige|requer|utiliza|usa)\s+|sem\s+(?:exigencia\s+de\s+|necessidade\s+de\s+)?|diferente\s+de\s+|not\s+require[sd]?\s+|no\s+)$/;
+
+const DEDICATED_DOTNET_TITLE_PATTERN =
+  /(?:^|[\s,.;:!?/(\\-])(?:\.?net|dotnet|c#|csharp|asp\.net)(?=$|[\s,.;:!?/)\\-])/;
+const PRIMARY_CORE_TITLE_PATTERN =
+  /\b(?:python|typescript|javascript|node(?:\.?js)?|nestjs|ia|ai|llm|rag)\b/;
 
 function hasPositiveMatch(patterns: RegExp[], negPrefixRe: RegExp, text: string): boolean {
   for (const pat of patterns) {
@@ -248,6 +261,7 @@ function checkOptOut(
   job: { titulo: string; descricao: string; local?: string },
   customKeywords?: string[]
 ): { shouldDiscard: boolean; reason: string } {
+  const titleNorm = normalizeText(job.titulo || '');
   const raw = `${job.titulo || ''} ${job.descricao || ''} ${job.local || ''}`;
   const text = normalizeText(raw);
   const list = Array.isArray(customKeywords) && customKeywords.length > 0 ? customKeywords : DISQUALIFY_KEYWORDS;
@@ -270,6 +284,14 @@ function checkOptOut(
     };
   }
 
+  // Regra de vaga dedicada a .NET / C# no título (candidato possui < 1 ano / nível júnior em .NET)
+  if (DEDICATED_DOTNET_TITLE_PATTERN.test(titleNorm) && !PRIMARY_CORE_TITLE_PATTERN.test(titleNorm)) {
+    return {
+      shouldDiscard: true,
+      reason: 'Vaga dedicada a .NET/C# (candidato possui nível júnior com menos de 1 ano nesta stack).',
+    };
+  }
+
   // Regra de viagens a negócios (não confunde com mudança de endereço / relocação)
   if (hasPositiveMatch(BUSINESS_TRAVEL_PATTERNS, NEGATIVE_TRAVEL_PREFIX, text)) {
     return {
@@ -278,11 +300,11 @@ function checkOptOut(
     };
   }
 
-  // Regra de inglês conversacional / nível CEFR B ou C
+  // Regra de inglês conversacional / nível CEFR B ou C (candidato está no nível A2)
   if (hasPositiveMatch(CONVERSATIONAL_ENGLISH_PATTERNS, NEGATIVE_ENGLISH_PREFIX, text)) {
     return {
       shouldDiscard: true,
-      reason: 'Exige nível de inglês B/C ou conversação em inglês.',
+      reason: 'Exige nível de inglês B/C ou conversação em inglês (nível atual A2).',
     };
   }
 
@@ -576,8 +598,13 @@ export function evaluateJobDeepHeuristic(
   }
 
   if (text.includes('c#') || text.includes('.net')) {
-    score += 6;
-    fortes.push('Sinergia com ecossistema C# / .NET Core');
+    const hasCoreMatch = text.includes('python') || text.includes('typescript') || text.includes('javascript') || text.includes('node') || text.includes('nest');
+    if (!hasCoreMatch) {
+      score -= 25;
+      atencao.push('Vaga focada em C#/.NET (experiência atual do candidato é júnior, < 1 ano)');
+    } else {
+      atencao.push('Menciona C#/.NET como complemento (experiência atual < 1 ano)');
+    }
   }
 
   if (text.includes('docker') || text.includes('microservice') || text.includes('microsserviço') || text.includes('cloud') || text.includes('aws')) {
@@ -651,9 +678,10 @@ ${candidateProfile}
 DIRETRIZES DE PONTUAÇÃO (score de 0 a 100):
 - Score >= ${minScore}: Vaga aprovada (aprovado = True). Requer alta sinergia com o perfil e requisitos estipulados.
 - Score < ${minScore}: Vaga reprovada (aprovado = False).
-- JAVA E ECOSSISTEMA JAVA: Se a vaga exigir Java ou frameworks/libs Java (Java EE, Jakarta EE, Spring Boot, Hibernate, JPA, Quarkus, Micronaut, etc.), reprovar imediatamente (Score < ${minScore}). Não confundir com JavaScript.
-- VIAGENS A NEGÓCIOS: Se a vaga exigir disponibilidade para viagens a negócios/trabalho, reprovar imediatamente (Score < ${minScore}). Não confundir com mudança de endereço/relocação.
-- IDIOMA (INGLÊS B/C OU CONVERSAÇÃO): Se a vaga exigir EXPLICITAMENTE nível de inglês B (B1/B2), C (C1/C2), avançado/fluente ou conversação falada em inglês, reprovar imediatamente (Score < ${minScore}).
+- DEDICAÇÃO A .NET / C#: O candidato possui nível JÚNIOR (< 1 ano) em C#/.NET e não domina configuração de ambiente nem ritos .NET. Se a vaga for dedicada a .NET/C# (ex: "Desenvolvedor .NET Pleno/Sênior"), reprovar com score <= 55.
+- JAVA E ECOSSISTEMA JAVA: Se a vaga exigir Java ou frameworks/libs Java (Java EE, Jakarta EE, Spring Boot, Hibernate, JPA, Quarkus, Micronaut, etc.), reprovar imediatamente (Score <= 30). Não confundir com JavaScript.
+- VIAGENS A NEGÓCIOS: Se a vaga exigir disponibilidade para viagens a negócios/trabalho, reprovar imediatamente (Score <= 40). Não confundir com mudança de endereço/relocação.
+- IDIOMA (CANDIDATO É NÍVEL A2 — PROIBIDO CONVERSAÇÃO): Se a vaga exigir EXPLICITAMENTE qualquer conversação em inglês — inclusive "conversação técnica", "sem fluência nativa", "inglês intermediário" (não restrito a leitura), nível B1/B2/C1/C2, avançado/fluente ou reuniões/dailies em inglês — reprovar imediatamente (Score <= 45, aprovado = False). JAMAIS coloque conversação em inglês como ponto forte.
 - Resumo_motivo deve ser conciso (2-3 frases explicativas).
 - Pontos_fortes: liste tecnologias e requisitos compatíveis.
 - Pontos_atencao: liste apenas lacunas ou pontos de atenção REAIS comprovados na descrição. NUNCA deduza ou invente que a vaga exige "inglês fluente para daily meetings/reuniões" se isso não constar explicitamente na descrição; se o requisito for apenas leitura/escrita técnica de código e documentação, aponte estritamente como leitura técnica.
@@ -680,13 +708,39 @@ DIRETRIZES DE PONTUAÇÃO (score de 0 a 100):
       });
 
       const parsed = JSON.parse(response.text || '{}');
-      const score = Number(parsed.score || 0);
+      let score = Number(parsed.score || 0);
+      let resumo = String(parsed.resumo_motivo || '');
+      let fortes: string[] = Array.isArray(parsed.pontos_fortes) ? parsed.pontos_fortes.map(String) : [];
+      const atencao: string[] = Array.isArray(parsed.pontos_atencao) ? parsed.pontos_atencao.map(String) : [];
+
+      // Safeguard pós-IA: impedir aprovação quando a própria IA aponta conversação em inglês ativa
+      const convRe = /(conversa[cç]|reuni[oõ]es em ingl|daily em ingl|falar?\s+em\s+ingl|escrita e fala|\bb1\b|\bb2\b|\bc1\b|\bc2\b)/i;
+      const negRe = /(n[aã]o exige|sem exig[êe]ncia|diferencial|benef[ií]cio|apenas leitura|aulas gratuitas)/i;
+      let triggeredConv = false;
+      const cleanedFortes: string[] = [];
+      for (const item of fortes) {
+        if (convRe.test(item) && !negRe.test(item)) {
+          triggeredConv = true;
+          atencao.push(`${item} (incompatível com nível atual A2)`);
+        } else {
+          cleanedFortes.push(item);
+        }
+      }
+      fortes = cleanedFortes;
+      if (!triggeredConv && convRe.test(resumo) && !negRe.test(resumo)) {
+        triggeredConv = true;
+        atencao.push('Exige conversação em inglês além do nível atual A2');
+      }
+      if (triggeredConv) {
+        score = Math.min(score, 45);
+      }
+
       return {
         score,
         aprovado: score >= minScore,
-        resumo_motivo: parsed.resumo_motivo || '',
-        pontos_fortes: Array.isArray(parsed.pontos_fortes) ? parsed.pontos_fortes : [],
-        pontos_atencao: Array.isArray(parsed.pontos_atencao) ? parsed.pontos_atencao : [],
+        resumo_motivo: resumo,
+        pontos_fortes: fortes,
+        pontos_atencao: atencao,
         engine: 'gemini',
       };
     } catch (err: any) {
@@ -745,22 +799,22 @@ app.get('/api/filter_audit', (req, res) => {
     const hasCoreTech =
       text.includes('python') ||
       text.includes('typescript') ||
+      text.includes('javascript') ||
       text.includes('llamaindex') ||
-      text.includes('c#') ||
-      text.includes('.net') ||
       text.includes('nestjs');
     if (!hasCoreTech) return false;
 
-    // Exclude clearly valid disqualifications (junior/intern/trainee/talent pool, non-CG presencial, business travel, or B/C conversational English)
+    // Exclude clearly valid disqualifications (junior/intern/trainee/talent pool, non-CG presencial, business travel, B/C conversational English, Java, or dedicated .NET/C#)
     const isValidSeniorityDiscard = /j[úu]nior|junior|\bjr\b|est[áa]gio|estagio|intern\b|internship|trainee|banco de talentos/i.test(
       `${j.titulo || ''} ${statusLower}`
     );
     const isValidLocationDiscard = statusLower.includes('presencial fora de campo grande');
-    const isValidTravelOrEnglishOrJavaDiscard =
+    const isValidTravelOrEnglishOrJavaOrDotnetDiscard =
       statusLower.includes('viagens a negócios') ||
       statusLower.includes('nível de inglês b/c') ||
-      statusLower.includes('ecossistema java');
-    if (isValidSeniorityDiscard || isValidLocationDiscard || isValidTravelOrEnglishOrJavaDiscard) return false;
+      statusLower.includes('ecossistema java') ||
+      statusLower.includes('dedicada a .net/c#');
+    if (isValidSeniorityDiscard || isValidLocationDiscard || isValidTravelOrEnglishOrJavaOrDotnetDiscard) return false;
 
     return true;
   });
@@ -1216,6 +1270,8 @@ ${atencaoHtml ? `<b>Pontos de Atenção:</b>\n${atencaoHtml}\n` : ''}
     const r = (item.reason || '').toLowerCase();
     const cat = r.includes('java')
       ? 'stack incompatível (Java)'
+      : r.includes('.net') || r.includes('c#')
+      ? 'stack júnior (.NET / C#)'
       : r.includes('viag') || r.includes('travel')
       ? 'disponibilidade para viagens'
       : r.includes('inglês') || r.includes('ingles') || r.includes('conversaç')

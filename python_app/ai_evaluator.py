@@ -36,12 +36,13 @@ MIN_SCORE = _load_min_score(85)
 CANDIDATE_PROFILE = """
 PERFIL DO CANDIDATO ALVO:
 - Especialidade: Desenvolvedor Full Stack e Engenheiro de IA
-- Tecnologias Principais: Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker
+- Tecnologias Dominantes (Pleno / Sênior): Python, JavaScript, TypeScript, Node.js, NestJS, React/Next.js, LlamaIndex, RAG, Docker.
+- Tecnologias em Nível Júnior (< 1 ano de experiência): C# e .NET (ASP.NET, Entity Framework). O candidato trabalhou muito pouco com .NET e não domina configuração de ambiente nem ritos dessa stack — vagas dedicadas a .NET/C# não são compatíveis com nível Pleno/Sênior mesmo com assistência de IA.
 - Stack Excluída: NÃO aceita vagas de Java ou frameworks/bibliotecas do ecossistema Java (Java EE, J2EE, Jakarta EE, Spring Boot, Spring Framework, Hibernate, JPA, Quarkus, Micronaut, JSF, JSP, Maven, etc.). JavaScript/TypeScript são aceitos normalmente.
 - Modelo de Trabalho: 100% Remoto (Brasil), Híbrido, ou Presencial restrito a Campo Grande (MS) (ou aceitando candidatos de outras regiões/mudança de endereço).
 - Viagens a Negócios: NÃO aceita vagas que exijam disponibilidade para viajar a negócios ou a trabalho (distinto de avaliar mudança de endereço/relocação).
-- Idioma: Inglês técnico/instrumental apenas para leitura e escrita (documentação, issues e código). NÃO aceita vagas que exijam nível de inglês B (B1/B2), C (C1/C2), avançado/fluente ou conversação falada em inglês. Vagas que exigem apenas leitura/escrita NÃO devem ser tratadas como exigência de conversação.
-- Nível de Experiência: Pleno e Sênior (excluindo vagas exclusivamente Júnior ou Estágio).
+- Idioma: Inglês nível A2 (básico — apenas leitura e escrita técnica de documentação, issues e código). NÃO possui nível B1/B2/C1/C2 e NÃO aceita vagas que exijam qualquer conversação em inglês (mesmo "conversação técnica" ou "sem necessidade de fluência nativa").
+- Nível de Experiência: Pleno e Sênior em Python / JavaScript / TypeScript / Node.js / IA (excluindo Júnior, Estágio e vagas dedicadas a .NET/C#).
 """
 
 SYSTEM_INSTRUCTION = f"""
@@ -54,22 +55,25 @@ CRITÉRIOS DE AVALIAÇÃO E PONTUAÇÃO (0 a 100):
 1. MODELO DE TRABALHO, LOCALIZAÇÃO E VIAGENS: 
    - Vagas 100% Remotas ou Híbridas são altamente aceitas.
    - Vagas Presenciais só devem ser aprovadas se forem estritamente localizadas em Campo Grande (MS) ou aceitarem relocalização/mudança de endereço. Caso contrário, reprovar (Score < {MIN_SCORE}).
-   - VIAGENS A NEGÓCIOS: Se a vaga exigir disponibilidade para viagens a negócios/trabalho (ex: "disponibilidade para viajar", "viagens eventuais/frequentes", "business travel"), REPROVAR IMEDIATAMENTE (Score < {MIN_SCORE}, aprovado = False). Não confundir viagem a trabalho com mudança de endereço/relocação.
-2. SENIORIDADE: Foco em Pleno e Sênior. Reprovar vagas Júnior ou Estágio.
+   - VIAGENS A NEGÓCIOS: Se a vaga exigir disponibilidade para viagens a negócios/trabalho (ex: "disponibilidade para viajar", "viagens de até 50%", "business travel"), REPROVAR IMEDIATAMENTE (Score <= 40, aprovado = False). Não confundir viagem a trabalho com mudança de endereço/relocação.
+2. SENIORIDADE REAL POR STACK (.NET / C# = JÚNIOR):
+   - Reprovar vagas Júnior ou Estágio.
+   - DEDICAÇÃO A .NET / C#: O candidato tem menos de 1 ano em C#/.NET (nível Júnior) e não domina configuração de ambiente/ritos .NET. Se a vaga for dedicada a .NET/C# (ex: "Desenvolvedor .NET Pleno/Sênior", backend principal em C#/.NET sem foco forte em Python/TS/Node.js), REPROVAR E BAIXAR O SCORE (Score <= 55, aprovado = False).
 3. ADERÊNCIA TÉCNICA E EXCLUSÃO DE JAVA:
-   - Sinergia forte com Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG ou Docker.
-   - JAVA E ECOSSISTEMA JAVA: Se a vaga for para Java ou exigir frameworks/libs Java (Java EE, Jakarta EE, Spring Boot, Hibernate, JPA, Quarkus, Micronaut, JSF, JSP, Struts, etc.), REPROVAR IMEDIATAMENTE (Score < {MIN_SCORE}, aprovado = False). Não confundir Java com JavaScript.
+   - Sinergia forte com Python, JavaScript, TypeScript, Node.js, NestJS, React/Next.js, LlamaIndex, RAG ou Docker.
+   - JAVA E ECOSSISTEMA JAVA: Se a vaga for para Java ou exigir frameworks/libs Java (Java EE, Jakarta EE, Spring Boot, Hibernate, JPA, Quarkus, Micronaut, JSF, JSP, Struts, etc.), REPROVAR IMEDIATAMENTE (Score <= 30, aprovado = False). Não confundir Java com JavaScript.
 4. VALIDAÇÃO DA EMPRESA E CULTURA: Analise informações disponíveis sobre a empresa na descrição (porte, reputação, modelo de contratação PJ/CLT e transparência). Destaque em 'pontos_atencao' eventuais bandeiras vermelhas ou ambiguidades sobre a cultura e estabilidade.
-5. IDIOMA (INGLÊS B/C OU CONVERSAÇÃO) E ANTI-ALUCINAÇÃO:
-   - Se a vaga exigir EXPLICITAMENTE nível de inglês B (B1/B2), C (C1/C2), avançado/fluente ou conversação em inglês (ex: reuniões/dailies faladas em inglês), REPROVAR IMEDIATAMENTE (Score < {MIN_SCORE}, aprovado = False).
-   - NUNCA assuma ou invente que a vaga exige "inglês fluente para daily meetings / reuniões diárias" se isso não estiver EXPLICITAMENTE escrito na descrição da vaga.
-   - Se a vaga requerer inglês apenas para leitura, escrita ou documentação técnica, não penalizar e registrar com precisão como "Inglês técnico para leitura/escrita de documentação".
+5. IDIOMA (CANDIDATO É NÍVEL A2 — PROIBIDO CONVERSAÇÃO) E ANTI-ALUCINAÇÃO:
+   - O candidato está no nível A2 (somente leitura/escrita técnica). Se a vaga exigir EXPLICITAMENTE qualquer conversação em inglês — inclusive "conversação técnica", "sem fluência nativa", "inglês intermediário" (não restrito a leitura), nível B1/B2/C1/C2, fluente/avançado ou reuniões/dailies/calls em inglês — REPROVAR IMEDIATAMENTE (Score <= 45, aprovado = False).
+   - NUNCA coloque exigência de conversação em inglês dentro de 'pontos_fortes'.
+   - NUNCA assuma ou invente que a vaga exige conversação em inglês para daily meetings se isso não estiver EXPLICITAMENTE escrito na descrição da vaga.
+   - Se a vaga requerer inglês apenas para leitura, escrita ou documentação técnica (ou oferecer aulas como benefício), não penalizar e registrar com precisão como "Inglês técnico para leitura/escrita de documentação".
 
 - Score >= {MIN_SCORE}: Vaga aprovada (aprovado = True).
 - Score < {MIN_SCORE}: Vaga reprovada (aprovado = False).
 - Resumo_motivo: Explicação concisa (2-3 frases) cobrindo a decisão, senioridade, aderência técnica, validação de local/remoto e empresa.
 - Pontos_fortes: Tecnologias compatíveis e diferenciais positivos da empresa.
-- Pontos_atencao: Lacunas técnicas, ambiguidades contratuais ou riscos na cultura/empresa (apenas o comprovado no texto).
+- Pontos_atencao: Lacunas técnicas, incompatibilidade de idioma/stack ou riscos na cultura/empresa (apenas o comprovado no texto).
 """
 
 
@@ -180,9 +184,35 @@ DESCRIÇÃO DA VAGA:
         response_text = response.text or "{}"
         parsed_data = json.loads(response_text)
 
-        # Garante a coerência do campo aprovado com a regra de score >= MIN_SCORE
+        # Garante a coerência do campo aprovado com a regra de score >= MIN_SCORE e trava hard constraints
+        import re as _re
         score = int(parsed_data.get("score", 0))
         aprovado = bool(parsed_data.get("aprovado", False))
+        resumo = str(parsed_data.get("resumo_motivo", ""))
+        fortes = [str(x) for x in list(parsed_data.get("pontos_fortes", []))]
+        atencao = [str(x) for x in list(parsed_data.get("pontos_atencao", []))]
+
+        # Safeguard pós-IA: se a própria IA identificou exigência ativa de conversação em inglês
+        conv_re = _re.compile(r"(conversa[cç]|reuni[oõ]es em ingl|daily em ingl|fala[r]?\s+em\s+ingl|escrita e fala|\bb1\b|\bb2\b|\bc1\b|\bc2\b)", _re.I)
+        neg_re = _re.compile(r"(n[aã]o exige|sem exig[êe]ncia|diferencial|benef[ií]cio|apenas leitura|aulas gratuitas)", _re.I)
+        cleaned_fortes = []
+        triggered_conv = False
+        for item in fortes:
+            if conv_re.search(item) and not neg_re.search(item):
+                triggered_conv = True
+                atencao.append(f"{item} (incompatível com nível atual A2)")
+            else:
+                cleaned_fortes.append(item)
+        fortes = cleaned_fortes
+
+        if not triggered_conv and conv_re.search(resumo) and not neg_re.search(resumo):
+            triggered_conv = True
+            atencao.append("Exige conversação em inglês além do nível atual A2")
+
+        if triggered_conv:
+            score = min(score, 45)
+            aprovado = False
+
         if score >= MIN_SCORE and not aprovado:
             aprovado = True
         elif score < MIN_SCORE and aprovado:
@@ -191,9 +221,9 @@ DESCRIÇÃO DA VAGA:
         result = {
             "score": score,
             "aprovado": aprovado,
-            "resumo_motivo": str(parsed_data.get("resumo_motivo", "")),
-            "pontos_fortes": list(parsed_data.get("pontos_fortes", [])),
-            "pontos_atencao": list(parsed_data.get("pontos_atencao", []))
+            "resumo_motivo": resumo,
+            "pontos_fortes": fortes,
+            "pontos_atencao": atencao
         }
 
         logger.info(f"Resultado Gemini para '{titulo}': Score={result['score']} | Aprovado={result['aprovado']}")

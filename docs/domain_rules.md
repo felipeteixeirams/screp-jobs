@@ -53,19 +53,22 @@
 2. **Indeed Brasil** (JobSpy)
 3. **Nerdin** (`https://www.nerdin.com.br/vagas`) - Portal focado em tecnologia no Brasil com parsing HTML e paginação estruturada.
 
-### 1.7 Stack Técnica do Candidato
-- **Tecnologias Core**: Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker.
+### 1.7 Stack Técnica e Proficiência Real por Ecossistema
+- **Tecnologias Core (Pleno / Sênior)**: **Python**, **JavaScript**, **TypeScript**, **Node.js**, **NestJS**, **React/Next.js**, **LlamaIndex**, **RAG**, **Docker**.
+- **Stack em Nível Júnior (< 1 ano — Reprovação para vagas dedicadas)**:
+  - **C# e .NET** (`ASP.NET`, `Entity Framework`): O candidato possui **menos de 1 ano de experiência (nível júnior)** e não domina a configuração completa de ambiente nem os ritos de projetos .NET. Vagas dedicadas a .NET/C# (ex: *"Desenvolvedor .NET Pleno"*) são descartadas ou recebem forte redução de score (reprovadas).
 - **Stack Eliminatória (Descarte Imediato - Java e Ecossistema)**:
   - Vagas que exigem **Java** ou frameworks/bibliotecas do ecossistema Java (**Java EE**, **J2EE**, **Jakarta EE**, **Spring Boot**, **Spring Framework**, **Spring MVC/Cloud/Data/Security/WebFlux**, **Hibernate**, **JPA**, **Quarkus**, **Micronaut**, **JSF**, **JSP**, **Servlets**, **Struts**, **PrimeFaces**, **JBoss**, **WildFly**, **Maven**, **JUnit**, **Mockito**, **Lombok**, **MyBatis**, etc.) são **descartadas imediatamente** no pré-filtro e reprovadas na IA.
   - **Nota**: `JavaScript` e `TypeScript` NÃO são afetados por essa regra (limites estritos de palavra `\bjava\b`).
 
-### 1.8 Idioma (Inglês) e Anti-Alucinação
-- **Nível Esperado**: Inglês técnico/instrumental apenas para leitura e escrita (código, documentação e pull requests).
-- **Descarte Imediato (Nível B/C ou Conversação)**:
-  - Vagas que exigem **nível de inglês B ou C (B1, B2, C1, C2)**, **inglês fluente/avançado** ou **conversação falada em inglês** (reuniões, dailies, calls com time estrangeiro) são **descartadas imediatamente** no pré-filtro e reprovadas na IA.
+### 1.8 Idioma (Inglês Nível A2) e Anti-Alucinação
+- **Nível Real do Candidato**: **A2 (básico)** — capaz apenas de leitura e escrita técnica básica (código, documentação e pull requests).
+- **Descarte Imediato (Qualquer Conversação ou Nível B/C)**:
+  - Vagas que exigem **qualquer conversação em inglês** (mesmo *"conversação técnica"*, *"sem necessidade de fluência nativa"*, *"inglês intermediário"*, **nível B1/B2/C1/C2**, **inglês fluente/avançado**, reuniões, dailies ou calls com clientes/time global) são **descartadas imediatamente** no pré-filtro e reprovadas na IA (`aprovado = False`).
+  - A IA **NUNCA** deve listar exigência de conversação em inglês como ponto forte.
 - **Anti-Alucinação Mandatória para o Gemini**:
-  - O avaliador **NUNCA** deve assumir ou deduzir que a vaga exige conversação fluente em inglês para daily meetings se isso não estiver escrito **literalmente e explicitamente** na descrição.
-  - Vagas que pedem leitura e escrita técnica não devem ser marcadas como risco de idioma falado.
+  - O avaliador **NUNCA** deve assumir ou deduzir que a vaga exige conversação em inglês para daily meetings se isso não estiver escrito **literalmente e explicitamente** na descrição.
+  - Vagas que pedem apenas leitura e escrita técnica não devem ser penalizadas.
 
 ### 1.9 Modos de Operação na UI (Dashboard)
 - **Modo Fresh Scrape**: Coleta ao vivo nas 3 fontes, filtragem, avaliação e persistência.

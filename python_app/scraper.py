@@ -25,7 +25,7 @@ def load_job_config():
         except Exception:
             pass
     return {
-        "search_terms": ["Full Stack", "AI Engineer", "Desenvolvedor Python", "Backend TypeScript", "Desenvolvedor C# .NET"],
+        "search_terms": ["Full Stack", "AI Engineer", "Desenvolvedor Python", "Backend TypeScript", "Desenvolvedor Node.js"],
         "target_locations": ["Remoto", "Brasil"],
         "blocked_aggregators": ["jobbol", "banco de vagas", "jobrapido", "sine", "trabalha brasil"]
     }

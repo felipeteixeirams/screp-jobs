@@ -51,8 +51,10 @@ def strip_accents(text: str) -> str:
 
 BUSINESS_TRAVEL_PATTERNS = [
     r"\bdisponibilidade\s+(?:para|de|a)\s+(?:viag(?:em|ens)|viajar)\b",
-    r"\b(?:para\s+)?viajar\s+(?:a\s+negocios|a\s+trabalho|corporativamente|frequentemente|eventualmente|periodicamente)\b",
-    r"\bviag(?:em|ens)\s+(?:a\s+negocios|a\s+trabalho|corporativas?|frequentes?|eventuais?|esporadicas?|nacionais|internacionais)\b",
+    r"\b(?:para\s+)?viajar\s+(?:a\s+negocios|a\s+trabalho|corporativamente|frequentemente|eventualmente|periodicamente|para\s+clientes?)\b",
+    r"\bviag(?:em|ens)\s+(?:a\s+negocios|a\s+trabalho|corporativas?|frequentes?|eventuais?|esporadicas?|nacionais|internacionais|para\s+clientes?|para\s+sites?)\b",
+    r"\bviag(?:em|ens)\s+(?:de\s+)?(?:ate\s+)?[1-9]\d?\s*%",
+    r"\btravel\s+(?:up\s+to\s+|around\s+)?[1-9]\d?\s*%",
     r"\b(?:realizar|fazer|efetuar)\s+viag(?:em|ens)\b",
     r"\b(?:business\s+travel|travel\s+required|willing(?:ness)?\s+to\s+travel|ability\s+to\s+travel|open\s+to\s+travel|available\s+for\s+travel|frequent\s+travel)\b",
     r"\b(?:up\s+to\s+)?[1-9]\d?\s*%\s*(?:of\s+)?travel\b",
@@ -67,16 +69,18 @@ CONVERSATIONAL_ENGLISH_PATTERNS = [
     r"\b(?:ingles|english)\s+(?:nivel|level)\s+[bc]\b",
     r"\b(?:nivel|level)\s+[bc][12]?\s+(?:de\s+|em\s+|in\s+)?(?:ingles|english)\b",
     r"\b(?:nivel|level)\s+(?:de\s+)?(?:ingles|english)\s*[:\-]?\s*(?:[bc][12]|[bc])\b",
-    r"\b(?:nivel|level|cefr)\s+[bc][12]\b(?=[^.\n]{0,40}\b(?:ingles|english|conversacao|speaking)\b)",
-    r"\b(?:ingles|english)\b(?=[^.\n]{0,40}\b(?:b1|b2|c1|c2)\b)",
+    r"\b(?:nivel|level|cefr)\s+[bc][12]\b(?=[^.\n]{0,45}\b(?:ingles|english|conversacao|speaking)\b)",
+    r"\b(?:ingles|english)\b(?=[^.\n]{0,55}\b(?:b1|b2|c1|c2|conversac[a-z]*|falad[oa]|oral|verbal|reunioes|dailies|daily\s+meetings?|stakeholders|entrevista)\b)",
+    r"\b(?:conversac[a-z]*\s+(?:tecnica\s+)?(?:em\s+)?(?:ingles|english)|ingles\s+(?:para|com)\s+conversac[a-z]*)\b",
     r"\b(?:ingles|english)\s+(?:fluente|avancado|conversacional|para\s+conversacao|falado|oral)\b",
+    r"\b(?:ingles|english)\s+(?:intermediario|intermediate)(?!\s+(?:para\s+|em\s+|de\s+)?(?:leitura|escrita|documentacao|reading|writing))\b",
     r"\b(?:fluencia|fluent|conversational|advanced|proficient)\s+(?:em\s+|in\s+)?(?:ingles|english)\b",
-    r"\b(?:conversacao\s+em\s+ingles|ingles\s+com\s+conversacao|falar\s+ingles|speak\s+english|spoken\s+english|english\s+speaking|daily\s+(?:meetings?\s+)?(?:em|in)\s+ingles|reunioes\s+em\s+ingles)\b",
-    r"\b(?:ingles|english)\s+(?:intermediario|intermediate)\s+(?:para|for)\s+(?:conversacao|reunioes|meetings|speaking|calls)\b",
+    r"\b(?:escrita\s+e\s+fala|fala\s+e\s+escrita|speaking\s+and\s+writing|spoken\s+and\s+written)\b(?=[^.\n]{0,35}\b(?:ingles|english)\b)",
+    r"\b(?:falar\s+ingles|speak\s+english|spoken\s+english|english\s+speaking|daily\s+(?:meetings?\s+)?(?:em|in)\s+ingles|reunioes\s+em\s+ingles)\b",
 ]
 
 NEGATIVE_ENGLISH_PREFIX = re.compile(
-    r"(?:nao\s+(?:exige|requer|necessita(?:\s+de)?|e\s+necessario)\s+|sem\s+(?:exigencia\s+de\s+|necessidade\s+de\s+)?|dispensa\s+|not\s+require[sd]?\s+|no\s+)$"
+    r"(?:nao\s+(?:exige|requer|necessita(?:\s+de)?|e\s+necessario)\s+|sem\s+(?:exigencia\s+de\s+|necessidade\s+de\s+|conversacao)?|dispensa\s+|not\s+require[sd]?\s+|no\s+)$"
 )
 
 JAVA_ECOSYSTEM_PATTERNS = [
@@ -89,6 +93,13 @@ JAVA_ECOSYSTEM_PATTERNS = [
 
 NEGATIVE_JAVA_PREFIX = re.compile(
     r"(?:nao\s+(?:exige|requer|utiliza|usa)\s+|sem\s+(?:exigencia\s+de\s+|necessidade\s+de\s+)?|diferente\s+de\s+|not\s+require[sd]?\s+|no\s+)$"
+)
+
+DEDICATED_DOTNET_TITLE_PATTERN = re.compile(
+    r"(?:^|[\s,.;:!?/(\\-])(?:\.?net|dotnet|c#|csharp|asp\.net)(?=$|[\s,.;:!?/)\\-])"
+)
+PRIMARY_CORE_TITLE_PATTERN = re.compile(
+    r"\b(?:python|typescript|javascript|node(?:\.?js)?|nestjs|ia|ai|llm|rag)\b"
 )
 
 
@@ -125,6 +136,7 @@ def check_fast_opt_out(
             return True, reason
 
     # Normaliza o texto removendo acentos e convertendo para minúsculas
+    title_norm = strip_accents(titulo).lower()
     raw_text = f"{titulo} \n {descricao} \n {local}"
     text_to_check = strip_accents(raw_text).lower()
 
@@ -143,15 +155,21 @@ def check_fast_opt_out(
         logger.debug(f"Vaga '{job.get('titulo')}' descartada por Java: {reason}")
         return True, reason
 
+    # Regra de vaga dedicada a .NET / C# no título (candidato possui < 1 ano / nível júnior em .NET)
+    if DEDICATED_DOTNET_TITLE_PATTERN.search(title_norm) and not PRIMARY_CORE_TITLE_PATTERN.search(title_norm):
+        reason = "Vaga dedicada a .NET/C# (candidato possui nível júnior com menos de 1 ano nesta stack)."
+        logger.debug(f"Vaga '{job.get('titulo')}' descartada por foco em .NET/C#: {reason}")
+        return True, reason
+
     # Regra de viagens a negócios (não confunde com mudança de endereço / relocação)
     if _has_positive_match(BUSINESS_TRAVEL_PATTERNS, NEGATIVE_TRAVEL_PREFIX, text_to_check):
         reason = "Exige disponibilidade para viagens a negócios/trabalho (não confundir com mudança de endereço)."
         logger.debug(f"Vaga '{job.get('titulo')}' descartada por viagens: {reason}")
         return True, reason
 
-    # Regra de inglês conversacional / nível CEFR B ou C
+    # Regra de inglês conversacional / nível CEFR B ou C (candidato está no nível A2)
     if _has_positive_match(CONVERSATIONAL_ENGLISH_PATTERNS, NEGATIVE_ENGLISH_PREFIX, text_to_check):
-        reason = "Exige nível de inglês B/C ou conversação em inglês."
+        reason = "Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
         logger.debug(f"Vaga '{job.get('titulo')}' descartada por inglês conversacional: {reason}")
         return True, reason
 

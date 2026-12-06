@@ -5,7 +5,7 @@
     "AI Engineer",
     "Desenvolvedor Python",
     "Backend TypeScript",
-    "Desenvolvedor C# .NET"
+    "Desenvolvedor Node.js"
   ],
   "target_locations": [
     "Remoto",
@@ -14,11 +14,12 @@
   ],
   "preferred_stack": {
     "python": 15,
-    "typescript": 12,
-    "node.js": 10,
+    "typescript": 14,
+    "javascript": 12,
+    "node.js": 12,
     "nestjs": 10,
-    "c#": 8,
-    ".net": 8,
+    "react": 8,
+    "next.js": 8,
     "llamaindex": 15,
     "rag": 15,
     "docker": 10,

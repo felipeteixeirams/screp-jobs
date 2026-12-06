@@ -105,12 +105,13 @@ const DEFAULT_SEARCH_TERMS_LIST = [
 
 const DEFAULT_CANDIDATE_PROFILE = `PERFIL DO CANDIDATO ALVO:
 - Especialidade: Desenvolvedor Full Stack e Engenheiro de IA
-- Tecnologias Principais: Python, TypeScript, Node.js, C#, NestJS, LlamaIndex, RAG, Docker
+- Tecnologias Dominantes (Pleno / Sênior): Python, JavaScript, TypeScript, Node.js, NestJS, React/Next.js, LlamaIndex, RAG, Docker
+- Stack em Nível Júnior (< 1 ano): C# e .NET (vagas dedicadas a .NET/C# devem ser reprovadas / ter score reduzido)
 - Stack Excluída: NÃO aceita vagas de Java ou frameworks/bibliotecas do ecossistema Java (Java EE, Spring Boot, Hibernate, JPA, Quarkus, etc.)
 - Modelo de Trabalho: Preferência 100% Remoto (PJ ou CLT); mudança de endereço avaliada pelo critério de localização
 - Viagens a Negócios: NÃO aceita vagas com disponibilidade para viajar a negócios/trabalho
-- Idioma: Inglês técnico apenas para leitura e escrita (documentação, issues e código). NÃO aceita nível de inglês B/C (B1/B2/C1/C2) ou conversação falada. Vagas que não citam conversação expressamente NÃO exigem reuniões em inglês.
-- Nível de Experiência: Pleno/Sênior/Especialista (vagas júnior ou estágio já foram filtradas)`;
+- Idioma: Inglês nível A2 (apenas leitura e escrita técnica básica). NÃO aceita nível B1/B2/C1/C2 nem qualquer conversação em inglês (mesmo "conversação técnica" ou "sem fluência nativa"). Vagas que não citam conversação expressamente NÃO exigem reuniões em inglês.
+- Nível de Experiência: Pleno/Sênior/Especialista em Python/JS/TS/Node/IA (vagas júnior, estágio ou dedicadas a .NET/C# não são compatíveis)`;
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'monitor' | 'history' | 'metrics' | 'filters' | 'sandbox' | 'telegram' | 'code'>('monitor');
