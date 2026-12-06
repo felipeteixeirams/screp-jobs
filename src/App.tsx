@@ -151,7 +151,7 @@ export default function App() {
   // Filter & Custom Parameters State
   const [disqualifyKeywords, setDisqualifyKeywords] = useState<string[]>(DEFAULT_DISQUALIFY_LIST);
   const [newKeywordInput, setNewKeywordInput] = useState<string>('');
-  const [minScore, setMinScore] = useState<number>(75);
+  const [minScore, setMinScore] = useState<number>(85);
   const [searchTerms, setSearchTerms] = useState<string[]>(DEFAULT_SEARCH_TERMS_LIST);
   const [newSearchTermInput, setNewSearchTermInput] = useState<string>('');
   const [candidateProfile, setCandidateProfile] = useState<string>(DEFAULT_CANDIDATE_PROFILE);
@@ -3288,7 +3288,7 @@ Requisitos:
                         <button
                           onClick={() => {
                             setDisqualifyKeywords(DEFAULT_DISQUALIFY_LIST);
-                            setMinScore(75);
+                            setMinScore(85);
                             setSearchTerms(DEFAULT_SEARCH_TERMS_LIST);
                             setCandidateProfile(DEFAULT_CANDIDATE_PROFILE);
                             saveFiltersToStorage();

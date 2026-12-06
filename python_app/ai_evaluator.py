@@ -44,8 +44,8 @@ CRITÉRIOS DE AVALIAÇÃO E PONTUAÇÃO (0 a 100):
    - NUNCA assuma ou invente que a vaga requer "inglês fluente para daily meetings / reuniões diárias" se isso não estiver EXPLICITAMENTE escrito na descrição da vaga.
    - Se a vaga requerer inglês apenas para leitura, escrita ou documentação técnica, registre com precisão como "Inglês técnico para leitura/escrita de documentação".
 
-- Score >= 75: Vaga aprovada (aprovado = True).
-- Score < 75: Vaga reprovada (aprovado = False).
+- Score >= 85: Vaga aprovada (aprovado = True).
+- Score < 85: Vaga reprovada (aprovado = False).
 - Resumo_motivo: Explicação concisa (2-3 frases) cobrindo a decisão, senioridade, aderência técnica, validação de local/remoto e empresa.
 - Pontos_fortes: Tecnologias compatíveis e diferenciais positivos da empresa.
 - Pontos_atencao: Lacunas técnicas, ambiguidades contratuais ou riscos na cultura/empresa (apenas o comprovado no texto).
@@ -159,12 +159,12 @@ DESCRIÇÃO DA VAGA:
         response_text = response.text or "{}"
         parsed_data = json.loads(response_text)
 
-        # Garante a coerência do campo aprovado com a regra de score >= 75
+        # Garante a coerência do campo aprovado com a regra de score >= 85
         score = int(parsed_data.get("score", 0))
         aprovado = bool(parsed_data.get("aprovado", False))
-        if score >= 75 and not aprovado:
+        if score >= 85 and not aprovado:
             aprovado = True
-        elif score < 75 and aprovado:
+        elif score < 85 and aprovado:
             aprovado = False
 
         result = {

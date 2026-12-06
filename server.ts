@@ -746,7 +746,7 @@ app.post('/api/evaluate_job', async (req, res) => {
     return res.status(400).json({ error: 'Dados da vaga incompletos.' });
   }
 
-  const minScore = typeof customMin === 'number' ? customMin : 75;
+  const minScore = typeof customMin === 'number' ? customMin : 85;
   const candidateProfile = customProf || CANDIDATE_PROFILE;
 
   // Pre-filter check first
