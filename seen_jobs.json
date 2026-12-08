@@ -5430,5 +5430,311 @@
       "Impossibilidade de validar exigências de inglês ou local de trabalho"
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "80c1490b22f498fd",
+    "link": "https://br.indeed.com/viewjob?jk=80c1490b22f498fd",
+    "titulo": "Desenvolvedor(a) Full Stack Pleno (Java + React)",
+    "empresa": "groove tech",
+    "data_processado": "2026-12-08T17:56:50.040911",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "8d203f8d4b5f6a82",
+    "link": "https://br.indeed.com/viewjob?jk=8d203f8d4b5f6a82",
+    "titulo": "Lead APIs and Integration Developer",
+    "empresa": "EPAM Systems",
+    "data_processado": "2026-12-08T17:56:50.050556",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "9b84abac8afc3298",
+    "link": "https://br.indeed.com/viewjob?jk=9b84abac8afc3298",
+    "titulo": "Quality Assurance Engineer II",
+    "empresa": "Uber",
+    "data_processado": "2026-12-08T17:56:50.057107",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "487cfb4edb2c40d4",
+    "link": "https://br.indeed.com/viewjob?jk=487cfb4edb2c40d4",
+    "titulo": "Analista da Qualidade (QA) Pleno/Senior",
+    "empresa": "IT Works Network Group",
+    "data_processado": "2026-12-08T17:56:50.059887",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "767cbeaf3bc0d7b3",
+    "link": "https://br.indeed.com/viewjob?jk=767cbeaf3bc0d7b3",
+    "titulo": "Desenvolvedor(a) Full-stack",
+    "empresa": "PYXYS Inteligência Digital",
+    "data_processado": "2026-12-08T17:56:50.950322",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "9423c9d3dd48105a",
+    "link": "https://br.indeed.com/viewjob?jk=9423c9d3dd48105a",
+    "titulo": "Golang + React Fullstack Developer - Latin America, Remote",
+    "empresa": "Bluelight Consulting",
+    "data_processado": "2026-12-08T17:56:52.545494",
+    "score": 65,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga exige proficiência principal em Golang, uma tecnologia que não consta no core do perfil do candidato. Embora a empresa seja 100% remota e mencione Python/IA, o foco em Golang como linguagem primária e a provável necessidade de comunicação fluente em um ambiente de consultoria internacional reduzem drasticamente a aderência.",
+    "pontos_fortes": [
+      "Modelo 100% remoto",
+      "Foco em Python para fluxos de trabalho de LLM/IA",
+      "Cultura voltada ao aprendizado contínuo e desenvolvimento profissional"
+    ],
+    "pontos_atencao": [
+      "Exigência de Golang como linguagem primária",
+      "Consultoria internacional implica alta probabilidade de reuniões e comunicação em inglês fluente, incompatível com o nível A2 do candidato",
+      "O perfil foca em Node.js/NestJS, enquanto a vaga prioriza Golang"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4448d43649414d24",
+    "link": "https://br.indeed.com/viewjob?jk=4448d43649414d24",
+    "titulo": "Senior DevOps Engineer II - Europe, Brazil (m/w/d)",
+    "empresa": "Storyblok",
+    "data_processado": "2026-12-08T17:56:53.097994",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "5e3c06b086335435",
+    "link": "https://br.indeed.com/viewjob?jk=5e3c06b086335435",
+    "titulo": "Chief Security Cloud Engineer",
+    "empresa": "EPAM Systems",
+    "data_processado": "2026-12-08T17:56:53.874168",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "078761f671cbd125",
+    "link": "https://br.indeed.com/viewjob?jk=078761f671cbd125",
+    "titulo": "Business Development Lead - Media Buyers (m/f/d)",
+    "empresa": "Kayzen",
+    "data_processado": "2026-12-08T17:56:55.274490",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é para uma posição de Business Development (vendas/comercial) e não para um desenvolvedor de software. Além disso, exige fluência em inglês para negociação e networking, além de rede de contatos no mercado dos EUA, o que não condiz com o perfil técnico do candidato.",
+    "pontos_fortes": [
+      "Empresa atua com IA e AdTech",
+      "Trabalho 100% remoto"
+    ],
+    "pontos_atencao": [
+      "Vaga de Business Development, não de engenharia de software",
+      "Exige conversação fluente em inglês para vendas e conferências",
+      "Requer rede de contatos prévia no mercado dos EUA",
+      "Incompatibilidade total com o cargo de desenvolvedor"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_750890404",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-desenvolvedor-backend-java-101160.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-08T17:56:56.746477",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_201991071",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-backend-java-developer-101159.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-08T18:02:05.076897",
+    "score": 30,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga foi reprovada devido à sua natureza incompatível com as diretrizes de exclusão tecnológica. O link fornecido aponta para uma vaga de desenvolvedor Java, stack explicitamente proibida para este perfil.",
+    "pontos_fortes": [
+      "Atuação remota",
+      "Foco em Python, TypeScript e IA"
+    ],
+    "pontos_atencao": [
+      "A vaga é categorizada como Java Developer no portal, o que fere a política de exclusão de ecossistema Java",
+      "O link sugere um foco em tecnologias incompatíveis apesar da descrição resumida ser genérica"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_243152132",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-analista-de-qa-sr-101158.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-08T18:02:35.172007",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_165744358",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-software-engineer-ai-expert-engenharia-de-software-para-treinar-ia-de-codigo-101157.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-08T18:02:38.590012",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga possui excelente aderência técnica, focando exatamente nas tecnologias principais do candidato (Python, TypeScript, Full Stack e IA). O modelo de trabalho é remoto e não há menção a requisitos proibitivos como exigência de conversação em inglês ou tecnologias incompatíveis.",
+    "pontos_fortes": [
+      "Foco total em Python e TypeScript",
+      "Engenharia de IA como core da função",
+      "Modelo de trabalho 100% remoto"
+    ],
+    "pontos_atencao": [
+      "Necessário confirmar se o nível de leitura e escrita técnica em inglês é suficiente para a documentação e uso de bibliotecas de IA descritas",
+      "Avaliar o nível de senioridade exigido na prática, dado que a vaga é para treinamento de IA de código",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4496855029",
+    "link": "https://www.linkedin.com/jobs/view/4496855029/",
+    "titulo": "Principal Applied AI Engineer",
+    "empresa": "Outsmart",
+    "data_processado": "2026-12-08T18:02:39.045076",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4487801858",
+    "link": "https://www.linkedin.com/jobs/view/4487801858/",
+    "titulo": "AI Engineer",
+    "empresa": "Consumer Cellular, Inc.",
+    "data_processado": "2026-12-08T18:02:39.252236",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4475067098",
+    "link": "https://www.linkedin.com/jobs/view/4475067098/",
+    "titulo": "Senior Agentic AI Engineer — Healthcare AI",
+    "empresa": "Deloitte",
+    "data_processado": "2026-12-08T18:02:41.762260",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4499423258",
+    "link": "https://www.linkedin.com/jobs/view/4499423258/",
+    "titulo": "AI/ML Engineer (TS/SCI)",
+    "empresa": "CFD Research Corporation",
+    "data_processado": "2026-12-08T18:02:44.388572",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não apresenta descrição, conteúdo ou requisitos técnicos, impossibilitando qualquer avaliação de aderência. Adicionalmente, o título sugere necessidade de credenciamento TS/SCI (Top Secret/Sensitive Compartmented Information), o que exige cidadania americana e, invariavelmente, fluência no idioma inglês para processos de segurança e trabalho, incompatível com o perfil do candidato.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou inacessível.",
+      "Requisito de credenciamento governamental (TS/SCI) é incompatível com o perfil e exige cidadania específica.",
+      "Exigência de inglês avançado/nativo para clearance de segurança é implícita pelo nível de acesso de dados."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4457571716",
+    "link": "https://www.linkedin.com/jobs/view/4457571716/",
+    "titulo": "Python Engineer and Developer - Associate",
+    "empresa": "iCapital",
+    "data_processado": "2026-12-08T18:02:46.096253",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4498695631",
+    "link": "https://www.linkedin.com/jobs/view/4498695631/",
+    "titulo": "Senior Python Backend Engineer",
+    "empresa": "Cyberobotix",
+    "data_processado": "2026-12-08T18:03:19.753808",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição, impossibilitando qualquer validação de stack, requisitos de idioma, modelo de trabalho ou senioridade. Devido à ausência total de informações técnicas e operacionais, a candidatura é inviável.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia (nan)",
+      "Impossibilidade de avaliar aderência técnica, cultural e de idioma",
+      "Risco de alinhamento com os requisitos do candidato devido à falta de dados"
+    ],
+    "status": "Reprovada na IA"
   }
 ]
