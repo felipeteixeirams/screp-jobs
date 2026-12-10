@@ -6445,5 +6445,385 @@
       "Impossível verificar política de viagens ou local de trabalho."
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "e503f9ca3fb719e4",
+    "link": "https://br.indeed.com/viewjob?jk=e503f9ca3fb719e4",
+    "titulo": "Desenvolvedor(a) Full Stack Sênior (C#)",
+    "empresa": "LIGHTHOUSE SOLUÇÕES EM INFORMÁTICA LTDA",
+    "data_processado": "2026-12-10T13:54:42.305103",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "2eeb2e1d18484653",
+    "link": "https://br.indeed.com/viewjob?jk=2eeb2e1d18484653",
+    "titulo": "Desenvolvedor Full Stack .NET e Angular Sênior - Remoto",
+    "empresa": "Solutis Tecnologias",
+    "data_processado": "2026-12-10T13:54:42.306683",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Vaga dedicada a .NET/C# (candidato possui nível júnior com menos de 1 ano nesta stack)."
+  },
+  {
+    "id": "55866fab099a01f8",
+    "link": "https://br.indeed.com/viewjob?jk=55866fab099a01f8",
+    "titulo": "Engenheiro(a) de Software Full-Stack SR (Azure + Agentes de IA)",
+    "empresa": "Extractta",
+    "data_processado": "2026-12-10T13:54:42.311469",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "a24a7efb05515677",
+    "link": "https://br.indeed.com/viewjob?jk=a24a7efb05515677",
+    "titulo": "Desenvolvedor Full Stack Sênior",
+    "empresa": "VML",
+    "data_processado": "2026-12-10T13:54:42.313676",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "110c408202e8e55f",
+    "link": "https://br.indeed.com/viewjob?jk=110c408202e8e55f",
+    "titulo": "Senior Software Engineer - Full Stack (Brazil)",
+    "empresa": "CharterUp",
+    "data_processado": "2026-12-10T13:54:42.315927",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "d0554b1701f19faf",
+    "link": "https://br.indeed.com/viewjob?jk=d0554b1701f19faf",
+    "titulo": "Staff AI/ML Engineer: Qualificação de Oferta e Catálogo",
+    "empresa": "iFood",
+    "data_processado": "2026-12-10T13:54:42.326795",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "492a0b7218cfddad",
+    "link": "https://br.indeed.com/viewjob?jk=492a0b7218cfddad",
+    "titulo": "Lead AI/ML Engineer: Qualificação de Oferta e Catálogo",
+    "empresa": "iFood",
+    "data_processado": "2026-12-10T13:54:42.331626",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "450402c44a42bfe2",
+    "link": "https://br.indeed.com/viewjob?jk=450402c44a42bfe2",
+    "titulo": "Senior Full Stack Engineer (Backend-oriented), Growth - Platform",
+    "empresa": "Cookunity",
+    "data_processado": "2026-12-10T13:54:42.359907",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "bb1768a7dd2449b1",
+    "link": "https://br.indeed.com/viewjob?jk=bb1768a7dd2449b1",
+    "titulo": "Staff Tech Enablement Engineer, B2B Operations",
+    "empresa": "Cookunity",
+    "data_processado": "2026-12-10T13:54:42.371636",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "3c842ba93c608823",
+    "link": "https://br.indeed.com/viewjob?jk=3c842ba93c608823",
+    "titulo": "Senior Frontend Software Engineer | Fraud Services",
+    "empresa": "Wellhub",
+    "data_processado": "2026-12-10T13:54:42.373386",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "20ea6c470b53ae12",
+    "link": "https://br.indeed.com/viewjob?jk=20ea6c470b53ae12",
+    "titulo": "Staff Software Engineer – Remote First",
+    "empresa": "Clara",
+    "data_processado": "2026-12-10T13:54:42.375058",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "bb32edcfd17a9509",
+    "link": "https://br.indeed.com/viewjob?jk=bb32edcfd17a9509",
+    "titulo": "DESENVOLVEDOR REACT NATIVE SR - RHA4841",
+    "empresa": "Spread Tecnologia",
+    "data_processado": "2026-12-10T13:54:42.376482",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "fd5f6ab68b65f429",
+    "link": "https://br.indeed.com/viewjob?jk=fd5f6ab68b65f429",
+    "titulo": "PL Desenvolvimento Full Stack (Java e React)",
+    "empresa": "ília",
+    "data_processado": "2026-12-10T13:54:42.387130",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "1d1b20487f9bd9c5",
+    "link": "https://br.indeed.com/viewjob?jk=1d1b20487f9bd9c5",
+    "titulo": "SR Engenharia de Software (Java)",
+    "empresa": "ília",
+    "data_processado": "2026-12-10T13:54:42.388708",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "a25b0e7670e2fdb0",
+    "link": "https://br.indeed.com/viewjob?jk=a25b0e7670e2fdb0",
+    "titulo": "Senior Full Stack Engineer",
+    "empresa": "MrBeast",
+    "data_processado": "2026-12-10T13:54:43.996395",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "c0d8984b90d42537",
+    "link": "https://br.indeed.com/viewjob?jk=c0d8984b90d42537",
+    "titulo": "[Distribution/REX] Sênior Software Engineer",
+    "empresa": "Stone - LinkedIn",
+    "data_processado": "2026-12-10T13:54:44.603545",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "9d33846680b85b15",
+    "link": "https://br.indeed.com/viewjob?jk=9d33846680b85b15",
+    "titulo": "Senior Software Engineer | Kimchi Studio",
+    "empresa": "CAST AI",
+    "data_processado": "2026-12-10T13:54:45.037291",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "351e021d2fe29c8f",
+    "link": "https://br.indeed.com/viewjob?jk=351e021d2fe29c8f",
+    "titulo": "AI Engineer | SR (Remote)",
+    "empresa": "Compass Uol",
+    "data_processado": "2026-12-10T13:54:45.719856",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "35d7170c3b113f40",
+    "link": "https://br.indeed.com/viewjob?jk=35d7170c3b113f40",
+    "titulo": "Senior Application Security",
+    "empresa": "Frete",
+    "data_processado": "2026-12-10T13:54:46.971235",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "36afc5a386beaf3d",
+    "link": "https://br.indeed.com/viewjob?jk=36afc5a386beaf3d",
+    "titulo": "Analytics Engineer Especialista: Qualificação de Oferta e Catálogo",
+    "empresa": "iFood",
+    "data_processado": "2026-12-10T13:54:51.628106",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "5ee390834299e206",
+    "link": "https://br.indeed.com/viewjob?jk=5ee390834299e206",
+    "titulo": "PESSOA DESENVOLVEDORA BACKEND NODEJS ESPECIALISTA I VENDA DIRETA",
+    "empresa": "Grupo Boticário",
+    "data_processado": "2026-12-10T13:54:53.514132",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "a9dcf1d00b3738c0",
+    "link": "https://br.indeed.com/viewjob?jk=a9dcf1d00b3738c0",
+    "titulo": "AI-first NetSuite Developer - Part-time Contract",
+    "empresa": "smARTcat",
+    "data_processado": "2026-12-10T13:54:54.342698",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "681eadc4c8575c3b",
+    "link": "https://br.indeed.com/viewjob?jk=681eadc4c8575c3b",
+    "titulo": "Profissional Desenvolvedor Fullstack Pleno",
+    "empresa": "Radix Engenharia e Software",
+    "data_processado": "2026-12-10T13:54:54.810174",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4476306666",
+    "link": "https://www.linkedin.com/jobs/view/4476306666/",
+    "titulo": "AWS Sr. Developer Node.js/TypeScript",
+    "empresa": "TTEC Digital",
+    "data_processado": "2026-12-10T13:54:55.920085",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_486501606",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-consultor-a-funcional-oracle-financials-fusion-cloud-payables-ap-fdc-101224.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-10T13:54:56.821852",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_88538073",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-consultor-sap-pp-101223.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-10T13:54:59.828866",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_965966344",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-analista-de-documentacao-tecnica-junior-101222.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-10T13:55:01.435869",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_643733682",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-analista-de-suporte-sistemas-junior-101221.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-10T13:55:03.280555",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "e8936caa0629efb9",
+    "link": "https://br.indeed.com/viewjob?jk=e8936caa0629efb9",
+    "titulo": "Video Editor & Motion Graphics Designer LATAM",
+    "empresa": "TubeScience",
+    "data_processado": "2026-12-10T13:55:04.717155",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
   }
 ]
