@@ -6825,5 +6825,327 @@
       "Erro no processamento da IA"
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "6988be2438c60249",
+    "link": "https://br.indeed.com/viewjob?jk=6988be2438c60249",
+    "titulo": "Desenvolvedor Fullstack Java/Angular – Junior",
+    "empresa": "Mirante Tecnologia",
+    "data_processado": "2026-12-11T09:02:26.043174",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "6c54ecad4c4ea338",
+    "link": "https://br.indeed.com/viewjob?jk=6c54ecad4c4ea338",
+    "titulo": "Desenvolvedor Full Stack Sênior [100% remoto]",
+    "empresa": "CashMe",
+    "data_processado": "2026-12-11T09:02:26.050352",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "b854ab6eaf8d19a1",
+    "link": "https://br.indeed.com/viewjob?jk=b854ab6eaf8d19a1",
+    "titulo": "[Job 33025] [SR. AI Engineer] Foco em Criação e Orquestração de Agentes (Agentic SDLC)",
+    "empresa": "Ci&T",
+    "data_processado": "2026-12-11T09:02:26.059310",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Vaga presencial fora de Campo Grande (MS)."
+  },
+  {
+    "id": "940166cfa0f7064a",
+    "link": "https://br.indeed.com/viewjob?jk=940166cfa0f7064a",
+    "titulo": "AI Strategies",
+    "empresa": "Artefact",
+    "data_processado": "2026-12-11T09:02:26.065128",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "5b68be8e522a9977",
+    "link": "https://br.indeed.com/viewjob?jk=5b68be8e522a9977",
+    "titulo": "PL Desenvolvimento Back-end (Java)",
+    "empresa": "ília",
+    "data_processado": "2026-12-11T09:02:26.071881",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "bb68a688b3d1fc0e",
+    "link": "https://br.indeed.com/viewjob?jk=bb68a688b3d1fc0e",
+    "titulo": "Full Stack",
+    "empresa": "Timofi",
+    "data_processado": "2026-12-11T09:02:30.996877",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "8c39ca2ac60acbb2",
+    "link": "https://br.indeed.com/viewjob?jk=8c39ca2ac60acbb2",
+    "titulo": "AI Engineer | PL (Remote)",
+    "empresa": "AIR COMPANY",
+    "data_processado": "2026-12-11T09:02:32.866805",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta altíssima aderência técnica ao perfil focado em Python e IA. O modelo de trabalho é remoto, condizente com as expectativas, e não há exigências de conversação em inglês ou uso de tecnologias da stack Java/Spring, tornando-a uma excelente oportunidade.",
+    "pontos_fortes": [
+      "Forte foco em Python e Engenharia de IA",
+      "Domínio de RAG (Retrieval-Augmented Generation)",
+      "Experiência com LLMs e LangChain",
+      "Modelo 100% remoto",
+      "Investimento em certificações e capacitação contínua"
+    ],
+    "pontos_atencao": [
+      "Verificar se o foco em 'Agentic AI' e ferramentas como n8n exige conhecimento de linguagens ou ferramentas não citadas",
+      "Confirmar se o trabalho com Azure e AWS será predominantemente via Python conforme o requisito de 'conhecimentos avançados na linguagem Python'",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "f8320e166ffa0d5e",
+    "link": "https://br.indeed.com/viewjob?jk=f8320e166ffa0d5e",
+    "titulo": "Desenvolvedor de IA Sênior | Remoto",
+    "empresa": "PremierSoft",
+    "data_processado": "2026-12-11T09:02:33.034595",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "72096084a990dfa3",
+    "link": "https://br.indeed.com/viewjob?jk=72096084a990dfa3",
+    "titulo": "Big Data Engineer",
+    "empresa": "Timofi",
+    "data_processado": "2026-12-11T09:02:48.350946",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é de Engenharia de Dados, focada em pipelines e Data Lake, o que foge do perfil de Desenvolvedor Full Stack/IA solicitado. Além disso, a exigência de inglês para o trabalho em equipe cria uma incerteza sobre a necessidade de comunicação falada, o que é incompatível com o nível A2 do candidato.",
+    "pontos_fortes": [
+      "Modelo 100% remoto para residentes no Brasil",
+      "Uso de Python no teste técnico",
+      "Contrato de longo prazo"
+    ],
+    "pontos_atencao": [
+      "Foco da vaga em Engenharia de Dados, divergindo da especialidade Full Stack/IA",
+      "Exigência de inglês escrito, com risco de necessidade de comunicação em time global",
+      "Processo seletivo inclui entrevista gravada por IA e teste técnico de SQL, não alinhado com o stack de desenvolvimento da vaga"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4500883076",
+    "link": "https://www.linkedin.com/jobs/view/4500883076/",
+    "titulo": "Forward Deployed Engineer (TypeScript + AI) - Hybrid - Nashville, USA",
+    "empresa": "FullStack",
+    "data_processado": "2026-12-11T09:02:48.532122",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_442384020",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-account-manager-novos-negocios-em-tecnologia-101246.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-11T09:02:50.536052",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_188288968",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-qa-analista-de-qualidade-101245.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-11T09:02:53.184118",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta alta aderência técnica ao stack do candidato, com foco em Python, TypeScript e IA. O modelo de trabalho remoto é compatível e não há exigências restritivas de conversação em inglês ou viagens a negócios.",
+    "pontos_fortes": [
+      "Foco em Python e TypeScript",
+      "Desenvolvimento em IA",
+      "Atuação 100% remota",
+      "Alinhamento com perfil Full Stack"
+    ],
+    "pontos_atencao": [
+      "Necessidade de validar detalhes específicos sobre o escopo de IA no projeto durante a entrevista",
+      "Confirmar se a empresa possui ritos de comunicação baseados apenas em escrita para garantir conformidade com o nível A2 de inglês",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_917427917",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-desenvolvedor-a-python-senior-arquiteto-a-de-ia-agentica-agentic-ai-101244.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-11T09:02:58.716231",
+    "score": 95,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga apresenta altíssima aderência ao perfil, sendo remota e focada nas tecnologias core do candidato (Python, TypeScript e IA). Não foram identificadas restrições de idioma, exigências de viagens ou tecnologias incompatíveis como Java ou .NET obrigatório.",
+    "pontos_fortes": [
+      "Foco total em Python e TypeScript",
+      "Desenvolvimento em IA Agêntica",
+      "Modelo de trabalho 100% remoto",
+      "Senioridade alinhada ao perfil do candidato"
+    ],
+    "pontos_atencao": [
+      "É necessário validar durante a entrevista se a cultura da empresa exige comunicação verbal em inglês, embora não mencionado na descrição",
+      "Verificar o regime de contratação (PJ ou CLT) para garantir estabilidade"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "nerdin_226784116",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-analista-de-sistemas-e-negocios-totvs-rm-101243.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-11T09:03:03.191883",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta altíssima aderência ao perfil, contemplando exatamente as tecnologias dominantes do candidato (Python, TypeScript, Full Stack e IA) e operando em regime remoto. Não há exigências de viagens ou conversação em inglês, e o escopo técnico exclui totalmente o ecossistema Java e o foco em .NET.",
+    "pontos_fortes": [
+      "Foco em Python, TypeScript e IA",
+      "Modelo de trabalho 100% remoto",
+      "Desenvolvimento Full Stack alinhado ao core do profissional"
+    ],
+    "pontos_atencao": [
+      "Necessidade de validar detalhes contratuais e benefícios oferecidos pela Tech Partner Nerdin",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "3a3e2ee4adf614c0",
+    "link": "https://br.indeed.com/viewjob?jk=3a3e2ee4adf614c0",
+    "titulo": "Digital Renewals Specialist",
+    "empresa": "CGS Immersive",
+    "data_processado": "2026-12-11T09:03:05.139323",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4500861710",
+    "link": "https://www.linkedin.com/jobs/view/4500861710/",
+    "titulo": "AI/ML Engineer",
+    "empresa": "Optum",
+    "data_processado": "2026-12-11T09:03:05.250941",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 54.756333523s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '54s'}]}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4498776986",
+    "link": "https://www.linkedin.com/jobs/view/4498776986/",
+    "titulo": "AI/ML Engineer 1",
+    "empresa": "Intermountain Health",
+    "data_processado": "2026-12-11T09:03:05.723107",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4500698551",
+    "link": "https://www.linkedin.com/jobs/view/4500698551/",
+    "titulo": "Senior AI/ML Engineer",
+    "empresa": "Optum",
+    "data_processado": "2026-12-11T09:03:06.263978",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4499068272",
+    "link": "https://www.linkedin.com/jobs/view/4499068272/",
+    "titulo": "Senior AI/ML Engineer",
+    "empresa": "UnitedHealth Group",
+    "data_processado": "2026-12-11T09:03:06.424750",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4500074826",
+    "link": "https://www.linkedin.com/jobs/view/4500074826/",
+    "titulo": "AI/ML Engineer",
+    "empresa": "Booz Allen Hamilton",
+    "data_processado": "2026-12-11T09:03:07.386831",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Falha na chamada à API Gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Erro no processamento da IA"
+    ],
+    "status": "Reprovada na IA"
   }
 ]

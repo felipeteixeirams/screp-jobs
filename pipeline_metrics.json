@@ -1,17 +1,71 @@
 {
   "summary": {
-    "total_runs": 47,
-    "last_run_timestamp": "2026-12-10T13:54:35.133103",
-    "total_raw_scraped": 5473,
-    "total_unseen_detected": 3785,
-    "total_pre_filtered_out": 289,
-    "total_ai_evaluated": 647,
-    "total_ai_approved": 40,
-    "total_telegram_alerts": 40,
-    "avg_execution_time_seconds": 31.5,
+    "total_runs": 48,
+    "last_run_timestamp": "2026-12-11T09:02:19.608696",
+    "total_raw_scraped": 5569,
+    "total_unseen_detected": 3838,
+    "total_pre_filtered_out": 294,
+    "total_ai_evaluated": 662,
+    "total_ai_approved": 41,
+    "total_telegram_alerts": 41,
+    "avg_execution_time_seconds": 31.8,
     "overall_approval_rate_percent": 6.2
   },
   "runs": [
+    {
+      "run_id": "run_20261211_090219",
+      "timestamp": "2026-12-11T09:02:19.608696",
+      "trigger": "github_actions",
+      "status": "success",
+      "execution_time_seconds": 47.79,
+      "metrics": {
+        "raw_scraped": 96,
+        "seen_before": 43,
+        "unseen": 53,
+        "pre_filtered_out": 5,
+        "surviving_pre_filter": 48,
+        "ai_evaluated": 15,
+        "ai_approved": 1,
+        "ai_rejected": 14,
+        "telegram_alerts_sent": 1
+      },
+      "funnel_rates": {
+        "novelty_rate": 55.2,
+        "pre_filter_pass_rate": 90.6,
+        "ai_approval_rate": 6.7,
+        "end_to_end_conversion": 1.0
+      },
+      "by_portal": {
+        "indeed": 41,
+        "linkedin": 47,
+        "nerdin": 50
+      },
+      "by_query": {
+        "Full Stack - Remoto": 18,
+        "Full Stack - Brasil": 3,
+        "Full Stack - Campo Grande, MS": 0,
+        "AI Engineer - Remoto": 20,
+        "AI Engineer - Brasil": 3,
+        "AI Engineer - Campo Grande, MS": 0,
+        "Desenvolvedor Python - Remoto": 13,
+        "Desenvolvedor Python - Brasil": 0,
+        "Desenvolvedor Python - Campo Grande, MS": 0,
+        "Backend TypeScript - Remoto": 17,
+        "Backend TypeScript - Brasil": 3,
+        "Backend TypeScript - Campo Grande, MS": 0,
+        "Desenvolvedor Node.js - Remoto": 11,
+        "Desenvolvedor Node.js - Brasil": 0,
+        "Desenvolvedor Node.js - Campo Grande, MS": 0
+      },
+      "top_filter_reasons": {
+        "júnior / estágio": 2,
+        "stack incompatível (Java)": 2,
+        "presencial / híbrido": 1
+      },
+      "health_notes": [
+        "Portal Nerdin raspado com sucesso (50 vagas)."
+      ]
+    },
     {
       "run_id": "run_20261210_135435",
       "timestamp": "2026-12-10T13:54:35.133103",
