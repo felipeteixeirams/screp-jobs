@@ -7506,5 +7506,369 @@
       "Impossibilidade de validar requisitos de stack, idioma e localização"
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "9435e788d86b3240",
+    "link": "https://br.indeed.com/viewjob?jk=9435e788d86b3240",
+    "titulo": "22793-Desenvolvedor Java - Full Stack",
+    "empresa": "HITSS",
+    "data_processado": "2026-12-12T21:51:56.060229",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "a66702d52fb194d3",
+    "link": "https://br.indeed.com/viewjob?jk=a66702d52fb194d3",
+    "titulo": "C# Full-Stack Developer | Senior (Remote)",
+    "empresa": "AIR COMPANY",
+    "data_processado": "2026-12-12T21:51:56.061386",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Vaga dedicada a .NET/C# (candidato possui nível júnior com menos de 1 ano nesta stack)."
+  },
+  {
+    "id": "df9f2c78124ed43f",
+    "link": "https://br.indeed.com/viewjob?jk=df9f2c78124ed43f",
+    "titulo": "Grupo QuintoAndar | Software Engineer - All Levels (Affirmative for PwD)",
+    "empresa": "QuintoAndar",
+    "data_processado": "2026-12-12T21:51:56.062616",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "6e5cd658974d106c",
+    "link": "https://br.indeed.com/viewjob?jk=6e5cd658974d106c",
+    "titulo": "Tech Lead — MarTech (Remote, LATAM)",
+    "empresa": "Clara",
+    "data_processado": "2026-12-12T21:51:56.063480",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "4b65b6c09a2c9755",
+    "link": "https://br.indeed.com/viewjob?jk=4b65b6c09a2c9755",
+    "titulo": "Salesforce Administrator (Service Cloud) - LATAM",
+    "empresa": "Engine",
+    "data_processado": "2026-12-12T21:51:56.066726",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige disponibilidade para viagens a negócios/trabalho (não confundir com mudança de endereço)."
+  },
+  {
+    "id": "2f5e3b5d3e56d566",
+    "link": "https://br.indeed.com/viewjob?jk=2f5e3b5d3e56d566",
+    "titulo": "Software Engineer II, Product",
+    "empresa": "Brex",
+    "data_processado": "2026-12-12T21:51:56.069902",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "f9410aa2f2f829a6",
+    "link": "https://br.indeed.com/viewjob?jk=f9410aa2f2f829a6",
+    "titulo": "Grupo QuintoAndar | Senior Software Engineer",
+    "empresa": "QuintoAndar",
+    "data_processado": "2026-12-12T21:51:56.070513",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "25b84508d05025d9",
+    "link": "https://br.indeed.com/viewjob?jk=25b84508d05025d9",
+    "titulo": "Senior AI Software Engineer",
+    "empresa": "Helpware",
+    "data_processado": "2026-12-12T21:51:57.819189",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta forte alinhamento técnico com o perfil de IA e desenvolvimento backend em Python, com foco em sistemas produtivos (RAG, LLMs). O modelo de trabalho é compatível e não há exigências de viagens ou conversação oral em inglês, sendo a documentação técnica o foco principal.",
+    "pontos_fortes": [
+      "Foco intenso em IA e LLM systems (RAG, agentes, orquestração)",
+      "Stack técnica centrada em Python e backend escalável",
+      "Trabalho 100% remoto",
+      "Foco em engenharia de produto de ponta a ponta"
+    ],
+    "pontos_atencao": [
+      "Necessidade de flexibilidade contratual quanto à carga horária (flutuante entre part-time e full-time)",
+      "Exigência de processos rigorosos de aprovação de ferramentas de IA usadas no desenvolvimento",
+      "Necessidade de habilidade para redação de documentos de design e tradeoffs técnicos (nível A2 atende para escrita técnica, mas exige atenção na comunicação)",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_183522411",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-insurance-expert-especialista-em-seguros-para-treinamento-de-ia-101289.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-12T21:51:58.717596",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta excelente aderência técnica, focando em Python, Full Stack e IA, tecnologias centrais do perfil. Além disso, o modelo de trabalho remoto atende plenamente às restrições do candidato e não há exigência explícita de conversação em inglês.",
+    "pontos_fortes": [
+      "Atuação 100% remota",
+      "Foco em Python e Engenharia de IA",
+      "Stack compatível com TypeScript e Full Stack",
+      "Alinhamento com o nível de senioridade exigido"
+    ],
+    "pontos_atencao": [
+      "Necessidade de validar a inexistência de reuniões em inglês durante o processo seletivo",
+      "Verificar clareza sobre o regime de contratação e estrutura da equipe de IA",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_763113404",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-software-engineering-brownfield-repos-ci-cd-cloud-infra-macbook-dev-no-mac-para-ia-101288.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-12T21:51:59.768479",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta altíssima aderência ao perfil, focando em Python, TypeScript e Engenharia de IA. O modelo 100% remoto é compatível e não há exigências restritivas de conversação em inglês, Java ou viagens.",
+    "pontos_fortes": [
+      "Foco principal em Python e TypeScript",
+      "Atuação direta com Engenharia de IA",
+      "Modelo de trabalho 100% remoto",
+      "Stack tecnologicamente alinhada com as especialidades do candidato"
+    ],
+    "pontos_atencao": [
+      "Necessidade de validar a exigência específica de inglês, caso a descrição completa em um cenário real apresente requisitos de conversação não citados no resumo",
+      "Verificar detalhes do contrato (PJ ou CLT) durante a entrevista técnica",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_894809524",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-recursive-self-improvement-rsi-ml-rl-research-eng-macbook-pesquisa-em-ml-rl-no-mac-101287.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-12T21:52:00.915835",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta altíssima aderência ao perfil do candidato, focando exatamente na stack dominada (Python, TypeScript, IA). O modelo de trabalho remoto é compatível e não há exigências de viagens ou conversação em inglês presentes na descrição.",
+    "pontos_fortes": [
+      "Foco total em Python e TypeScript",
+      "Engenharia de IA como pilar principal",
+      "Modelo de trabalho 100% remoto"
+    ],
+    "pontos_atencao": [
+      "A descrição fornecida é bastante sucinta; recomenda-se verificar em etapas posteriores se há exigências implícitas de ritos ágeis que envolvam conversação em inglês",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_781356250",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-creative-ui-ux-3d-flagships-must-own-macbook-design-ui-ux-e-3d-no-mac-para-ia-101285.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-12T21:52:04.037769",
+    "score": 95,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga apresenta alta compatibilidade técnica com o stack principal do candidato (Python, TypeScript e IA) e é compatível com o modelo 100% remoto. Não foram identificadas restrições de idioma ou exigências de tecnologias excluídas pelo perfil.",
+    "pontos_fortes": [
+      "Atuação 100% remota",
+      "Foco em Python, TypeScript e IA",
+      "Alinhamento com o perfil de desenvolvedor Full Stack"
+    ],
+    "pontos_atencao": [
+      "Necessidade de confirmar detalhes sobre a contratação (PJ ou CLT) e cultura da empresa Nerdin",
+      "Verificar se o foco em IA envolve RAG ou LlamaIndex como mencionado no perfil do candidato"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "4459896965",
+    "link": "https://www.linkedin.com/jobs/view/4459896965/",
+    "titulo": "Senior AI/ML Engineer",
+    "empresa": "WellRithms, Inc.",
+    "data_processado": "2026-12-12T21:52:05.167699",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga está vazia (nan), impossibilitando qualquer análise de competência técnica, requisitos linguísticos, modelo de trabalho ou cultura empresarial. Como não há informações suficientes para garantir a aderência ao perfil, a vaga é automaticamente desqualificada.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga indisponível ou vazia no link fornecido",
+      "Impossibilidade de verificar requisitos de stack (Python, TS, etc)",
+      "Impossibilidade de verificar exigências de idioma (inglês conversacional)",
+      "Impossibilidade de verificar modelo de trabalho (remoto/presencial) ou exigência de viagens"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4499766376",
+    "link": "https://www.linkedin.com/jobs/view/4499766376/",
+    "titulo": "Senior AI Engineer",
+    "empresa": "Thomson Reuters",
+    "data_processado": "2026-12-12T21:52:06.473942",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga fornecida está vazia ('nan'), impossibilitando qualquer análise técnica sobre stack, localização, modelo de trabalho ou requisitos de idioma. Devido à ausência de informações para verificar o alinhamento com o perfil, a vaga é automaticamente reprovada por falta de dados.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "A descrição da vaga não foi fornecida.",
+      "Impossibilidade de avaliar aderência técnica, cultural e linguística."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4491969396",
+    "link": "https://www.linkedin.com/jobs/view/4491969396/",
+    "titulo": "Python Developer IV",
+    "empresa": "Paychex",
+    "data_processado": "2026-12-12T21:52:07.641989",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada (está 'nan'), impossibilitando a validação de requisitos fundamentais como idioma, stack específica, modelo de trabalho e ausência de Java/C#. Devido à inexistência de informações cruciais para a análise, a vaga é automaticamente reprovada por falta de transparência.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou inacessível (nan), impedindo a verificação de requisitos obrigatórios.",
+      "Impossibilidade de confirmar a inexistência de requisitos de conversação em inglês.",
+      "Impossibilidade de confirmar a ausência de tecnologias restritas (Java/Spring) ou foco excessivo em .NET."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4492789178",
+    "link": "https://www.linkedin.com/jobs/view/4492789178/",
+    "titulo": "Software Engineer II - Python & Cloud Services (Onsite)",
+    "empresa": "Raytheon",
+    "data_processado": "2026-12-12T21:52:08.427965",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga está vazia (nan), impossibilitando a validação dos critérios de contratação, senioridade, localização e requisitos técnicos. Sem dados para análise, a vaga é automaticamente reprovada.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "A descrição da vaga fornecida está ausente (nan), o que inviabiliza qualquer avaliação técnica ou de perfil.",
+      "Impossível validar o modelo de trabalho (remoto vs presencial) ou exigências de idioma e viagens."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4474416445",
+    "link": "https://www.linkedin.com/jobs/view/4474416445/",
+    "titulo": "Senior Python Software Developer *Remote*",
+    "empresa": "BAE Systems, Inc.",
+    "data_processado": "2026-12-12T21:52:09.501637",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição, impossibilitando a validação de requisitos fundamentais como modelo de trabalho, exigências de idiomas, stack tecnológica e restrições de viagens. Sem informações concretas sobre as responsabilidades, a vaga é considerada de alto risco e inaceitável para o perfil.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia (NaN), impedindo qualquer análise técnica ou cultural.",
+      "Impossível confirmar a ausência de exigências de conversação em inglês.",
+      "Impossível confirmar a ausência de requisitos sobre viagens a negócios.",
+      "Risco de a vaga conter requisitos de tecnologias proibidas (ex: Java) ou foco principal em stack não compatível."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4500143471",
+    "link": "https://www.linkedin.com/jobs/view/4500143471/",
+    "titulo": "Backend Python Developer - Entry Level",
+    "empresa": "Emonics LLC",
+    "data_processado": "2026-12-12T21:52:10.736301",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga foi reprovada por ser classificada como 'Entry Level' (Júnior), o que é incompatível com o perfil profissional de nível Pleno/Sênior buscado. Além disso, a descrição da vaga está ausente, impossibilitando a validação de outros requisitos técnicos e operacionais.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "A vaga é de nível Júnior (Entry Level), incompatível com o perfil Sênior.",
+      "Descrição da vaga não fornecida, impedindo a verificação de stack, idioma e local de trabalho.",
+      "Empresa (Emonics LLC) frequentemente associada a vagas de recrutamento terceirizado que podem exigir rotatividade ou condições distintas do perfil."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4500106714",
+    "link": "https://www.linkedin.com/jobs/view/4500106714/",
+    "titulo": "Software Engineer II - Python & Cloud Services (Onsite)",
+    "empresa": "Archer",
+    "data_processado": "2026-12-12T21:52:11.647753",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga está vazia (nan), impossibilitando qualquer validação de requisitos, localização, stack técnica ou exigências de idioma. A ausência total de informações torna a vaga incompatível para uma análise de perfil.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga indisponível ou não fornecida (nan)",
+      "Impossibilidade de validar modelo de trabalho",
+      "Impossibilidade de validar stack técnica",
+      "Impossibilidade de validar exigências de idioma"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4492061521",
+    "link": "https://www.linkedin.com/jobs/view/4492061521/",
+    "titulo": "Senior Python Software Developer (Onsite)",
+    "empresa": "Raytheon",
+    "data_processado": "2026-12-12T21:52:12.455469",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição, impossibilitando a validação de requisitos fundamentais como modelo de trabalho, localização, stack técnica e exigências de idioma. Sem dados, o risco de incompatibilidade é absoluto.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia (nan)",
+      "Impossibilidade de avaliar exigências técnicas e culturais",
+      "Impossibilidade de verificar restrição de viagens ou exigências de conversação em inglês"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4499758486",
+    "link": "https://www.linkedin.com/jobs/view/4499758486/",
+    "titulo": "Sr Python Engineer",
+    "empresa": "Capgemini",
+    "data_processado": "2026-12-12T21:52:13.569099",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada ou informações sobre o modelo de trabalho, exigências linguísticas ou stack completa. Sem dados suficientes na descrição, é impossível validar a compatibilidade técnica, a senioridade ou a exclusão de tecnologias restritas, resultando em reprovação imediata por falta de transparência.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Ausência total de descrição da vaga (vaga vazia).",
+      "Impossibilidade de avaliar o modelo de trabalho (remoto/híbrido/presencial).",
+      "Impossibilidade de verificar requisitos de idioma ou exigências de viagens a negócios.",
+      "Risco de alinhamento com tecnologias não permitidas (Java/Spring) devido ao perfil da empresa contratante."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4467798181",
+    "link": "https://www.linkedin.com/jobs/view/4467798181/",
+    "titulo": "Backend Python Engineer - Polygraph Required",
+    "empresa": "BTI360",
+    "data_processado": "2026-12-12T21:52:14.548770",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada para análise, mas o título indica um requisito de 'Polygraph Required', o que implica alta segurança, provavelmente presencial e com exigência de fluência em inglês, sendo incompatível com o perfil solicitado.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descritivo da vaga indisponível para análise profunda",
+      "Exigência de 'Polygraph' indica restrição geográfica e alta sensibilidade de segurança, possivelmente exigindo residência nos EUA",
+      "Risco de requisitos de inglês fluente e cidadania incompatíveis com o perfil atual"
+    ],
+    "status": "Reprovada na IA"
   }
 ]
