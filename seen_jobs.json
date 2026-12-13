@@ -7870,5 +7870,359 @@
       "Risco de requisitos de inglês fluente e cidadania incompatíveis com o perfil atual"
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "3f46b381e187ab93",
+    "link": "https://br.indeed.com/viewjob?jk=3f46b381e187ab93",
+    "titulo": "Data Engineer (Databricks/Kafka)| PL (Remote)",
+    "empresa": "AIR COMPANY",
+    "data_processado": "2026-12-13T12:41:59.753973",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "a1dc832ed2b3f6df",
+    "link": "https://br.indeed.com/viewjob?jk=a1dc832ed2b3f6df",
+    "titulo": "SENIOR AI AGENTIC DEVELOPER / SOLUTION ARCHITECT (REMOTE)",
+    "empresa": "iTRTech Group",
+    "data_processado": "2026-12-13T12:41:59.765907",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "3f4ffa2aec20adc6",
+    "link": "https://br.indeed.com/viewjob?jk=3f4ffa2aec20adc6",
+    "titulo": "Engenheiro(a) de IA Sênior * Todo o Brasil",
+    "empresa": "IOB",
+    "data_processado": "2026-12-13T12:41:59.772765",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "d13a1d1f5ee11403",
+    "link": "https://br.indeed.com/viewjob?jk=d13a1d1f5ee11403",
+    "titulo": "Desenvolvedor Fullstack Java Senior / IA Generativa",
+    "empresa": "Cadmus",
+    "data_processado": "2026-12-13T12:41:59.777482",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "5c572e80b96aac3c",
+    "link": "https://br.indeed.com/viewjob?jk=5c572e80b96aac3c",
+    "titulo": "Senior Backend Developer with DevOps",
+    "empresa": "Helpware",
+    "data_processado": "2026-12-13T12:42:01.480671",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga exige proficiência em inglês 'Upper-Intermediate+', o que conflita diretamente com o nível A2 do candidato que não possui capacidade de conversação. Além disso, a senioridade exigida em DevOps e infraestrutura densa em AWS excede o foco do candidato em desenvolvimento de aplicações com IA.",
+    "pontos_fortes": [
+      "Uso de Python e FastAPI",
+      "Foco em tecnologias de IA (Bedrock, RAG, LLM Gateway)",
+      "Modelo de trabalho 100% remoto"
+    ],
+    "pontos_atencao": [
+      "Exigência explícita de inglês nível Upper-Intermediate ou superior",
+      "Foco intenso em infraestrutura (Terraform, CI/CD, AWS Networking) mais voltado a DevOps do que ao perfil de Engenharia de IA/Full Stack",
+      "Prazo de contrato curto (3-5 meses)",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "93ec08e311cbaccc",
+    "link": "https://br.indeed.com/viewjob?jk=93ec08e311cbaccc",
+    "titulo": "Desenvolvedor Sênior Full Stack",
+    "empresa": "JDC CONSULTORIA EM INFORMATICA LTDA",
+    "data_processado": "2026-12-13T12:42:02.746844",
+    "score": 50,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é focada predominantemente no ecossistema .NET/C# e SQL Server, área na qual o candidato possui nível júnior e não domina o ambiente. Como o cargo exige senioridade técnica em um stack onde o candidato tem pouca experiência e o desenvolvimento principal não é centrado em Python ou Node.js, a vaga não é compatível.",
+    "pontos_fortes": [
+      "Experiência com ReactJS, TypeScript e JavaScript solicitada na descrição",
+      "Metodologias ágeis como Scrum ou Kanban"
+    ],
+    "pontos_atencao": [
+      "Foco técnico central em C#, ASP.NET Core e Entity Framework",
+      "Necessidade de senioridade em um stack (.NET) no qual o candidato possui menos de 1 ano de experiência",
+      "Ausência de menção a tecnologias de IA ou Python, pilares fundamentais do perfil do candidato"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "b30eef8caea0a55a",
+    "link": "https://br.indeed.com/viewjob?jk=b30eef8caea0a55a",
+    "titulo": "Senior Staff Cloud Engineer",
+    "empresa": "Frete",
+    "data_processado": "2026-12-13T12:42:04.215798",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é para um cargo de 'Senior Staff Cloud Engineer', que exige um perfil focado exclusivamente em infraestrutura, redes, SRE e operações de nuvem (Cloud Platform), fugindo do escopo do candidato que é um Desenvolvedor Full Stack com foco em IA/RAG. Além disso, a senioridade exigida (Staff/Principal) excede o perfil Pleno/Sênior, focando em gestão de governança e infraestrutura pesada em vez de desenvolvimento de produto.",
+    "pontos_fortes": [
+      "Modelo 100% Home Office",
+      "Stack de desenvolvimento mencionada inclui Python e TypeScript",
+      "Foco em inovação com AIOps e agentes de IA"
+    ],
+    "pontos_atencao": [
+      "Cargo voltado para Engenharia de Plataforma/Cloud (Infraestrutura) e não para Desenvolvimento de Aplicações",
+      "Nível exigido (Senior Staff/Principal) é superior ao pretendido pelo candidato",
+      "O escopo do trabalho é focado em governança, redes, segurança perimetral e arquitetura de nuvem em larga escala, áreas distintas do foco em desenvolvimento full stack"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "de8e1c5f6ef9f680",
+    "link": "https://br.indeed.com/viewjob?jk=de8e1c5f6ef9f680",
+    "titulo": "Data Engineer (Databricks) | PL (Remoto)",
+    "empresa": "AIR COMPANY",
+    "data_processado": "2026-12-13T12:42:05.429969",
+    "score": 75,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "Embora a vaga seja remota e utilize Python, o foco principal é Engenharia de Dados (Databricks/Azure), divergindo do perfil de Desenvolvedor Full Stack/IA focado em Node.js/NestJS/RAG. A vaga não especifica o nível de exigência de idioma, o que gera incerteza para o perfil A2.",
+    "pontos_fortes": [
+      "Modelo 100% remoto",
+      "Uso de Python e PySpark",
+      "Foco em inteligência artificial e ecossistema de dados"
+    ],
+    "pontos_atencao": [
+      "Foco excessivo em ferramentas de Engenharia de Dados (Azure Data Factory, DataSphere) em detrimento de desenvolvimento Web Full Stack",
+      "Inexistência de menção explícita ao nível de inglês necessário para a posição",
+      "O candidato possui um perfil focado em aplicações IA/RAG e Web, e a vaga requer especialização profunda em pipelines de dados e ETL"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "01d0c852704280ad",
+    "link": "https://br.indeed.com/viewjob?jk=01d0c852704280ad",
+    "titulo": "Azure Databricks Data Engineer | Mid (Remote)",
+    "empresa": "AIR COMPANY",
+    "data_processado": "2026-12-13T12:42:06.721190",
+    "score": 65,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é focada em Engenharia de Dados (Data Engineering) e ecossistema Databricks, enquanto o perfil do candidato é voltado para desenvolvimento Full Stack e IA/RAG. Além disso, a vaga exige competências de Big Data (Spark, Airflow, Kafka) que não compõem o núcleo de senioridade do candidato, tornando a aderência técnica insuficiente para um cargo Pleno.",
+    "pontos_fortes": [
+      "Modelo 100% remoto",
+      "Forte cultura de aprendizado e certificações",
+      "Stack técnica compatível com Python"
+    ],
+    "pontos_atencao": [
+      "Foco da vaga em engenharia de dados (pipelines, ETL, Spark) divergente do perfil de desenvolvimento de software",
+      "Exigência de conhecimentos específicos de Data Engineering (Data Lake, Kafka, dbt) não mencionados no perfil",
+      "Possibilidade de atuação em projetos de consultoria com tecnologias distintas do foco do candidato"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "021c9116b9f4de4c",
+    "link": "https://br.indeed.com/viewjob?jk=021c9116b9f4de4c",
+    "titulo": "Technical Animation and Rigging Artist - Brookhaven",
+    "empresa": "Voldex",
+    "data_processado": "2026-12-13T12:42:08.246203",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é para um cargo de artista técnico (Technical Artist) focado em animação, rigagem e modelagem 3D, exigindo ferramentas como Blender e Roblox Studio. O perfil do candidato é estritamente voltado para desenvolvimento de software Full Stack e engenharia de IA, tornando a vaga completamente incompatível com sua trajetória profissional.",
+    "pontos_fortes": [
+      "Modelo de trabalho remoto"
+    ],
+    "pontos_atencao": [
+      "Vaga para Artista Técnico/Modelagem 3D (fora da especialidade do candidato)",
+      "Stack principal baseada em ferramentas de arte e Luau (Roblox)",
+      "Ausência total de desenvolvimento web, backend (Node/NestJS) ou IA"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "c91c079b84218a4a",
+    "link": "https://br.indeed.com/viewjob?jk=c91c079b84218a4a",
+    "titulo": "Middle Applied AI Engineer",
+    "empresa": "Helpware",
+    "data_processado": "2026-12-13T12:42:09.659374",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga exige claramente habilidades de comunicação verbal (verbal communication skills), o que viola a restrição do candidato de não possuir nível de conversação em inglês. Além disso, a empresa é internacional e a descrição está inteiramente em inglês, indicando um ambiente de trabalho que exige proficiência no idioma para calls e colaboração direta.",
+    "pontos_fortes": [
+      "Foco intenso em IA aplicada",
+      "Uso de Python e RAG",
+      "Desenvolvimento de agentes e fluxos de automação",
+      "Arquitetura de sistemas modernos de produção"
+    ],
+    "pontos_atencao": [
+      "Exige 'verbal communication skills', incompatível com o nível A2 do candidato",
+      "Necessidade de colaboração constante com times multidisciplinares em ambiente internacional",
+      "Risco de exigência de reuniões diárias em inglês para alinhamento de produtos",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_382307123",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-ai-quality-analyst-personalization-portuguese-avaliacao-de-personalizacao-do-gemini-101329.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-13T12:42:13.146277",
+    "score": 95,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga apresenta excelente aderência ao stack técnico do candidato (Python, TypeScript, Full Stack e IA) e é 100% remota. Não foram identificadas restrições de idioma ou exigências de viagens, tornando-a uma oportunidade altamente compatível.",
+    "pontos_fortes": [
+      "Atuação 100% remota",
+      "Foco explícito em Python, TypeScript e IA",
+      "Alinhamento com o perfil Full Stack"
+    ],
+    "pontos_atencao": [
+      "Necessidade de validar detalhes sobre a cultura da empresa Tech Partner Nerdin, visto que a descrição técnica é concisa."
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "nerdin_511123423",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-human-ai-interaction-evaluator-creative-writing-cenarios-sociais-para-avaliar-ia-101328.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-13T12:42:14.283357",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta excelente aderência técnica, focando exatamente nas especialidades de Python, Full Stack e IA. O modelo de trabalho remoto é compatível e não há exigência de viagens ou conversação em inglês, atendendo integralmente ao perfil do candidato.",
+    "pontos_fortes": [
+      "Atuação 100% remota",
+      "Foco em Python, TypeScript e IA",
+      "Alinhamento com o stack tecnológico dominante do candidato",
+      "Empresa do segmento de tecnologia"
+    ],
+    "pontos_atencao": [
+      "Necessário confirmar durante o processo se o nível de exigência do inglês é estritamente técnico (leitura/escrita de documentação) conforme o padrão de empresas de tecnologia.",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_320900971",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-context-elicitation-conversation-evaluation-specialists-latam-avaliacao-de-conversas-com-ia-101327.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-13T12:42:17.422350",
+    "score": 95,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga está perfeitamente alinhada com o stack técnico do candidato, focando em Python, TypeScript e IA, além de ser 100% remota. Não apresenta restrições quanto ao idioma nem requisitos de viagens ou tecnologias proibidas como Java ou .NET como foco principal.",
+    "pontos_fortes": [
+      "Foco em Python e TypeScript",
+      "Desenvolvimento voltado para IA",
+      "Atuação 100% remota",
+      "Stack compatível com a especialidade do candidato"
+    ],
+    "pontos_atencao": [
+      "Necessário verificar se o ambiente de trabalho e as ferramentas de colaboração exigem comunicação oral em inglês, apesar de não estar explícito na descrição curta"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "nerdin_509036898",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-ai-benchmark-red-teaming-specialist-tarefas-de-pesquisa-que-expoem-falhas-da-ia-101326.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-13T12:42:23.269317",
+    "score": 95,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga apresenta altíssima aderência ao perfil do candidato, focando exatamente nas tecnologias principais de Python, TypeScript e IA em formato 100% remoto. Não foram encontrados requisitos proibitivos de stack, idioma ou exigências de viagens.",
+    "pontos_fortes": [
+      "Foco total em Python e TypeScript",
+      "Atuação direta com Inteligência Artificial",
+      "Modelo de trabalho 100% remoto",
+      "Alinhamento com o stack técnico de IA e desenvolvimento Full Stack"
+    ],
+    "pontos_atencao": [
+      "Necessário confirmar durante o processo se a cultura interna exige comunicação verbal em inglês, embora não mencionado na descrição",
+      "Validar o modelo de contratação se é PJ ou CLT"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "4499760363",
+    "link": "https://www.linkedin.com/jobs/view/4499760363/",
+    "titulo": "Python Engineer",
+    "empresa": "Capgemini",
+    "data_processado": "2026-12-13T12:42:24.475717",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga está com o conteúdo da descrição vazio ('nan'), o que impossibilita qualquer avaliação técnica, verificação de stack, exigências de idioma ou modelo de trabalho. Devido à falta de dados, a reprovação é automática por segurança.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga indisponível ou vazia.",
+      "Impossível validar a aderência à stack (Python/Node/IA) ou restrições de idioma."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4485254149",
+    "link": "https://www.linkedin.com/jobs/view/4485254149/",
+    "titulo": "Software Engineer III (Node/Typescript)",
+    "empresa": "CSI",
+    "data_processado": "2026-12-13T12:42:25.493662",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada ou informações sobre o modelo de trabalho e requisitos de idioma. Devido à ausência total de dados, é impossível realizar uma análise de compatibilidade segura para o perfil, resultando em reprovação imediata.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descricao da vaga vazia",
+      "Ausencia de informacoes sobre localizacao e regime de trabalho",
+      "Falta de dados sobre requisitos linguisticos e tecnologias adicionais"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_368332662",
+    "link": "https://www.nerdin.com.br/vagas.php?Plataforma=dockers%2Fcontainers",
+    "titulo": "AI Quality Analyst (Personalization) - Portuguese / Avaliação de personalização do GeminiNova",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-13T12:42:26.913569",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é 100% remota e alinhada ao perfil de IA do candidato. Não foram identificadas exigências de tecnologias restritas (Java/.NET) ou requisitos de conversação em inglês na descrição fornecida.",
+    "pontos_fortes": [
+      "Modelo 100% Home Office",
+      "Foco em IA (Personalization/Gemini)",
+      "Sem exigência de conversação em inglês"
+    ],
+    "pontos_atencao": [
+      "A descrição fornecida é extremamente sucinta, sendo necessário validar detalhes técnicos adicionais e ritos da equipe durante o processo seletivo",
+      "Confirmar se a atuação é técnica de desenvolvimento ou puramente de avaliação funcional de qualidade",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4476889058",
+    "link": "https://www.linkedin.com/jobs/view/4476889058/",
+    "titulo": "Software Engineer II, Fullstack (Ads Platform)",
+    "empresa": "Affirm",
+    "data_processado": "2026-12-13T12:42:28.102534",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição, tornando impossível verificar a stack tecnológica, requisitos de idioma ou modelo de trabalho. Devido à ausência de informações para validar a compatibilidade, a vaga é automaticamente reprovada por falta de dados críticos.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou não foi carregada corretamente.",
+      "Impossibilidade de avaliar o alinhamento com tecnologias como Python, Node.js ou IA.",
+      "Impossibilidade de verificar o modelo de trabalho e exigências de idioma."
+    ],
+    "status": "Reprovada na IA"
   }
 ]
