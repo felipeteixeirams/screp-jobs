@@ -8224,5 +8224,364 @@
       "Impossibilidade de verificar o modelo de trabalho e exigências de idioma."
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "a2d0d0ac7432c268",
+    "link": "https://br.indeed.com/viewjob?jk=a2d0d0ac7432c268",
+    "titulo": "Senior Full Stack Developer (Integrations and Data)",
+    "empresa": "Media Removal",
+    "data_processado": "2026-12-14T07:32:59.012758",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "18a8de0178ab9c66",
+    "link": "https://br.indeed.com/viewjob?jk=18a8de0178ab9c66",
+    "titulo": "Senior Java Backend Engineer",
+    "empresa": "EY",
+    "data_processado": "2026-12-14T07:32:59.014003",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "b8404a51c51d74bf",
+    "link": "https://br.indeed.com/viewjob?jk=b8404a51c51d74bf",
+    "titulo": "Engenheiro de IA Sênior",
+    "empresa": "FCamara",
+    "data_processado": "2026-12-14T07:32:59.015050",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "78d2138544b96e7f",
+    "link": "https://br.indeed.com/viewjob?jk=78d2138544b96e7f",
+    "titulo": "AWS/Azure DevOps - COM INGLÊS | REMOTO",
+    "empresa": "Capco",
+    "data_processado": "2026-12-14T07:32:59.017218",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "7cde4c82f86bdd6d",
+    "link": "https://br.indeed.com/viewjob?jk=7cde4c82f86bdd6d",
+    "titulo": "Arquiteto de Soluções AWS/Azure DevOps - COM INGLÊS | REMOTO",
+    "empresa": "Capco",
+    "data_processado": "2026-12-14T07:32:59.019430",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "76446e6c9e1ab22f",
+    "link": "https://br.indeed.com/viewjob?jk=76446e6c9e1ab22f",
+    "titulo": "Cloud Ops Engineer",
+    "empresa": "CSG",
+    "data_processado": "2026-12-14T07:32:59.020279",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "2d6c497c18f41bee",
+    "link": "https://br.indeed.com/viewjob?jk=2d6c497c18f41bee",
+    "titulo": "AI Lead Developer / Tech Lead /Architect",
+    "empresa": "Helpware",
+    "data_processado": "2026-12-14T07:32:59.027860",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "c901df03e866706a",
+    "link": "https://br.indeed.com/viewjob?jk=c901df03e866706a",
+    "titulo": "Senior AI-assisted DevOps Engineer",
+    "empresa": "Improvado",
+    "data_processado": "2026-12-14T07:33:01.247635",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é reprovada principalmente por exigir fluência em inglês ('Fluency in English'), o que contradiz o nível A2 do candidato. Além disso, a vaga tem um foco total em DevOps/SRE e SRE com infraestrutura pesada (Kubernetes, AWS, Bash), divergindo do perfil de Desenvolvedor Full Stack especializado em IA proposto.",
+    "pontos_fortes": [
+      "Modelo de trabalho remoto",
+      "Stack compatível com Python",
+      "Ambiente focado em IA"
+    ],
+    "pontos_atencao": [
+      "Exigência de fluência em inglês",
+      "Foco principal em DevOps/SRE, área fora da especialidade de Full Stack do candidato",
+      "Necessidade de disponibilidade no fuso horário EST (Eastern Standard Time)",
+      "Exigência de suporte a on-call rotation"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4fb7b95717d1b730",
+    "link": "https://br.indeed.com/viewjob?jk=4fb7b95717d1b730",
+    "titulo": "Middle AI/ML Engineer — LLM and Evaluation",
+    "empresa": "Helpware",
+    "data_processado": "2026-12-14T07:33:02.916687",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga exige nível de inglês 'Upper-Intermediate+', o que implica conversação constante com revisores clínicos, violando a restrição de idioma do candidato (nível A2). Além disso, a vaga demanda uma senioridade e autonomia específica em pipelines complexos de IA que superam o escopo de leitura técnica.",
+    "pontos_fortes": [
+      "Python",
+      "RAG",
+      "LLM APIs",
+      "Trabalho 100% remoto"
+    ],
+    "pontos_atencao": [
+      "Requisito de inglês Upper-Intermediate+ incompatível com o nível A2 do candidato",
+      "Necessidade de conversação ativa com revisores clínicos",
+      "Vaga para projeto de curta duração (3-5 meses)",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "ee7a321ab484704b",
+    "link": "https://br.indeed.com/viewjob?jk=ee7a321ab484704b",
+    "titulo": "Analista DevOps Sênior",
+    "empresa": "NSTECH",
+    "data_processado": "2026-12-14T07:33:04.620197",
+    "score": 60,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é para um cargo de Analista DevOps/SRE, o que diverge significativamente do perfil de Desenvolvedor Full Stack e Engenheiro de IA solicitado. Embora o uso de Python e Docker seja positivo, o foco da vaga em operações de infraestrutura, arquitetura de nuvem, gestão de incidentes (on-call/war rooms) e SRE não está alinhado com o objetivo de desenvolvimento de software e IA.",
+    "pontos_fortes": [
+      "Uso de Python para automação",
+      "Uso de Docker e Kubernetes",
+      "Plataforma de logistica com foco em tecnologia"
+    ],
+    "pontos_atencao": [
+      "Cargo focado exclusivamente em DevOps/SRE, não em desenvolvimento Full Stack ou IA",
+      "Exige experiência profunda em gestão de incidentes (Incident Commander), que não faz parte do escopo do candidato",
+      "Foco em administração de infraestrutura, observabilidade (Datadog/Prometheus) e nuvem, sem atuação prática em construção de produtos (RAG/LlamaIndex/React)"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "803776d36a9952e2",
+    "link": "https://br.indeed.com/viewjob?jk=803776d36a9952e2",
+    "titulo": "Senior QA Automation Engineer ID105238",
+    "empresa": "AgileEngine",
+    "data_processado": "2026-12-14T07:33:06.840676",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga exige explicitamente 'strong English communication skills' e 'Upper-intermediate English level', o que entra em conflito direto com o nível A2 do candidato, que não possui proficiência para conversação. Além disso, a função é focada em QA Automation, divergindo do objetivo principal do candidato como desenvolvedor Full Stack e Engenheiro de IA.",
+    "pontos_fortes": [
+      "Uso de Python e Pytest",
+      "Trabalho 100% remoto",
+      "Uso de ferramentas de IA (Claude e GitHub Copilot)"
+    ],
+    "pontos_atencao": [
+      "Exigência de comunicação em inglês nível intermediário-avançado",
+      "Foco da vaga em QA Automation, diferente do perfil de desenvolvedor Full Stack/IA",
+      "O requisito de comunicação verbal/escrita fluida é mandatório para a posição",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4476293919",
+    "link": "https://www.linkedin.com/jobs/view/4476293919/",
+    "titulo": "#Machine Learning Engineer - Generative AI",
+    "empresa": "Qualcomm",
+    "data_processado": "2026-12-14T07:33:08.164791",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada (nan), o que inviabiliza a análise de tecnologias, requisitos de idioma, modelo de trabalho e senioridade. Sem informações para validar a compatibilidade, a vaga é automaticamente reprovada por falta de evidências de aderência.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia (nan).",
+      "Impossibilidade de avaliar exigência de conversação em inglês.",
+      "Impossibilidade de verificar stack tecnológica (risco de Java ou .NET).",
+      "Impossibilidade de verificar modelo de trabalho (remoto/presencial)."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4501544661",
+    "link": "https://www.linkedin.com/jobs/view/4501544661/",
+    "titulo": "Senior/AI/ML Engineer",
+    "empresa": "General Motors",
+    "data_processado": "2026-12-14T07:33:10.006910",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica (retornou 'nan'), impossibilitando a análise de requisitos, tecnologias, modelo de trabalho e idioma. Sem conteúdo, a vaga é automaticamente reprovada por falta de transparência e dados para validação.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga indisponível (null/nan)",
+      "Impossível validar aderência técnica à stack (Python/IA)",
+      "Impossível validar modelo de trabalho ou restrições de idioma"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4500940809",
+    "link": "https://www.linkedin.com/jobs/view/4500940809/",
+    "titulo": "Python Developer",
+    "empresa": "HiredBuddy",
+    "data_processado": "2026-12-14T07:33:12.296664",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada ou informações sobre o modelo de trabalho, localização ou requisitos linguísticos. Sem esses dados críticos, é impossível validar a compatibilidade com o perfil, tornando a análise inviável.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Conteúdo da descrição da vaga está vazio ou indisponível para análise.",
+      "Impossibilidade de confirmar se o modelo de trabalho é remoto ou presencial em Campo Grande (MS).",
+      "Ausência de detalhes sobre requisitos de idiomas ou stack específica além de Python."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4458050326",
+    "link": "https://www.linkedin.com/jobs/view/4458050326/",
+    "titulo": "Sr. Backend Engineer - Python / Microservices",
+    "empresa": "Motorola Solutions",
+    "data_processado": "2026-12-14T07:33:15.336900",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga fornecida está vazia (nan). Sem informações sobre o escopo, tecnologias, modelo de trabalho ou requisitos de idioma, não é possível avaliar a compatibilidade do candidato com a oportunidade.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga não fornecida",
+      "Impossibilidade de verificar requisitos de idioma, stack técnica e modelo de trabalho"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "3952273769",
+    "link": "https://www.linkedin.com/jobs/view/3952273769/",
+    "titulo": "Python Developer",
+    "empresa": "Open Systems Technologies",
+    "data_processado": "2026-12-14T07:33:21.009160",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga está vazia (nan), impossibilitando qualquer análise técnica, de requisitos, modelo de trabalho ou cultura da empresa. Sem informações, não é possível confirmar aderência ao perfil.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Conteúdo da descrição da vaga inexistente",
+      "Impossibilidade de verificar requisitos técnicos e de idioma",
+      "Impossibilidade de validar modelo de trabalho e localização"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4492785376",
+    "link": "https://www.linkedin.com/jobs/view/4492785376/",
+    "titulo": "Principal Python Software Developer (Onsite)",
+    "empresa": "Raytheon",
+    "data_processado": "2026-12-14T07:33:22.453905",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição, impossibilitando a avaliação de requisitos técnicos, modelo de trabalho e idioma. Sem informações, é impossível garantir que a vaga não exija conversação em inglês, tecnologias Java ou viagens a trabalho, o que torna a candidatura inviável.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga vazia (null)",
+      "Impossível verificar aderência técnica ou exigência de idioma",
+      "Impossível verificar se o modelo de trabalho onsite é compatível com o perfil",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4481765888",
+    "link": "https://www.linkedin.com/jobs/view/4481765888/",
+    "titulo": "Software Engineer (Python, AWS)",
+    "empresa": "Peregrine Advisors",
+    "data_processado": "2026-12-14T07:33:23.334153",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição, impossibilitando a validação dos requisitos mínimos, modelo de trabalho, exigências de idioma e tecnologias utilizadas. A ausência total de informações torna impossível realizar uma análise técnica confiável.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou inacessível.",
+      "Impossibilidade de avaliar o modelo de trabalho, exigência de idiomas e stack tecnológica."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4476881201",
+    "link": "https://www.linkedin.com/jobs/view/4476881201/",
+    "titulo": "Software Engineer II, Fullstack (Ads Platform)",
+    "empresa": "Affirm",
+    "data_processado": "2026-12-14T07:33:24.353099",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga fornecida está vazia (nan). Sem informações sobre tecnologias, modelo de trabalho, exigências de idioma ou localização, é impossível realizar uma avaliação técnica ou cultural que garanta o fit para o perfil do candidato.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descricao da vaga inexistente",
+      "Impossibilidade de avaliar aderencia tecnologica (stack)",
+      "Impossibilidade de verificar restricoes de idioma, localizacao ou exigencias de viagem"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4418057161",
+    "link": "https://www.linkedin.com/jobs/view/4418057161/",
+    "titulo": "Cyber Full-Stack Software Engineer",
+    "empresa": "Deloitte",
+    "data_processado": "2026-12-14T07:33:25.556894",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada (conteúdo nan), impossibilitando a validação da stack, exigências de idioma ou modelo de trabalho. Devido à ausência de informações vitais para a avaliação de conformidade, a vaga é automaticamente reprovada por falta de transparência.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "A descrição da vaga está vazia ou inacessível, impedindo a análise técnica e de perfil.",
+      "Impossibilidade de verificar requisitos de idioma, exigências de viagem ou stack tecnológica.",
+      "Risco elevado de desalinhamento devido à falta de dados sobre a empresa e o escopo da função."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4485648405",
+    "link": "https://www.linkedin.com/jobs/view/4485648405/",
+    "titulo": "Full Stack Senior Software Engineer (Remote)",
+    "empresa": "First American",
+    "data_processado": "2026-12-14T07:33:26.680274",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada ou requisitos explícitos no link fornecido (descrição 'nan'). Devido à ausência total de informações sobre a stack (Python/TS vs Java/C#) e exigências de idioma, não é possível validar a aderência do candidato, resultando em reprovação imediata por falta de dados para análise.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga indisponível (nan)",
+      "Impossibilidade de avaliar compatibilidade técnica com stacks proibidas ou permitidas",
+      "Impossibilidade de verificar exigências de idioma ou modelo de trabalho"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4477645490",
+    "link": "https://www.linkedin.com/jobs/view/4477645490/",
+    "titulo": "Full- stack Engineer 4 - Capital One Shopping Tech (Categories Team) (Remote - Eligible)",
+    "empresa": "Capital One",
+    "data_processado": "2026-12-14T07:33:27.597117",
+    "score": 30,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga fornecida está vazia (nan). Sem acesso aos requisitos técnicos, localização ou idioma exigido, a vaga é classificada como reprovada por falta de evidências de compatibilidade com o perfil do candidato.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga não fornecida ou indisponível.",
+      "Impossibilidade de avaliar aderência técnica, exigências de idioma ou modelo de trabalho."
+    ],
+    "status": "Reprovada na IA"
   }
 ]
