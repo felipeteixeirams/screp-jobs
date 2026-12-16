@@ -1,17 +1,71 @@
 {
   "summary": {
     "total_runs": 50,
-    "last_run_timestamp": "2026-12-16T05:45:18.244035",
-    "total_raw_scraped": 5893,
-    "total_unseen_detected": 3996,
-    "total_pre_filtered_out": 251,
-    "total_ai_evaluated": 737,
-    "total_ai_approved": 47,
-    "total_telegram_alerts": 47,
-    "avg_execution_time_seconds": 36.3,
-    "overall_approval_rate_percent": 6.4
+    "last_run_timestamp": "2026-12-16T16:55:00.678720",
+    "total_raw_scraped": 5970,
+    "total_unseen_detected": 4041,
+    "total_pre_filtered_out": 254,
+    "total_ai_evaluated": 750,
+    "total_ai_approved": 50,
+    "total_telegram_alerts": 50,
+    "avg_execution_time_seconds": 38.7,
+    "overall_approval_rate_percent": 6.7
   },
   "runs": [
+    {
+      "run_id": "run_20261216_165500",
+      "timestamp": "2026-12-16T16:55:00.678720",
+      "trigger": "github_actions",
+      "status": "success",
+      "execution_time_seconds": 123.91,
+      "metrics": {
+        "raw_scraped": 87,
+        "seen_before": 32,
+        "unseen": 55,
+        "pre_filtered_out": 6,
+        "surviving_pre_filter": 49,
+        "ai_evaluated": 15,
+        "ai_approved": 5,
+        "ai_rejected": 10,
+        "telegram_alerts_sent": 5
+      },
+      "funnel_rates": {
+        "novelty_rate": 63.2,
+        "pre_filter_pass_rate": 89.1,
+        "ai_approval_rate": 33.3,
+        "end_to_end_conversion": 5.7
+      },
+      "by_portal": {
+        "indeed": 34,
+        "linkedin": 44,
+        "nerdin": 50
+      },
+      "by_query": {
+        "Full Stack - Remoto": 16,
+        "Full Stack - Brasil": 2,
+        "Full Stack - Campo Grande, MS": 0,
+        "AI Engineer - Remoto": 19,
+        "AI Engineer - Brasil": 2,
+        "AI Engineer - Campo Grande, MS": 0,
+        "Desenvolvedor Python - Remoto": 15,
+        "Desenvolvedor Python - Brasil": 3,
+        "Desenvolvedor Python - Campo Grande, MS": 0,
+        "Backend TypeScript - Remoto": 12,
+        "Backend TypeScript - Brasil": 2,
+        "Backend TypeScript - Campo Grande, MS": 0,
+        "Desenvolvedor Node.js - Remoto": 2,
+        "Desenvolvedor Node.js - Brasil": 5,
+        "Desenvolvedor Node.js - Campo Grande, MS": 0
+      },
+      "top_filter_reasons": {
+        "stack incompatível (Java)": 2,
+        "inglês conversacional (B/C)": 3,
+        "júnior / estágio": 1
+      },
+      "health_notes": [
+        "Portal Nerdin raspado com sucesso (50 vagas)."
+      ]
+    },
     {
       "run_id": "run_20261216_054518",
       "timestamp": "2026-12-16T05:45:18.244035",
@@ -2353,44 +2407,6 @@
         "presencial / híbrido": 5
       },
       "health_notes": []
-    },
-    {
-      "run_id": "sim_20261110190359",
-      "timestamp": "2026-11-10T19:03:59.192Z",
-      "trigger": "web_simulation",
-      "status": "success",
-      "execution_time_seconds": 3.5,
-      "metrics": {
-        "raw_scraped": 10,
-        "seen_before": 0,
-        "unseen": 10,
-        "pre_filtered_out": 3,
-        "surviving_pre_filter": 7,
-        "ai_evaluated": 2,
-        "ai_approved": 2,
-        "ai_rejected": 0,
-        "telegram_alerts_sent": 2
-      },
-      "funnel_rates": {
-        "novelty_rate": 100,
-        "pre_filter_pass_rate": 70,
-        "ai_approval_rate": 100,
-        "end_to_end_conversion": 20
-      },
-      "by_portal": {
-        "linkedin": 5,
-        "indeed": 5
-      },
-      "by_query": {
-        "Simulação Live Dashboard": 10
-      },
-      "top_filter_reasons": {
-        "presencial / híbrido": 2,
-        "júnior / estágio": 1
-      },
-      "health_notes": [
-        "Execução de auditoria interativa realizada pelo dashboard."
-      ]
     }
   ]
 }
