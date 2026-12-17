@@ -1,17 +1,70 @@
 {
   "summary": {
     "total_runs": 50,
-    "last_run_timestamp": "2026-12-17T12:42:11.445590",
-    "total_raw_scraped": 5821,
-    "total_unseen_detected": 3831,
-    "total_pre_filtered_out": 244,
+    "last_run_timestamp": "2026-12-17T21:54:56.644534",
+    "total_raw_scraped": 5769,
+    "total_unseen_detected": 3766,
+    "total_pre_filtered_out": 239,
     "total_ai_evaluated": 750,
-    "total_ai_approved": 60,
-    "total_telegram_alerts": 60,
-    "avg_execution_time_seconds": 42.0,
-    "overall_approval_rate_percent": 8.0
+    "total_ai_approved": 62,
+    "total_telegram_alerts": 62,
+    "avg_execution_time_seconds": 42.5,
+    "overall_approval_rate_percent": 8.3
   },
   "runs": [
+    {
+      "run_id": "run_20261217_215456",
+      "timestamp": "2026-12-17T21:54:56.644534",
+      "trigger": "github_actions",
+      "status": "success",
+      "execution_time_seconds": 31.4,
+      "metrics": {
+        "raw_scraped": 95,
+        "seen_before": 57,
+        "unseen": 38,
+        "pre_filtered_out": 3,
+        "surviving_pre_filter": 35,
+        "ai_evaluated": 15,
+        "ai_approved": 2,
+        "ai_rejected": 13,
+        "telegram_alerts_sent": 2
+      },
+      "funnel_rates": {
+        "novelty_rate": 40.0,
+        "pre_filter_pass_rate": 92.1,
+        "ai_approval_rate": 13.3,
+        "end_to_end_conversion": 2.1
+      },
+      "by_portal": {
+        "indeed": 39,
+        "linkedin": 46,
+        "nerdin": 50
+      },
+      "by_query": {
+        "Full Stack - Remoto": 5,
+        "Full Stack - Brasil": 11,
+        "Full Stack - Campo Grande, MS": 1,
+        "AI Engineer - Remoto": 20,
+        "AI Engineer - Brasil": 6,
+        "AI Engineer - Campo Grande, MS": 0,
+        "Desenvolvedor Python - Remoto": 17,
+        "Desenvolvedor Python - Brasil": 1,
+        "Desenvolvedor Python - Campo Grande, MS": 0,
+        "Backend TypeScript - Remoto": 13,
+        "Backend TypeScript - Brasil": 1,
+        "Backend TypeScript - Campo Grande, MS": 0,
+        "Desenvolvedor Node.js - Remoto": 9,
+        "Desenvolvedor Node.js - Brasil": 1,
+        "Desenvolvedor Node.js - Campo Grande, MS": 0
+      },
+      "top_filter_reasons": {
+        "inglês conversacional (B/C)": 2,
+        "stack júnior (.NET / C#)": 1
+      },
+      "health_notes": [
+        "Portal Nerdin raspado com sucesso (50 vagas)."
+      ]
+    },
     {
       "run_id": "run_20261217_124211",
       "timestamp": "2026-12-17T12:42:11.445590",
@@ -2386,52 +2439,6 @@
       "top_filter_reasons": {
         "júnior / estágio": 3,
         "presencial / híbrido": 4
-      },
-      "health_notes": []
-    },
-    {
-      "run_id": "run_20261112_001934",
-      "timestamp": "2026-11-12T00:19:34.805880",
-      "trigger": "github_actions",
-      "status": "success",
-      "execution_time_seconds": 7.23,
-      "metrics": {
-        "raw_scraped": 147,
-        "seen_before": 44,
-        "unseen": 103,
-        "pre_filtered_out": 8,
-        "surviving_pre_filter": 95,
-        "ai_evaluated": 15,
-        "ai_approved": 0,
-        "ai_rejected": 15,
-        "telegram_alerts_sent": 0
-      },
-      "funnel_rates": {
-        "novelty_rate": 70.1,
-        "pre_filter_pass_rate": 92.2,
-        "ai_approval_rate": 0.0,
-        "end_to_end_conversion": 0.0
-      },
-      "by_portal": {
-        "indeed": 70,
-        "linkedin": 77
-      },
-      "by_query": {
-        "Full Stack - Remote": 20,
-        "Full Stack - Brasil": 20,
-        "AI Engineer - Remote": 20,
-        "AI Engineer - Brasil": 19,
-        "Desenvolvedor Python - Remote": 10,
-        "Desenvolvedor Python - Brasil": 20,
-        "Software Analyst - Remote": 20,
-        "Software Analyst - Brasil": 18
-      },
-      "top_filter_reasons": {
-        "Contém palavra-chave indesejada: 'hybrid'": 3,
-        "Contém palavra-chave indesejada: 'internship'": 1,
-        "júnior / estágio": 2,
-        "Contém palavra-chave indesejada: 'intern'": 1,
-        "presencial / híbrido": 1
       },
       "health_notes": []
     }
