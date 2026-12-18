@@ -11511,5 +11511,241 @@
       "Impossível validar exigências de inglês ou local de trabalho."
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "cfebec423c314f55",
+    "link": "https://br.indeed.com/viewjob?jk=cfebec423c314f55",
+    "titulo": "AI Engineer",
+    "empresa": "WRS Health",
+    "data_processado": "2026-12-18T12:19:01.685541",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga exige disponibilidade obrigatória durante o horário comercial dos EUA (9am-5pm EST), o que na prática implica em um ambiente de trabalho que exige comunicação fluente em inglês com stakeholders americanos e colaboração ativa em tempo real. Como o candidato possui nível A2 e não possui fluência para conversação, a vaga torna-se incompatível com os critérios de restrição de idioma.",
+    "pontos_fortes": [
+      "Forte foco em Python e Engenharia de IA",
+      "Utilização de ferramentas como LlamaIndex e LangChain",
+      "Modelo de trabalho 100% remoto"
+    ],
+    "pontos_atencao": [
+      "Exigência de disponibilidade em horário comercial dos EUA implica em necessidade de conversação em inglês",
+      "A necessidade de colaboração contínua com times cross-funcionais nos EUA exige nível de inglês superior ao A2 do candidato",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4503986292",
+    "link": "https://www.linkedin.com/jobs/view/4503986292/",
+    "titulo": "Senior AI/ML Engineer",
+    "empresa": "Optum",
+    "data_processado": "2026-12-18T12:19:02.709656",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada ou requisitos explícitos. Sem informações sobre a stack, localização ou exigências de idioma, não é possível validar a aderência do candidato e o risco de incompatibilidade é total.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou inacessível (nan), impossibilitando qualquer análise de stack, modelo de trabalho ou exigências linguísticas.",
+      "Risco elevado de a vaga exigir tecnologias excluídas ou requisitos de conversação em inglês não compatíveis com o perfil A2 do candidato."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4503936410",
+    "link": "https://www.linkedin.com/jobs/view/4503936410/",
+    "titulo": "Senior Software Engineer, Python Backend",
+    "empresa": "Venmo",
+    "data_processado": "2026-12-18T12:19:03.572996",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga está vazia (nan), impossibilitando qualquer análise de aderência técnica, modelo de trabalho, requisitos de idioma ou exigências da empresa. Devido à ausência total de informações, a vaga não pode ser considerada para candidatura.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga indisponível ou vazia no link fornecido",
+      "Impossibilidade de avaliar requisitos técnicos, modelo de trabalho e idioma"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4503942197",
+    "link": "https://www.linkedin.com/jobs/view/4503942197/",
+    "titulo": "Senior Software Engineer, Python Backend",
+    "empresa": "Venmo",
+    "data_processado": "2026-12-18T12:19:04.570556",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga está vazia (nan), impossibilitando a validação técnica, os requisitos de idioma, a localização e o modelo de trabalho. Como não há informações suficientes para garantir o alinhamento com as restrições rigorosas do perfil, a vaga é reprovada por falta de dados.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga indisponível (nan).",
+      "Impossibilidade de avaliar exigências de conversação em inglês.",
+      "Impossibilidade de verificar stack tecnológica, localidade ou modelo de trabalho."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4479334342",
+    "link": "https://www.linkedin.com/jobs/view/4479334342/",
+    "titulo": "Software Engineer II, Full Stack (Card Acquisition)",
+    "empresa": "Affirm",
+    "data_processado": "2026-12-18T12:19:05.564576",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica disponível para análise. Sem informações sobre a stack, localização ou requisitos de idioma, é impossível validar a compatibilidade com o perfil, resultando em reprovação imediata por falta de dados.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou inacessível.",
+      "Impossibilidade de avaliar aderência técnica à stack exigida.",
+      "Impossibilidade de verificar requisitos de idioma e modelo de trabalho."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4502013474",
+    "link": "https://www.linkedin.com/jobs/view/4502013474/",
+    "titulo": "Backend Engineer, EVM",
+    "empresa": "Ladders",
+    "data_processado": "2026-12-18T12:19:06.753814",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga não foi fornecida (conteúdo nulo), o que impossibilita qualquer avaliação técnica, verificação de stack, modelo de trabalho ou requisitos de idioma. Devido à ausência total de informações sobre a oportunidade, a vaga é automaticamente reprovada por falta de conformidade.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia (nan).",
+      "Impossível validar a stack tecnológica e confirmar a ausência de requisitos proibidos como Java ou conversação em inglês.",
+      "Sem informações sobre modelo de trabalho (remoto/presencial) ou exigência de viagens."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4503489912",
+    "link": "https://www.linkedin.com/jobs/view/4503489912/",
+    "titulo": "Back End Developer",
+    "empresa": "Underdog: Verified engineers. Interview-ready. Searching confidentially. And companies apply to you",
+    "data_processado": "2026-12-18T12:19:07.636787",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga está vazia (nan), tornando impossível realizar uma análise de aderência técnica, cultural ou de requisitos. Sem dados sobre stack, modelo de trabalho ou idioma, a candidatura não pode ser validada.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga inexistente",
+      "Impossibilidade de avaliar requisitos técnicos, linguísticos ou de localização",
+      "Ausência de dados sobre a empresa contratante"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4366235583",
+    "link": "https://www.linkedin.com/jobs/view/4366235583/",
+    "titulo": "Senior Software Engineer, Interoperability",
+    "empresa": "Axle Health",
+    "data_processado": "2026-12-18T12:19:08.544562",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição ou requisitos detalhados no link fornecido, tornando impossível realizar a análise técnica de compatibilidade com a stack exigida ou verificar os requisitos de idioma e modelo de trabalho. Como não há evidências que sustentem a adequação ao perfil, a vaga foi reprovada por falta de informação.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Ausência total de descrição da vaga no link fornecido",
+      "Impossibilidade de verificar stack tecnológica (Risco de ser voltada para Java ou .NET)",
+      "Impossibilidade de verificar exigências de idioma (inglês conversacional)",
+      "Impossibilidade de validar regime de trabalho e requisitos de viagens"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4467807615",
+    "link": "https://www.linkedin.com/jobs/view/4467807615/",
+    "titulo": "Staff Backend Engineer, Integrations",
+    "empresa": "Vibe.co",
+    "data_processado": "2026-12-18T12:19:09.507349",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga fornecida está vazia (nan). Sem informações sobre o stack tecnológico, requisitos de idioma, modelo de trabalho ou responsabilidades, é impossível realizar uma análise de aderência, resultando na reprovação automática por falta de dados.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "A descrição da vaga não foi fornecida, impossibilitando a verificação de requisitos técnicos e de idioma.",
+      "Impossibilidade de avaliar o modelo de trabalho (remoto vs presencial) e exigências de viagens.",
+      "Risco de incompatibilidade com stacks proibidas ou requisitos de conversação em inglês não verificados."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4500315382",
+    "link": "https://www.linkedin.com/jobs/view/4500315382/",
+    "titulo": "Staff Backend Software Engineer",
+    "empresa": "Empathy Talent",
+    "data_processado": "2026-12-18T12:19:10.575384",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não contém descrição ou detalhes técnicos, impossibilitando qualquer avaliação de aderência ao perfil, stack tecnológica ou exigências de idioma e localidade. Sem dados para análise, a vaga é considerada inválida para o processo de recrutamento.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou inacessível.",
+      "Impossível validar exigências de idioma (nível de conversação).",
+      "Impossível validar stack tecnológica (risco de exigência Java ou C#).",
+      "Impossível validar modelo de trabalho ou localização."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4502786361",
+    "link": "https://www.linkedin.com/jobs/view/4502786361/",
+    "titulo": "Backend Engineer",
+    "empresa": "Clerkie",
+    "data_processado": "2026-12-18T12:19:11.415105",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga está vazia (nan), impossibilitando qualquer análise técnica sobre stack, localização ou requisitos de idioma. Devido à falta de informações contratuais e técnicas, a vaga é considerada inapta para processamento.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga indisponível (null/nan).",
+      "Impossibilidade de avaliar aderência técnica, modelo de trabalho e idioma."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4502783211",
+    "link": "https://www.linkedin.com/jobs/view/4502783211/",
+    "titulo": "Software Engineer",
+    "empresa": "Kong",
+    "data_processado": "2026-12-18T12:19:12.288343",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga fornecida está vazia ('nan'). Devido à ausência de informações técnicas, requisitos de idioma, modelo de trabalho e localização, não é possível realizar uma análise de compatibilidade ou confirmar a senioridade e stack, resultando na reprovação imediata por falta de dados.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga não fornecida ou indisponível.",
+      "Impossibilidade de avaliar aderência técnica, cultural e requisitos de idioma devido à falta de dados.",
+      "Risco de incompatibilidade em todos os critérios estabelecidos."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4500743316",
+    "link": "https://www.linkedin.com/jobs/view/4500743316/",
+    "titulo": "Senior Software Engineer",
+    "empresa": "Cherry Bekaert Recruiting & Staffing Services",
+    "data_processado": "2026-12-18T12:19:13.380945",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga fornecida está vazia ('nan'), tornando impossível verificar a senioridade, stack tecnológica, exigências de idioma ou modelo de trabalho. Sem informações concretas, a vaga é automaticamente reprovada por falta de evidências de aderência.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "A descrição da vaga está ausente, impossibilitando a análise técnica e cultural.",
+      "Impossível confirmar se a vaga exige tecnologias incompatíveis (Java, C#) ou requisitos de conversação em inglês."
+    ],
+    "status": "Reprovada na IA"
   }
 ]
