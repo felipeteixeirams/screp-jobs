@@ -12098,5 +12098,378 @@
       "Impossibilidade de verificar aderência técnica ao perfil do candidato."
     ],
     "status": "Reprovada na IA"
+  },
+  {
+    "id": "af5b921ff0c81fa1",
+    "link": "https://br.indeed.com/viewjob?jk=af5b921ff0c81fa1",
+    "titulo": "Sr. Full-Stack Cloud Developer",
+    "empresa": "KPIT Technologies",
+    "data_processado": "2026-12-19T04:37:58.740709",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "30ad9466c9c2d28e",
+    "link": "https://br.indeed.com/viewjob?jk=30ad9466c9c2d28e",
+    "titulo": "Analista de QA - Especialista",
+    "empresa": "FCamara",
+    "data_processado": "2026-12-19T04:37:58.743031",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Vaga presencial fora de Campo Grande (MS)."
+  },
+  {
+    "id": "76a226594a8d2d39",
+    "link": "https://br.indeed.com/viewjob?jk=76a226594a8d2d39",
+    "titulo": "Engenheiro de Dados Sênior (4857)",
+    "empresa": "Keep Simple",
+    "data_processado": "2026-12-19T04:37:58.746724",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige nível de inglês B/C ou conversação em inglês (nível atual A2)."
+  },
+  {
+    "id": "c82a54f1e2a3bdb3",
+    "link": "https://br.indeed.com/viewjob?jk=c82a54f1e2a3bdb3",
+    "titulo": "Desenvolvedor Back-end Pleno (Remoto)",
+    "empresa": "Dataside",
+    "data_processado": "2026-12-19T04:37:58.748583",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "4e1c588982120115",
+    "link": "https://br.indeed.com/viewjob?jk=4e1c588982120115",
+    "titulo": "DESENVOLVEDOR SR - FOCO EM QUALIDADE DE IA",
+    "empresa": "Betha Sistemas",
+    "data_processado": "2026-12-19T04:37:58.756232",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Exige Java ou framework/biblioteca do ecossistema Java (ex: Java EE, Spring Boot, Hibernate)."
+  },
+  {
+    "id": "3a16c81d37cba112",
+    "link": "https://br.indeed.com/viewjob?jk=3a16c81d37cba112",
+    "titulo": "Desenvolvedor(a) Sênior - Magalog",
+    "empresa": "Magazine Luiza",
+    "data_processado": "2026-12-19T04:37:58.756648",
+    "score": 0,
+    "aprovado": false,
+    "status": "Descartada no pré-filtro: Contém palavra-chave indesejada ou nível incompatível: 'júnior'"
+  },
+  {
+    "id": "abab45438cb4c346",
+    "link": "https://br.indeed.com/viewjob?jk=abab45438cb4c346",
+    "titulo": "Senior Full-Stack Engineer",
+    "empresa": "Coforge",
+    "data_processado": "2026-12-19T04:38:00.446600",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta altíssima aderência ao perfil do candidato, com foco total nas tecnologias dominantes (Python, TypeScript, Node.js, React) e modelo 100% remoto. Não foram identificados requisitos proibitivos de Java, viagens ou conversação em inglês.",
+    "pontos_fortes": [
+      "Tech stack principal alinhada (Python, TypeScript, Node.js, React)",
+      "Modelo de trabalho 100% remoto",
+      "Foco em desenvolvimento de features e arquitetura, condizente com nível sênior",
+      "Integração com IA e Cloud AWS conforme esperado pelo perfil"
+    ],
+    "pontos_atencao": [
+      "Necessário confirmar se a comunicação técnica escrita será suficiente, embora o anúncio não mencione requisitos de conversação verbal",
+      "Avaliar o fluxo de trabalho da Coforge para garantir que a colaboração com o time não exija reuniões frequentes em inglês",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "8c74a4e20452df45",
+    "link": "https://br.indeed.com/viewjob?jk=8c74a4e20452df45",
+    "titulo": "Staff AI Engineer",
+    "empresa": "iFood",
+    "data_processado": "2026-12-19T04:38:03.831919",
+    "score": 95,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga apresenta altíssima aderência técnica ao stack de Python, IA (LLMs/RAG) e React. É uma oportunidade remota, condizente com a senioridade exigida e sem exigência de conversação em inglês ou uso de tecnologias Java.",
+    "pontos_fortes": [
+      "Forte foco em Python e integração com modelos de IA",
+      "Trabalho com arquitetura de alta escala e sistemas multi-agents",
+      "Uso de tecnologias emergentes como RAG",
+      "Vaga 100% remota com cultura de inovação",
+      "Domínio de React e desenvolvimento Full Stack"
+    ],
+    "pontos_atencao": [
+      "Exige experiência em nível Staff/Senior para lidar com arquitetura de milhões de usuários",
+      "O ritmo de execução é descrito como acelerado, exigindo alta capacidade de entrega"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "92ed65e4c9aae88d",
+    "link": "https://br.indeed.com/viewjob?jk=92ed65e4c9aae88d",
+    "titulo": "Desenvolvedor Fullstack .NET IA First",
+    "empresa": "Insi",
+    "data_processado": "2026-12-19T04:38:05.219010",
+    "score": 40,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é dedicada a C#/.NET, stack em que o candidato possui apenas nível júnior, e exige domínio de tecnologias fora do perfil principal como VB6 e Sybase. O foco central da vaga em C#/.NET viola os critérios de senioridade e especialidade definidos.",
+    "pontos_fortes": [
+      "Modelo 100% remoto",
+      "Forte integração com IA e orquestração de agentes",
+      "Uso de Python e React no ecossistema"
+    ],
+    "pontos_atencao": [
+      "Vaga dedicada a .NET/C# (nível pleno/sênior exigido), incompatível com o nível júnior do candidato nesta stack",
+      "Necessidade de lidar com código legado (VB6) e bancos de dados específicos (Sybase)",
+      "O escopo da vaga exige domínio profundo de C#/.NET e arquitetura de sistemas legados que fogem do foco principal em Python/Node.js"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "73f544449a6cc6fc",
+    "link": "https://br.indeed.com/viewjob?jk=73f544449a6cc6fc",
+    "titulo": "Senior Data Engineer",
+    "empresa": "Coforge",
+    "data_processado": "2026-12-19T04:38:06.545519",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta alta aderência técnica, exigindo Python avançado e conhecimento em infraestrutura e Docker, alinhando-se perfeitamente ao perfil sênior. O modelo é 100% remoto, não há exigências de viagens ou conversação em inglês descritas, e a stack é livre de tecnologias Java.",
+    "pontos_fortes": [
+      "Forte foco em Python (produção)",
+      "Uso de Docker e práticas de CI/CD",
+      "Trabalho 100% remoto",
+      "Alinhamento com competências de infraestrutura (AWS, Terraform)",
+      "Diferencial favorável para experiência com LLMs/IA"
+    ],
+    "pontos_atencao": [
+      "A vaga exige habilidades específicas em Snowflake e dbt, que não foram citadas como core, mas são aprendíveis para um sênior",
+      "A descrição foca em engenharia de dados, exigindo adaptação das habilidades de desenvolvimento Full Stack para o pipeline de dados",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "8b7a97fffc9ad934",
+    "link": "https://br.indeed.com/viewjob?jk=8b7a97fffc9ad934",
+    "titulo": "LLM ENGINEER (ENGENHEIRO DE IA / LARGE LANGUAGE MODELS) (REMOTO)",
+    "empresa": "iTRTech Group",
+    "data_processado": "2026-12-19T04:38:07.835938",
+    "score": 65,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é tecnicamente muito interessante e alinhada ao stack de IA/Python. No entanto, a remuneração proposta de R$ 6.500,00 PJ é significativamente abaixo do mercado para um nível sênior em Engenharia de IA, tornando-a inviável do ponto de vista de carreira e remuneração.",
+    "pontos_fortes": [
+      "Forte aderência ao stack principal (Python, IA, LLMs)",
+      "Modelo 100% remoto",
+      "Foco prático em LangChain, FastAPI e integração de modelos",
+      "Não exige conversação em inglês"
+    ],
+    "pontos_atencao": [
+      "Remuneração abaixo do nível de mercado para um perfil sênior (R$ 6.500 PJ)",
+      "Contrato de curta duração (3 meses iniciais)",
+      "Necessidade de trabalhar no fuso horário de Portugal (09h-18h de Lisboa)"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "65deb58c66724e80",
+    "link": "https://br.indeed.com/viewjob?jk=65deb58c66724e80",
+    "titulo": "[Dados] Engenharia de Dados Pleno - Python/IA | Corporativo (Remoto",
+    "empresa": "Linx",
+    "data_processado": "2026-12-19T04:38:09.222909",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga possui excelente aderência ao perfil, sendo 100% remota e focada em Python e IA, competências centrais do candidato. Não foram identificados requisitos proibitivos de inglês ou tecnologias excluídas, estando alinhada ao nível Pleno desejado.",
+    "pontos_fortes": [
+      "Foco em Python e Inteligência Artificial aplicada a dados",
+      "Modelo de trabalho remoto consolidado",
+      "Empresa de grande porte com estrutura de benefícios robusta"
+    ],
+    "pontos_atencao": [
+      "A descrição menciona que a empresa agora é TOTVS, o que pode indicar mudanças na gestão ou cultura corporativa",
+      "Foco intenso em Engenharia de Dados (SQL/ETL), exigindo alta capacidade técnica em pipelines além do desenvolvimento de software generalista",
+      "Ausência de requisitos de conversação em inglês (incompatível com nível atual A2)"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_650410736",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-hub-data-grave-seu-trabalho-ou-tarefas-de-casa-com-o-celular-para-treinar-robos-101509.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-19T04:38:10.485748",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta alta aderência técnica ao stack de Python, TypeScript e IA do candidato. O modelo é 100% remoto, alinhando-se perfeitamente às exigências de senioridade, localização e ausência de restrições de conversação em inglês.",
+    "pontos_fortes": [
+      "Foco em Python, TypeScript e desenvolvimento de IA",
+      "Modelo de trabalho 100% remoto",
+      "Compatibilidade total com o nível sênior do candidato"
+    ],
+    "pontos_atencao": [
+      "Verificar clareza sobre o regime de contratação (PJ ou CLT) durante a entrevista",
+      "Confirmar o escopo detalhado do projeto de IA para garantir alinhamento com RAG e LlamaIndex",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_372032965",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-mechanical-cad-design-expert-projeto-mecanico-em-cad-para-treinar-ia-101508.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-19T04:38:13.612298",
+    "score": 95,
+    "aprovado": true,
+    "telegram_notified": true,
+    "resumo_motivo": "A vaga apresenta alta compatibilidade com as competências core do candidato em Python, TypeScript e IA. O modelo de trabalho remoto atende plenamente às restrições de localização e ausência de viagens.",
+    "pontos_fortes": [
+      "Foco em Python e TypeScript",
+      "Engenharia de IA",
+      "Desenvolvimento Full Stack",
+      "Modelo de trabalho 100% remoto"
+    ],
+    "pontos_atencao": [
+      "Verificar clareza do escopo do projeto de IA na entrevista técnica",
+      "Confirmar regime de contratação (PJ ou CLT) durante o processo seletivo"
+    ],
+    "status": "Aprovada e notificada"
+  },
+  {
+    "id": "nerdin_508159640",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-freecad-design-expert-projeto-mecanico-em-freecad-para-treinar-ia-101507.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-19T04:38:14.810631",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga apresenta alta compatibilidade com o stack tecnológico do candidato (Python, TypeScript e IA) e é compatível com o modelo de trabalho remoto. A descrição não impõe requisitos de conversação em inglês, viagens ou stacks proibidas (Java/.NET).",
+    "pontos_fortes": [
+      "Foco em Python, TypeScript e IA",
+      "Modelo de trabalho 100% remoto",
+      "Alinhamento com o nível Pleno/Sênior do candidato"
+    ],
+    "pontos_atencao": [
+      "Necessidade de validar detalhes do projeto durante a entrevista",
+      "Verificar a natureza do contrato de prestação de serviço (PJ ou CLT)",
+      "Exige conversação em inglês além do nível atual A2"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "nerdin_524614474",
+    "link": "https://www.nerdin.com.br/vaga_emprego/vaga-cybersecurity-challenge-expert-tryhackme-desafios-de-seguranca-para-ia-101506.php",
+    "titulo": "Desenvolvedor Tech / Engenheiro Python",
+    "empresa": "Tech Partner Nerdin",
+    "data_processado": "2026-12-19T04:38:16.194164",
+    "score": 45,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga é altamente compatível com o perfil, oferecendo atuação 100% remota em uma stack (Python, TypeScript, IA) que reflete exatamente as competências do candidato. Não há menção a restrições de idioma, viagens ou stacks proibidas, alinhando-se perfeitamente aos requisitos de senioridade e modelo de trabalho.",
+    "pontos_fortes": [
+      "Stack técnica perfeitamente alinhada (Python, TypeScript, IA)",
+      "Modelo de trabalho 100% remoto",
+      "Foco em desenvolvimento Full Stack e Engenharia de IA"
+    ],
+    "pontos_atencao": [
+      "Necessário validar o regime de contratação (CLT vs PJ) durante o processo seletivo",
+      "Verificar se o foco em Cybersecurity exige conhecimentos profundos prévios que não foram detalhados na descrição da vaga",
+      "Ausência de exigência de conversação em inglês (incompatível com nível atual A2)"
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4504184130",
+    "link": "https://www.linkedin.com/jobs/view/4504184130/",
+    "titulo": "AI Software Engineer, Senior",
+    "empresa": "Booz Allen Hamilton",
+    "data_processado": "2026-12-19T04:38:17.246229",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica detalhada ou requisitos explícitos. Sem informações sobre a stack, localização ou exigências de idioma, é impossível validar a compatibilidade com o perfil, resultando em reprovação imediata por falta de dados para análise.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga está vazia ou inacessível no portal fornecido.",
+      "Impossibilidade de avaliar o alinhamento tecnológico, modelo de trabalho e restrições de idioma.",
+      "Necessário fornecer uma descrição completa para uma nova análise."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4502486616",
+    "link": "https://www.linkedin.com/jobs/view/4502486616/",
+    "titulo": "Senior AI Engineer",
+    "empresa": "Orion",
+    "data_processado": "2026-12-19T04:38:18.118338",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga está vazia (nan), impossibilitando qualquer análise de competência técnica, requisitos de idioma, modelo de trabalho ou adequação da empresa. Sem informações, não é possível confirmar o alinhamento com o perfil solicitado.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Descrição da vaga indisponível ou vazia.",
+      "Impossibilidade de validar stack tecnológica, requisitos de idioma ou regime de contratação."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4502985908",
+    "link": "https://www.linkedin.com/jobs/view/4502985908/",
+    "titulo": "Python backend Developer",
+    "empresa": "Synechron",
+    "data_processado": "2026-12-19T04:38:19.179513",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A descrição da vaga está vazia (nan), impossibilitando qualquer verificação de requisitos técnicos, modelo de trabalho, exigências de idioma ou localização. Sem dados suficientes para validar a aderência, a vaga é automaticamente reprovada.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "A descrição da vaga fornecida está ausente (nan).",
+      "Não é possível confirmar se a vaga atende aos requisitos de stack, senioridade, localização ou idioma."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4486593859",
+    "link": "https://www.linkedin.com/jobs/view/4486593859/",
+    "titulo": "Senior Software Engineer - Fullstack with Rust",
+    "empresa": "Veeva Systems",
+    "data_processado": "2026-12-19T04:38:20.252760",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não apresenta descrição ou requisitos técnicos (valor 'nan'), impossibilitando a validação de stack, senioridade e modelo de trabalho. Sem informações claras, a candidatura é inviável.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "A descrição da vaga está vazia (nan), impossibilitando qualquer análise técnica ou de fit cultural.",
+      "Não há informações sobre o modelo de trabalho (remoto/presencial) ou requisitos de idiomas.",
+      "O título menciona Rust, que não está no escopo de especialidade principal do candidato."
+    ],
+    "status": "Reprovada na IA"
+  },
+  {
+    "id": "4486702247",
+    "link": "https://www.linkedin.com/jobs/view/4486702247/",
+    "titulo": "Senior Software Engineer - Fullstack with Rust",
+    "empresa": "Veeva Systems",
+    "data_processado": "2026-12-19T04:38:21.399625",
+    "score": 0,
+    "aprovado": false,
+    "telegram_notified": false,
+    "resumo_motivo": "A vaga não possui descrição técnica disponível para análise (nan), impossibilitando a validação de requisitos como stack tecnológica, modelo de trabalho e idioma. Sem informações concretas, a vaga é classificada como nula e, portanto, reprovada.",
+    "pontos_fortes": [],
+    "pontos_atencao": [
+      "Ausência total de descrição da vaga (nan)",
+      "Impossibilidade de verificar stack tecnológica (ex: ausência de Python/Node/TS)",
+      "Impossibilidade de verificar requisitos de idioma, localização ou modelo de trabalho"
+    ],
+    "status": "Reprovada na IA"
   }
 ]
